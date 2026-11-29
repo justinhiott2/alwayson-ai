@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T13:17:44.084516+00:00",
+  "generated_at": "2026-11-29T13:17:26.362788+00:00",
   "mode": "free_public_source_autonomous_scan",
   "important": "This run searches public APIs where available and refreshes official source links. It does not perform personal claimant searches, prove ownership, submit claims, bid, sign contracts, or confirm income.",
   "agents": [
@@ -2007,7 +2007,7 @@
       "status": "award_record",
       "evidence": {
         "award_id": "DENA0003525",
-        "amount": 44093914875.26,
+        "amount": 44203520945.12,
         "start": "2017-01-18",
         "end": "2027-04-30",
         "agency": "Department of Energy",
@@ -2041,7 +2041,7 @@
       "status": "award_record",
       "evidence": {
         "award_id": "DEAC5207NA27344",
-        "amount": 42157425910.2,
+        "amount": 42238286341.01,
         "start": "2007-05-09",
         "end": "2031-09-30",
         "agency": "Department of Energy",
