@@ -12,7 +12,7 @@ on:
       - ".github/workflows/**"
       - "AGENTS.md"
 permissions:
-  contents: write
+  contents: read
   issues: write
 concurrency:
   group: money-hunter-maintenance
@@ -38,16 +38,22 @@ jobs:
         id: diagnostics
         continue-on-error: true
         run: python scripts/app_maintenance_bot.py
-      - name: Publish maintenance report
+      - name: Verify maintenance report was generated
         if: always()
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add money-hunter/reports/maintenance.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: publish app maintenance report"
-            git push
+          if [ -s money-hunter/reports/maintenance.json ]; then
+            echo "Maintenance report generated."
+          else
+            echo "::warning::Maintenance report was not generated."
           fi
+      - name: Upload maintenance diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: money-hunter-maintenance-${{ github.run_number }}
+          path: money-hunter/reports/maintenance.json
+          if-no-files-found: warn
+          retention-days: 30
       - name: Create or update repair issue when checks fail
         if: steps.diagnostics.outcome == 'failure' || steps.tests.outcome == 'failure'
         env:
