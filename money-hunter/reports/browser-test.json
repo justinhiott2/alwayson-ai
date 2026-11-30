@@ -1,0 +1,20 @@
+{
+  "bot": "Money Hunter Browser Test Bot",
+  "tested_at": "2026-11-30T18:13:36.917Z",
+  "app_url": "http://127.0.0.1:4173/money-hunter/",
+  "mode": "isolated browser test; synthetic data only",
+  "summary": {
+    "checks_run": 1,
+    "passed": 0,
+    "failed": 1
+  },
+  "results": [
+    {
+      "name": "Browser test run completed without a fatal exception",
+      "status": "failed",
+      "detail": "page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:4173/money-hunter/\", waiting until \"networkidle\"\n\n    at /home/runner/work/alwayson-ai/alwayson-ai/scripts/test_money_hunter_browser.mjs:14:31"
+    }
+  ],
+  "browser_errors": [],
+  "safety": "No real claims submitted, no payments initiated, no customer accounts accessed, and no production data changed."
+}
