@@ -11,7 +11,7 @@ page.on("pageerror", error => errors.push(error.message));
 page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
 
 try {
-  const response = await page.goto(baseURL, { waitUntil: "networkidle", timeout: 45000 });
+  const response = await page.goto(baseURL, { waitUntil: "domcontentloaded", timeout: 45000 });
   check("App homepage loads", Boolean(response && response.ok()), response ? "HTTP " + response.status() : "No response");
   check("App title is present", (await page.title()).includes("Money Hunter"));
 
@@ -31,7 +31,7 @@ try {
   await page.locator("#pName").fill("Browser Test User");
   await page.locator("#saveProfile").click();
   check("Profile save gives confirmation", (await page.locator("#profileStatus").innerText()).toLowerCase().includes("saved"));
-  await page.reload({ waitUntil: "networkidle" });
+  await page.reload({ waitUntil: "domcontentloaded" });
   check("Profile persists after reload", (await page.locator("#pName").inputValue()) === "Browser Test User");
 
   await page.locator('nav.nav button[data-tab="search"]:not(.hidden)').click();
