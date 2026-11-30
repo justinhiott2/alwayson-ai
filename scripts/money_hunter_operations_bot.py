@@ -31,7 +31,7 @@ def main():
         ("Member account page", APP_URL + "account.html"),
         ("Account payment script", APP_URL + "account.js"),
         ("Cloud membership and workspace script", APP_URL + "cloud.js"),
-        ("Research reports page", APP_URL + "agents/"),
+        ("Research reports page", APP_URL + "agents/index.html"),
         ("Latest published opportunity report", APP_URL + "reports/latest.json"),
         ("Source scan status file", APP_URL + "scan-status.json"),
     ]:
