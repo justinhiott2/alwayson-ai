@@ -1,18 +1,133 @@
 {
   "bot": "Money Hunter Browser Test Bot",
-  "tested_at": "2026-11-30T18:13:36.917Z",
+  "tested_at": "2026-11-30T18:20:12.822Z",
   "app_url": "http://127.0.0.1:4173/money-hunter/",
   "mode": "isolated browser test; synthetic data only",
   "summary": {
-    "checks_run": 1,
-    "passed": 0,
-    "failed": 1
+    "checks_run": 24,
+    "passed": 24,
+    "failed": 0
   },
   "results": [
     {
-      "name": "Browser test run completed without a fatal exception",
-      "status": "failed",
-      "detail": "page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:4173/money-hunter/\", waiting until \"networkidle\"\n\n    at /home/runner/work/alwayson-ai/alwayson-ai/scripts/test_money_hunter_browser.mjs:14:31"
+      "name": "App homepage loads",
+      "status": "passed",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "App title is present",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Main navigation has expected tabs",
+      "status": "passed",
+      "detail": "home, search, bot, profile, matches, claims, pricing, account, analytics, revenue, settings"
+    },
+    {
+      "name": "Navigation opens home",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Navigation opens search",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Navigation opens bot",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Navigation opens profile",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Navigation opens matches",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Navigation opens claims",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Navigation opens pricing",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Navigation opens account",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Navigation opens analytics",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Navigation opens revenue",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Navigation opens settings",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Profile save gives confirmation",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Profile persists after reload",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Synthetic record can be saved and displayed",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Synthetic record is clearly marked as test data",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Premium checkout stays disabled in test mode",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "PWA manifest is reachable",
+      "status": "passed",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "PWA manifest has app identity",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Latest research report endpoint responds",
+      "status": "passed",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "Latest research report is valid JSON",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "No uncaught browser JavaScript errors",
+      "status": "passed",
+      "detail": ""
     }
   ],
   "browser_errors": [],

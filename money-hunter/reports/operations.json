@@ -1,0 +1,115 @@
+{
+  "bot": "Money Hunter Operations Bot",
+  "checked_at": "2026-11-30T18:20:16.282098+00:00",
+  "app_url": "https://headless-vxadtpakbxn-kinghiott0615-140d.wix-site-host.com/",
+  "status": "blocked",
+  "summary": {
+    "checks": 13,
+    "passed": 10,
+    "blocked": 1,
+    "attention": 2
+  },
+  "checks": [
+    {
+      "name": "Published Money Hunter Wix homepage",
+      "status": "passed",
+      "detail": "HTTP 200: https://headless-vxadtpakbxn-kinghiott0615-140d.wix-site-host.com/"
+    },
+    {
+      "name": "Member account page",
+      "status": "passed",
+      "detail": "HTTP 200; 708 bytes; text/html"
+    },
+    {
+      "name": "Account payment script",
+      "status": "passed",
+      "detail": "HTTP 200; 5369 bytes; text/javascript"
+    },
+    {
+      "name": "Cloud membership and workspace script",
+      "status": "passed",
+      "detail": "HTTP 200; 17871 bytes; text/javascript"
+    },
+    {
+      "name": "Research reports page",
+      "status": "blocked",
+      "detail": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "name": "Latest published opportunity report",
+      "status": "passed",
+      "detail": "HTTP 200; 3060 bytes; application/json"
+    },
+    {
+      "name": "Source scan status file",
+      "status": "passed",
+      "detail": "HTTP 200; 140 bytes; application/json"
+    },
+    {
+      "name": "Automated source scan has completed",
+      "status": "attention",
+      "detail": "status=not_run; No completed automated source check has been published yet."
+    },
+    {
+      "name": "Supabase billing health endpoint",
+      "status": "passed",
+      "detail": "HTTP 200; backend=online"
+    },
+    {
+      "name": "Cash App payment destination configured",
+      "status": "passed",
+      "detail": "Configured"
+    },
+    {
+      "name": "Payment database ready",
+      "status": "passed",
+      "detail": "Ready"
+    },
+    {
+      "name": "Manual payment review is enforced",
+      "status": "passed",
+      "detail": "Manual review required before Premium activation"
+    },
+    {
+      "name": "Automatic Cash App webhook status",
+      "status": "attention",
+      "detail": "Not connected; each payment must be reviewed by the owner"
+    }
+  ],
+  "research": {
+    "scan_status": "not_run",
+    "scan_message": "No completed automated source check has been published yet.",
+    "published_report_date": "2026-11-27"
+  },
+  "billing": {
+    "provider": "Cash App",
+    "billing_model": "Cash App manual payment",
+    "payment_flow": "Customer creates a unique MH reference, sends exactly $19.99 through Cash App, the owner independently verifies the settled receipt and exact reference, and membership activates only after approval.",
+    "counts": {
+      "payment_intents": 0,
+      "cash_app_notifications": 0,
+      "pending_intents": 0,
+      "active_memberships": 0
+    },
+    "checks": {
+      "cash_app_destination_configured": true,
+      "cash_app_tag": "$JustinHiott843",
+      "cash_app_link": "https://cash.app/$JustinHiott843/19.99",
+      "manual_payment_intents_table": true,
+      "cash_app_notifications_table": true,
+      "memberships_table": true,
+      "database_ready": true,
+      "receipt_verification": "manual_admin_review_required",
+      "automatic_cash_app_webhook": false
+    },
+    "next_step": "Cash App payment instructions and manual receipt review are configured. Each payment still needs owner verification; no automatic Cash App webhook is connected."
+  },
+  "remaining_manual_gates": [
+    "Cash App has no automatic payment webhook in this setup; the owner must independently verify the settled payment.",
+    "Approve a receipt only when its exact Money Hunter reference, $19.99 amount, recipient and pending payment intent all match.",
+    "The customer must sign in before creating a payment intent; Premium remains locked until the owner approves the verified receipt.",
+    "Gmail-to-admin-board automatic receipt ingestion is not connected; the owner must enter the message ID and transaction details.",
+    "The live scan-status file currently says no automated source check has run; the published research report is a static watchlist, not proof of a live autonomous search."
+  ],
+  "safety": "Read-only production checks and synthetic browser tests only. No live payment, membership, claim, bid, contract, or customer-data action is performed."
+}
