@@ -7,11 +7,12 @@ on:
     branches: [main]
     paths:
       - "money-hunter/**"
+      - "!money-hunter/reports/**"
       - "scripts/money_hunter_operations_bot.py"
       - "scripts/test_money_hunter_browser.mjs"
       - ".github/workflows/money-hunter-operations.yml"
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: money-hunter-repo-writes
   cancel-in-progress: false
@@ -46,16 +47,13 @@ jobs:
         id: operations
         continue-on-error: true
         run: python scripts/money_hunter_operations_bot.py
-      - name: Publish operations report
+      - name: Verify operations report was generated
         if: always()
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A money-hunter/reports/
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: publish Money Hunter operations report"
-            git pull --rebase origin main
-            git push origin HEAD:main
+          if [ -s money-hunter/reports/operations.json ]; then
+            echo "Operations report generated."
+          else
+            echo "::warning::Operations report was not generated."
           fi
       - name: Upload operations diagnostics
         if: always()
