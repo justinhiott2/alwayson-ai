@@ -1,73 +1,328 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.80.0";
-const supabase=createClient("https://unjulxbkxnscwkxlmtbd.supabase.co","sb_publishable_F5Ix3YoQLNA3JPhbfeAoCg_oLMGfrK3");
-const $=id=>document.getElementById(id);let currentSession=null;
-const analyticsUrl="https://unjulxbkxnscwkxlmtbd.supabase.co/functions/v1/money-hunter-analytics";
-const visitorKey="mh_analytics_visitor_v1";
-let visitorId=localStorage.getItem(visitorKey);
-if(!visitorId){visitorId=crypto.randomUUID();localStorage.setItem(visitorKey,visitorId);}
-function track(event_type){
- const ua=navigator.userAgent||"",device_type=/iPad|Tablet/i.test(ua)?"tablet":/Mobi|Android|iPhone/i.test(ua)?"mobile":"desktop";
- let referrer_host="";try{referrer_host=document.referrer?new URL(document.referrer).hostname:"";}catch(_){}
- fetch(analyticsUrl,{method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_F5Ix3YoQLNA3JPhbfeAoCg_oLMGfrK3"},body:JSON.stringify({visitor_id:visitorId,event_type,page_path:location.pathname,referrer_host,device_type}),keepalive:true}).catch(()=>{});
-}
-track("page_view");
-const setStatus=(message,error=false)=>{const el=$("accountStatus");if(el){el.textContent=message;el.style.color=error?"#ff9a8b":"#a9b5c8";}const p=$("premiumCheckoutStatus");if(p)p.textContent=message;};
-async function paypalAction(action){const {data,error}=await supabase.functions.invoke("paypal-subscription-manager",{body:{action}});if(error)throw new Error(error.message||"Could not reach PayPal.");if(data?.error)throw new Error(data.error);return data;}
-async function memberAdminAction(payload){const {data,error}=await supabase.functions.invoke("money-hunter-member-admin",{body:payload});if(error)throw new Error(error.message||"Member admin service unavailable.");if(data?.error)throw new Error(data.error);return data;}
-async function loadMemberAdmin(){
- const nav=$("memberAdminNav");if(!currentSession?.user||currentSession.user.email?.toLowerCase()!=="justinhiott2@gmail.com"){nav?.classList.add("hidden");return;}
- nav?.classList.remove("hidden");
- try{const d=await memberAdminAction({action:"board"});
- const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- $("adminNotifications").innerHTML=d.notifications.length?'<table><thead><tr><th>Received</th><th>Sender / amount</th><th>Recipient / reference</th><th>Match status</th><th>Decision</th></tr></thead><tbody>'+d.notifications.map(n=>'<tr><td>'+esc(n.received_at||n.created_at)+'</td><td>'+esc(n.sender)+'<br>
-async function cashAppAction(action){const {data,error}=await supabase.functions.invoke("cash-app-manual-billing",{body:{action}});if(error)throw new Error(error.message||"Could not reach Cash App payment setup.");if(data?.error)throw new Error(data.error);return data;}
-async function refreshMembership(){
- if(!currentSession?.user){if($("membershipCloudStatus"))$("membershipCloudStatus").textContent="Sign in to connect membership to your account.";$("manageBilling")?.classList.add("hidden");return;}
- const {data,error}=await supabase.from("memberships").select("status,current_period_end,cancel_at_period_end,paypal_status,paypal_subscription_id,billing_model,manual_status,manual_paid_through").eq("user_id",currentSession.user.id).maybeSingle();
- if(error){$("membershipCloudStatus").textContent="Account connected; membership status could not be loaded.";return;}
- const active=data&&["active","trialing"].includes(data.status);
- $("membershipCloudStatus").textContent=active?"Membership active: "+data.status+(data.current_period_end?" · next billing "+new Date(data.current_period_end).toLocaleDateString():""):data?.manual_status==="pending"?"Cash App payment pending manual verification. Premium access is still locked.":data?.paypal_status==="APPROVAL_PENDING"?"Payment approval is pending. Paid access begins only after verified payment.":"Membership: "+(data?.status||"Free plan")+". Payment must be verified before Premium access.";
- $("manageBilling")?.classList.toggle("hidden",!(data?.paypal_subscription_id||data?.manual_status==="active"||data?.manual_status==="pending"));
-}
-async function updateAccount(){const user=currentSession?.user,signed=Boolean(user);if($("accountEmail"))$("accountEmail").textContent=signed?user.email:"Not signed in";$("accountLogin")?.classList.toggle("hidden",signed);$("accountSignup")?.classList.toggle("hidden",signed);$("accountLogout")?.classList.toggle("hidden",!signed);if($("accountName"))$("accountName").disabled=signed;if($("premiumCheckout")){$("premiumCheckout").disabled=!signed;$("premiumCheckout").textContent=signed?"Pay with Cash App":"Sign in to pay";}await refreshMembership();}
-async function signUp(){const email=$("accountEmailInput").value.trim(),password=$("accountPassword").value,name=$("accountName").value.trim();if(!email||password.length<8)return setStatus("Enter an email and password with at least 8 characters.",true);const {data,error}=await supabase.auth.signUp({email,password,options:{data:{display_name:name}}});if(error)return setStatus(error.message,true);if(data.session){currentSession=data.session;track("signup");await supabase.from("profiles").upsert({id:data.user.id,display_name:name||null});await updateAccount();setStatus("Account created and signed in.");}else{track("signup");setStatus("Account created. Check your email to confirm, then sign in.");}}
-async function signIn(){const {data,error}=await supabase.auth.signInWithPassword({email:$("accountEmailInput").value.trim(),password:$("accountPassword").value});if(error)return setStatus(error.message,true);currentSession=data.session;track("login");await supabase.from("profiles").upsert({id:data.user.id,display_name:$("accountName").value.trim()||null});await updateAccount();setStatus("Signed in.");}
-async function signOut(){const {error}=await supabase.auth.signOut();if(error)return setStatus(error.message,true);currentSession=null;await updateAccount();setStatus("Signed out.");}
-$("accountSignup")?.addEventListener("click",signUp);$("accountLogin")?.addEventListener("click",signIn);$("accountLogout")?.addEventListener("click",signOut);
-$("premiumCheckout")?.addEventListener("click",async()=>{const button=$("premiumCheckout"),details=$("cashAppPaymentDetails");if(!currentSession?.user)return setStatus("Sign in before paying.",true);button.disabled=true;button.textContent="Preparing Cash App payment…";if(details)details.replaceChildren();try{track("checkout_start");const result=await cashAppAction("create-payment-intent");const intent=result.payment_intent;if(!intent?.reference_code||!result.payment_url)throw new Error("Cash App payment instructions were incomplete.");setStatus("Payment instructions ready. Your Premium access remains locked until the payment is manually verified.");if(details){const heading=document.createElement("h3");heading.textContent="Complete Cash App payment";const account=document.createElement("p");account.textContent="Send exactly $19.99 to "+result.cashtag+".";const ref=document.createElement("p");ref.textContent="Payment note / reference: "+intent.reference_code;const copy=document.createElement("button");copy.className="secondary";copy.textContent="Copy reference";copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(intent.reference_code);copy.textContent="Copied";}catch(_){copy.textContent=intent.reference_code;}});const link=document.createElement("a");link.className="btn";link.href=result.payment_url;link.target="_blank";link.rel="noopener";link.textContent="Open Cash App";const warning=document.createElement("p");warning.className="tiny muted";warning.textContent="Do not send a screenshot as proof of payment. Money Hunter will not activate Premium until the incoming payment is independently checked in the business account.";details.append(heading,account,ref,copy,link,warning);}}catch(e){setStatus(e.message||"Cash App payment setup is not ready.",true);}finally{button.disabled=false;button.textContent="Pay with Cash App";}});
-$("manageBilling")?.addEventListener("click",async()=>{if(!currentSession?.user)return setStatus("Sign in to manage your membership.",true);if(!window.confirm("Submit a cancellation request for your Money Hunter membership?"))return;$("manageBilling").disabled=true;try{const {data}=await supabase.from("memberships").select("billing_model,paypal_subscription_id").eq("user_id",currentSession.user.id).maybeSingle();if(data?.billing_model==="manual"||!data?.paypal_subscription_id){await memberAdminAction({action:"request-cancellation",reason:"Member requested cancellation from account page"});setStatus("Cancellation request submitted. It will be reviewed; any active 30-day access remains until its paid-through date.");}else{await paypalAction("cancel");setStatus("Cancellation request sent to PayPal. Status updates after PayPal confirms it.");}await refreshMembership();}catch(e){setStatus(e.message||"Could not submit cancellation request.",true);}finally{$("manageBilling").disabled=false;}});
-supabase.auth.onAuthStateChange((_event,session)=>{currentSession=session;updateAccount();});const {data}=await supabase.auth.getSession();currentSession=data.session;await updateAccount();
-const params=new URLSearchParams(location.search);if(params.get("paypal")==="approved"){setStatus("PayPal returned you to Money Hunter. Waiting for verified payment notification before activating Premium.");try{await paypalAction("status");await refreshMembership();}catch(_){}params.delete("paypal");history.replaceState({},"",location.pathname+(params.toString()?"?"+params:"")+location.hash);}else if(params.get("paypal")==="cancelled"){track("checkout_cancel");setStatus("PayPal checkout was cancelled. No subscription was activated.");params.delete("paypal");history.replaceState({},"",location.pathname+(params.toString()?"?"+params:"")+location.hash);}
-window.moneyHunterCloud={supabase,refreshMembership};\nloadMemberAdmin();\nsupabase.auth.onAuthStateChange(()=>setTimeout(loadMemberAdmin,0));+esc(n.amount)+'</td><td>'+esc(n.recipient)+'<br>'+esc(n.transaction_reference)+'</td><td>'+esc(n.review_status)+'</td><td>'+(["approved","rejected"].includes(n.review_status)?"Reviewed":'<button data-approve="'+esc(n.id)+'">Approve</button> <button class="danger" data-reject="'+esc(n.id)+'">Reject</button>')+'</td></tr>').join("")+'</tbody></table>':"No Cash App notifications have been entered.";
- $("adminCancellations").innerHTML=d.cancellations.length?'<table><thead><tr><th>Requested</th><th>User</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead><tbody>'+d.cancellations.map(c=>'<tr><td>'+esc(c.requested_at)+'</td><td>'+esc(c.user_id)+'</td><td>'+esc(c.reason)+'</td><td>'+esc(c.status)+'</td><td>'+(c.status==="requested"?'<button data-cancel="'+esc(c.id)+'">Process</button> <button class="danger" data-decline="'+esc(c.id)+'">Decline</button>':"Handled")+'</td></tr>').join("")+'</tbody></table>':"No cancellation requests.";
- $("adminNotifications").querySelectorAll("[data-approve]").forEach(b=>b.onclick=()=>reviewNotification(b.dataset.approve,"approve"));
- $("adminNotifications").querySelectorAll("[data-reject]").forEach(b=>b.onclick=()=>reviewNotification(b.dataset.reject,"reject"));
- $("adminCancellations").querySelectorAll("[data-cancel]").forEach(b=>b.onclick=()=>processCancellation(b.dataset.cancel,"process"));
- $("adminCancellations").querySelectorAll("[data-decline]").forEach(b=>b.onclick=()=>processCancellation(b.dataset.decline,"decline"));
- $("adminBoardStatus").textContent="Board refreshed. "+d.notifications.length+" notification(s), "+d.cancellations.length+" cancellation request(s).";
- }catch(e){$("adminBoardStatus").textContent=e.message;}
-}
-async function reviewNotification(id,decision){if(decision==="approve"&&!confirm("You personally verified this exact $19.99 payment in Cash App and want to activate 30 days?"))return;try{await memberAdminAction({action:"review-payment",notification_id:id,decision});await loadMemberAdmin();}catch(e){$("adminBoardStatus").textContent=e.message;}}
-async function processCancellation(id,decision){if(decision==="process"&&!confirm("Process this cancellation? Access will remain until the paid-through date if still active."))return;try{await memberAdminAction({action:"process-cancellation",request_id:id,decision});await loadMemberAdmin();}catch(e){$("adminBoardStatus").textContent=e.message;}}
-$("adminAddNotification")?.addEventListener("click",async()=>{try{const d=await memberAdminAction({action:"ingest-notification",source_message_id:$("adminSourceId").value.trim(),sender:$("adminSender").value,amount:$("adminAmount").value?Number($("adminAmount").value):null,recipient:$("adminRecipient").value,transaction_reference:$("adminReference").value,received_at:$("adminReceivedAt").value?new Date($("adminReceivedAt").value).toISOString():null,raw_content:$("adminRaw").value});$("adminBoardStatus").textContent=d.duplicate_or_existing?"That message ID was already on the board.":d.matched?"Notification added and matched to a pending payment.":"Notification added but no exact payment reference matched.";await loadMemberAdmin();}catch(e){$("adminBoardStatus").textContent=e.message;}});
-$("adminRefreshBoard")?.addEventListener("click",loadMemberAdmin);
 
-async function cashAppAction(action){const {data,error}=await supabase.functions.invoke("cash-app-manual-billing",{body:{action}});if(error)throw new Error(error.message||"Could not reach Cash App payment setup.");if(data?.error)throw new Error(data.error);return data;}
-async function refreshMembership(){
- if(!currentSession?.user){if($("membershipCloudStatus"))$("membershipCloudStatus").textContent="Sign in to connect membership to your account.";$("manageBilling")?.classList.add("hidden");return;}
- const {data,error}=await supabase.from("memberships").select("status,current_period_end,cancel_at_period_end,paypal_status,paypal_subscription_id,billing_model,manual_status,manual_paid_through").eq("user_id",currentSession.user.id).maybeSingle();
- if(error){$("membershipCloudStatus").textContent="Account connected; membership status could not be loaded.";return;}
- const active=data&&["active","trialing"].includes(data.status);
- $("membershipCloudStatus").textContent=active?"Membership active: "+data.status+(data.current_period_end?" · next billing "+new Date(data.current_period_end).toLocaleDateString():""):data?.manual_status==="pending"?"Cash App payment pending manual verification. Premium access is still locked.":data?.paypal_status==="APPROVAL_PENDING"?"Payment approval is pending. Paid access begins only after verified payment.":"Membership: "+(data?.status||"Free plan")+". Payment must be verified before Premium access.";
- $("manageBilling")?.classList.toggle("hidden",!data?.paypal_subscription_id);
+const SUPABASE_URL = "https://unjulxbkxnscwkxlmtbd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_F5Ix3YoQLNA3JPhbfeAoCg_oLMGfrK3";
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = (id) => document.getElementById(id);
+let currentSession = null;
+
+const analyticsUrl = SUPABASE_URL + "/functions/v1/money-hunter-analytics";
+const visitorKey = "mh_analytics_visitor_v1";
+let visitorId = localStorage.getItem(visitorKey);
+if (!visitorId) {
+  visitorId = crypto.randomUUID();
+  localStorage.setItem(visitorKey, visitorId);
 }
-async function updateAccount(){const user=currentSession?.user,signed=Boolean(user);if($("accountEmail"))$("accountEmail").textContent=signed?user.email:"Not signed in";$("accountLogin")?.classList.toggle("hidden",signed);$("accountSignup")?.classList.toggle("hidden",signed);$("accountLogout")?.classList.toggle("hidden",!signed);if($("accountName"))$("accountName").disabled=signed;if($("premiumCheckout")){$("premiumCheckout").disabled=!signed;$("premiumCheckout").textContent=signed?"Pay with Cash App":"Sign in to pay";}await refreshMembership();}
-async function signUp(){const email=$("accountEmailInput").value.trim(),password=$("accountPassword").value,name=$("accountName").value.trim();if(!email||password.length<8)return setStatus("Enter an email and password with at least 8 characters.",true);const {data,error}=await supabase.auth.signUp({email,password,options:{data:{display_name:name}}});if(error)return setStatus(error.message,true);if(data.session){currentSession=data.session;track("signup");await supabase.from("profiles").upsert({id:data.user.id,display_name:name||null});await updateAccount();setStatus("Account created and signed in.");}else{track("signup");setStatus("Account created. Check your email to confirm, then sign in.");}}
-async function signIn(){const {data,error}=await supabase.auth.signInWithPassword({email:$("accountEmailInput").value.trim(),password:$("accountPassword").value});if(error)return setStatus(error.message,true);currentSession=data.session;track("login");await supabase.from("profiles").upsert({id:data.user.id,display_name:$("accountName").value.trim()||null});await updateAccount();setStatus("Signed in.");}
-async function signOut(){const {error}=await supabase.auth.signOut();if(error)return setStatus(error.message,true);currentSession=null;await updateAccount();setStatus("Signed out.");}
-$("accountSignup")?.addEventListener("click",signUp);$("accountLogin")?.addEventListener("click",signIn);$("accountLogout")?.addEventListener("click",signOut);
-$("premiumCheckout")?.addEventListener("click",async()=>{const button=$("premiumCheckout"),details=$("cashAppPaymentDetails");if(!currentSession?.user)return setStatus("Sign in before paying.",true);button.disabled=true;button.textContent="Preparing Cash App payment…";if(details)details.replaceChildren();try{track("checkout_start");const result=await cashAppAction("create-payment-intent");const intent=result.payment_intent;if(!intent?.reference_code||!result.payment_url)throw new Error("Cash App payment instructions were incomplete.");setStatus("Payment instructions ready. Your Premium access remains locked until the payment is manually verified.");if(details){const heading=document.createElement("h3");heading.textContent="Complete Cash App payment";const account=document.createElement("p");account.textContent="Send exactly $19.99 to "+result.cashtag+".";const ref=document.createElement("p");ref.textContent="Payment note / reference: "+intent.reference_code;const copy=document.createElement("button");copy.className="secondary";copy.textContent="Copy reference";copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(intent.reference_code);copy.textContent="Copied";}catch(_){copy.textContent=intent.reference_code;}});const link=document.createElement("a");link.className="btn";link.href=result.payment_url;link.target="_blank";link.rel="noopener";link.textContent="Open Cash App";const warning=document.createElement("p");warning.className="tiny muted";warning.textContent="Do not send a screenshot as proof of payment. Money Hunter will not activate Premium until the incoming payment is independently checked in the business account.";details.append(heading,account,ref,copy,link,warning);}}catch(e){setStatus(e.message||"Cash App payment setup is not ready.",true);}finally{button.disabled=false;button.textContent="Pay with Cash App";}});
-$("manageBilling")?.addEventListener("click",async()=>{if(!currentSession?.user)return setStatus("Sign in to manage your subscription.",true);if(!window.confirm("Cancel your Money Hunter subscription?"))return;$("manageBilling").disabled=true;try{await paypalAction("cancel");setStatus("Cancellation request sent to PayPal. Status updates after PayPal confirms it.");await refreshMembership();}catch(e){setStatus(e.message||"Could not cancel subscription.",true);}finally{$("manageBilling").disabled=false;}});
-supabase.auth.onAuthStateChange((_event,session)=>{currentSession=session;updateAccount();});const {data}=await supabase.auth.getSession();currentSession=data.session;await updateAccount();
-const params=new URLSearchParams(location.search);if(params.get("paypal")==="approved"){setStatus("PayPal returned you to Money Hunter. Waiting for verified payment notification before activating Premium.");try{await paypalAction("status");await refreshMembership();}catch(_){}params.delete("paypal");history.replaceState({},"",location.pathname+(params.toString()?"?"+params:"")+location.hash);}else if(params.get("paypal")==="cancelled"){track("checkout_cancel");setStatus("PayPal checkout was cancelled. No subscription was activated.");params.delete("paypal");history.replaceState({},"",location.pathname+(params.toString()?"?"+params:"")+location.hash);}
-window.moneyHunterCloud={supabase,refreshMembership};
+
+function track(eventType) {
+  const ua = navigator.userAgent || "";
+  const deviceType = /iPad|Tablet/i.test(ua) ? "tablet" : (/Mobi|Android|iPhone/i.test(ua) ? "mobile" : "desktop");
+  let referrerHost = "";
+  try { referrerHost = document.referrer ? new URL(document.referrer).hostname : ""; } catch (_) {}
+  fetch(analyticsUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "apikey": SUPABASE_KEY },
+    body: JSON.stringify({ visitor_id: visitorId, event_type: eventType, page_path: location.pathname, referrer_host: referrerHost, device_type: deviceType }),
+    keepalive: true
+  }).catch(() => {});
+}
+
+function setStatus(message, isError = false) {
+  const accountStatus = $("accountStatus");
+  if (accountStatus) {
+    accountStatus.textContent = message;
+    accountStatus.style.color = isError ? "#ff9a8b" : "#a9b5c8";
+  }
+  const checkoutStatus = $("premiumCheckoutStatus");
+  if (checkoutStatus) checkoutStatus.textContent = message;
+}
+
+async function cashAppAction(action) {
+  const result = await supabase.functions.invoke("cash-app-manual-billing", { body: { action } });
+  if (result.error) throw new Error(result.error.message || "Could not reach Cash App payment setup.");
+  if (result.data?.error) throw new Error(result.data.error);
+  return result.data;
+}
+
+async function memberAdminAction(payload) {
+  const result = await supabase.functions.invoke("money-hunter-member-admin", { body: payload });
+  if (result.error) throw new Error(result.error.message || "Member administration service unavailable.");
+  if (result.data?.error) throw new Error(result.data.error);
+  return result.data;
+}
+
+async function refreshMembership() {
+  const status = $("membershipCloudStatus");
+  if (!currentSession?.user) {
+    if (status) status.textContent = "Sign in to connect membership to your account.";
+    $("manageBilling")?.classList.add("hidden");
+    return;
+  }
+  const result = await supabase.from("memberships")
+    .select("status,current_period_end,cancel_at_period_end,billing_model,manual_status,manual_paid_through")
+    .eq("user_id", currentSession.user.id).maybeSingle();
+  if (result.error) {
+    if (status) status.textContent = "Account connected; membership status could not be loaded.";
+    return;
+  }
+  const membership = result.data;
+  const paidThrough = membership && (membership.manual_paid_through || membership.current_period_end);
+  const paidActive = Boolean(membership && membership.status === "active" &&
+    (!paidThrough || new Date(paidThrough).getTime() > Date.now()));
+  if (status) {
+    if (paidActive) status.textContent = "Membership active through " + (paidThrough ? new Date(paidThrough).toLocaleDateString() : "the current period") + ".";
+    else if (membership?.manual_status === "pending") status.textContent = "Cash App payment pending manual verification. Premium access is still locked.";
+    else status.textContent = "Membership: " + (membership?.status || "Free plan") + ". Payment must be verified before Premium access.";
+  }
+  $("manageBilling")?.classList.toggle("hidden", !membership || !(
+    membership.billing_model === "manual" || membership.manual_status === "active" || membership.manual_status === "pending"
+  ));
+}
+
+async function saveProfile(user, displayName) {
+  if (!user) return;
+  const result = await supabase.from("profiles").upsert({ id: user.id, display_name: displayName || null });
+  if (result.error) console.warn("Profile display name was not saved:", result.error.message);
+}
+
+async function signUp() {
+  const email = $("accountEmailInput")?.value.trim() || "";
+  const password = $("accountPassword")?.value || "";
+  const name = $("accountName")?.value.trim() || "";
+  if (!email || password.length < 8) return setStatus("Enter an email and a password with at least 8 characters.", true);
+  const result = await supabase.auth.signUp({ email, password, options: { data: { display_name: name } } });
+  if (result.error) return setStatus(result.error.message, true);
+  track("signup");
+  if (result.data.session) {
+    currentSession = result.data.session;
+    await saveProfile(result.data.user, name);
+    await updateAccount();
+    setStatus("Account created and signed in.");
+  } else setStatus("Account created. Check your email to confirm, then sign in.");
+}
+
+async function signIn() {
+  const email = $("accountEmailInput")?.value.trim() || "";
+  const password = $("accountPassword")?.value || "";
+  const result = await supabase.auth.signInWithPassword({ email, password });
+  if (result.error) return setStatus(result.error.message, true);
+  currentSession = result.data.session;
+  track("login");
+  await saveProfile(result.data.user, $("accountName")?.value.trim() || "");
+  await updateAccount();
+  setStatus("Signed in.");
+}
+
+async function signOut() {
+  const result = await supabase.auth.signOut();
+  if (result.error) return setStatus(result.error.message, true);
+  currentSession = null;
+  await updateAccount();
+  setStatus("Signed out.");
+}
+
+async function updateAccount() {
+  const user = currentSession?.user;
+  const signedIn = Boolean(user);
+  if ($("accountEmail")) $("accountEmail").textContent = signedIn ? user.email : "Not signed in";
+  $("accountLogin")?.classList.toggle("hidden", signedIn);
+  $("accountSignup")?.classList.toggle("hidden", signedIn);
+  $("accountLogout")?.classList.toggle("hidden", !signedIn);
+  if ($("accountName")) $("accountName").disabled = signedIn;
+  if ($("premiumCheckout")) {
+    $("premiumCheckout").disabled = !signedIn;
+    $("premiumCheckout").textContent = signedIn ? "Pay with Cash App" : "Sign in to pay";
+  }
+  await refreshMembership();
+}
+
+function appendCell(row, value) {
+  const cell = document.createElement("td");
+  cell.textContent = value == null ? "" : String(value);
+  row.appendChild(cell);
+  return cell;
+}
+
+function makeButton(label, className, onClick) {
+  const button = document.createElement("button");
+  button.textContent = label;
+  if (className) button.className = className;
+  button.addEventListener("click", onClick);
+  return button;
+}
+
+function renderAdminBoard(data) {
+  const notifications = $("adminNotifications");
+  const cancellations = $("adminCancellations");
+  if (!notifications || !cancellations) return;
+  notifications.replaceChildren();
+  cancellations.replaceChildren();
+
+  const noteRows = Array.isArray(data.notifications) ? data.notifications : [];
+  if (!noteRows.length) notifications.textContent = "No Cash App notifications have been entered.";
+  else {
+    const table = document.createElement("table");
+    const thead = document.createElement("thead");
+    const head = document.createElement("tr");
+    ["Received", "Sender / amount", "Recipient / reference", "Match status", "Decision"].forEach((label) => {
+      const th = document.createElement("th"); th.textContent = label; head.appendChild(th);
+    });
+    thead.appendChild(head); table.appendChild(thead);
+    const tbody = document.createElement("tbody");
+    noteRows.forEach((note) => {
+      const row = document.createElement("tr");
+      appendCell(row, note.received_at || note.created_at || "");
+      appendCell(row, (note.sender || "") + " / $" + (note.amount == null ? "" : note.amount));
+      appendCell(row, (note.recipient || "") + " / " + (note.transaction_reference || ""));
+      appendCell(row, note.review_status || "");
+      const actionCell = document.createElement("td");
+      if (["approved", "rejected"].includes(note.review_status)) actionCell.textContent = "Reviewed";
+      else {
+        actionCell.appendChild(makeButton("Approve", "secondary", () => reviewNotification(note.id, "approve")));
+        actionCell.appendChild(makeButton("Reject", "danger", () => reviewNotification(note.id, "reject")));
+      }
+      row.appendChild(actionCell); tbody.appendChild(row);
+    });
+    table.appendChild(tbody); notifications.appendChild(table);
+  }
+
+  const cancelRows = Array.isArray(data.cancellations) ? data.cancellations : [];
+  if (!cancelRows.length) cancellations.textContent = "No cancellation requests.";
+  else {
+    const table = document.createElement("table");
+    const thead = document.createElement("thead");
+    const head = document.createElement("tr");
+    ["Requested", "User", "Reason", "Status", "Action"].forEach((label) => {
+      const th = document.createElement("th"); th.textContent = label; head.appendChild(th);
+    });
+    thead.appendChild(head); table.appendChild(thead);
+    const tbody = document.createElement("tbody");
+    cancelRows.forEach((request) => {
+      const row = document.createElement("tr");
+      appendCell(row, request.requested_at || "");
+      appendCell(row, request.user_id || "");
+      appendCell(row, request.reason || "");
+      appendCell(row, request.status || "");
+      const actionCell = document.createElement("td");
+      if (request.status === "requested") {
+        actionCell.appendChild(makeButton("Process", "secondary", () => processCancellation(request.id, "process")));
+        actionCell.appendChild(makeButton("Decline", "danger", () => processCancellation(request.id, "decline")));
+      } else actionCell.textContent = "Handled";
+      row.appendChild(actionCell); tbody.appendChild(row);
+    });
+    table.appendChild(tbody); cancellations.appendChild(table);
+  }
+  if ($("adminBoardStatus")) $("adminBoardStatus").textContent =
+    "Board refreshed. " + noteRows.length + " notification(s), " + cancelRows.length + " cancellation request(s).";
+}
+
+async function loadMemberAdmin() {
+  const nav = $("memberAdminNav");
+  const section = $("memberAdmin");
+  const isAdmin = Boolean(currentSession?.user &&
+    (currentSession.user.email || "").toLowerCase() === "justinhiott2@gmail.com");
+  if (!isAdmin) {
+    nav?.classList.add("hidden");
+    section?.classList.remove("active");
+    return;
+  }
+  nav?.classList.remove("hidden");
+  if ($("adminBoardStatus")) $("adminBoardStatus").textContent = "Loading member review board…";
+  try { renderAdminBoard(await memberAdminAction({ action: "board" })); }
+  catch (error) {
+    if ($("adminBoardStatus")) $("adminBoardStatus").textContent = error.message || "Could not load member review board.";
+  }
+}
+
+async function reviewNotification(id, decision) {
+  if (decision === "approve" && !window.confirm("You personally verified this exact $19.99 payment in Cash App and want to activate 30 days?")) return;
+  try { await memberAdminAction({ action: "review-payment", notification_id: id, decision }); await loadMemberAdmin(); }
+  catch (error) { if ($("adminBoardStatus")) $("adminBoardStatus").textContent = error.message || "Payment review failed."; }
+}
+
+async function processCancellation(id, decision) {
+  if (decision === "process" && !window.confirm("Process this cancellation? Any already-paid access remains until its paid-through date.")) return;
+  try { await memberAdminAction({ action: "process-cancellation", request_id: id, decision }); await loadMemberAdmin(); }
+  catch (error) { if ($("adminBoardStatus")) $("adminBoardStatus").textContent = error.message || "Cancellation processing failed."; }
+}
+
+$("accountSignup")?.addEventListener("click", () => signUp().catch((error) => setStatus(error.message, true)));
+$("accountLogin")?.addEventListener("click", () => signIn().catch((error) => setStatus(error.message, true)));
+$("accountLogout")?.addEventListener("click", () => signOut().catch((error) => setStatus(error.message, true)));
+
+$("premiumCheckout")?.addEventListener("click", async () => {
+  const button = $("premiumCheckout");
+  const details = $("cashAppPaymentDetails");
+  if (!currentSession?.user) return setStatus("Sign in before paying.", true);
+  button.disabled = true;
+  button.textContent = "Preparing Cash App payment…";
+  if (details) details.replaceChildren();
+  try {
+    track("checkout_start");
+    const result = await cashAppAction("create-payment-intent");
+    const intent = result.payment_intent;
+    if (!intent?.reference_code || !result.payment_url) throw new Error("Cash App payment instructions were incomplete.");
+    setStatus("Payment instructions are ready. Premium remains locked until the incoming payment is independently verified.");
+    if (details) {
+      const heading = document.createElement("h3"); heading.textContent = "Complete Cash App payment";
+      const account = document.createElement("p"); account.textContent = "Send exactly $19.99 to " + result.cashtag + ".";
+      const reference = document.createElement("p"); reference.textContent = "Payment note / reference: " + intent.reference_code;
+      const copy = makeButton("Copy reference", "secondary", async () => {
+        try { await navigator.clipboard.writeText(intent.reference_code); copy.textContent = "Copied"; }
+        catch (_) { copy.textContent = intent.reference_code; }
+      });
+      const link = document.createElement("a"); link.className = "btn"; link.href = result.payment_url;
+      link.target = "_blank"; link.rel = "noopener"; link.textContent = "Open Cash App";
+      const warning = document.createElement("p"); warning.className = "tiny muted";
+      warning.textContent = "Do not send a screenshot as proof of payment. Premium activates only after the incoming payment is checked in the business account.";
+      details.append(heading, account, reference, copy, link, warning);
+    }
+  } catch (error) { setStatus(error.message || "Cash App payment setup is not ready.", true); }
+  finally { button.disabled = false; button.textContent = "Pay with Cash App"; }
+});
+
+$("manageBilling")?.addEventListener("click", async () => {
+  if (!currentSession?.user) return setStatus("Sign in to manage your membership.", true);
+  if (!window.confirm("Submit a cancellation request for your Money Hunter membership?")) return;
+  $("manageBilling").disabled = true;
+  try {
+    await memberAdminAction({ action: "request-cancellation", reason: "Member requested cancellation from account page" });
+    setStatus("Cancellation request submitted. It will be reviewed; paid access remains through its paid-through date.");
+    await refreshMembership();
+  } catch (error) { setStatus(error.message || "Could not submit cancellation request.", true); }
+  finally { $("manageBilling").disabled = false; }
+});
+
+$("adminAddNotification")?.addEventListener("click", async () => {
+  const status = $("adminBoardStatus");
+  try {
+    const receivedAt = $("adminReceivedAt")?.value;
+    const result = await memberAdminAction({
+      action: "ingest-notification",
+      source_message_id: $("adminSourceId")?.value.trim() || "",
+      sender: $("adminSender")?.value || "",
+      amount: $("adminAmount")?.value ? Number($("adminAmount").value) : null,
+      recipient: $("adminRecipient")?.value || "",
+      transaction_reference: $("adminReference")?.value.trim() || "",
+      received_at: receivedAt ? new Date(receivedAt).toISOString() : null,
+      raw_content: $("adminRaw")?.value || ""
+    });
+    if (status) status.textContent = result.duplicate_or_existing ? "That message ID was already on the board." :
+      (result.matched ? "Notification added and matched to a pending payment." : "Notification added but no exact payment reference matched.");
+    await loadMemberAdmin();
+  } catch (error) { if (status) status.textContent = error.message || "Could not add notification."; }
+});
+$("adminRefreshBoard")?.addEventListener("click", () => loadMemberAdmin());
+
+supabase.auth.onAuthStateChange((_event, session) => {
+  currentSession = session;
+  updateAccount().catch((error) => setStatus(error.message || "Account refresh failed.", true));
+  setTimeout(() => loadMemberAdmin(), 0);
+});
+const sessionResult = await supabase.auth.getSession();
+currentSession = sessionResult.data.session;
+await updateAccount();
+await loadMemberAdmin();
+track("page_view");
+
+window.moneyHunterCloud = { supabase, refreshMembership, track };
