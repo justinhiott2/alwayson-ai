@@ -1,6 +1,6 @@
 {
   "status": "completed",
-  "checked_at": "2026-12-01T02:36:06.123432+00:00",
+  "checked_at": "2026-12-01T12:32:28.590295+00:00",
   "check_type": "official_source_availability_only",
   "message": "Completed HTTP reachability checks for 5 official public sources; 4 responded. This does not search claimant records or verify entitlement.",
   "reachable": 4,
@@ -11,7 +11,7 @@
       "url": "https://southcarolina.findyourunclaimedproperty.com/",
       "status": "reachable",
       "http_status": 200,
-      "checked_at": "2026-12-01T02:36:05.151402+00:00"
+      "checked_at": "2026-12-01T12:32:27.733110+00:00"
     },
     {
       "label": "MissingMoney nationwide search",
@@ -19,28 +19,28 @@
       "status": "check_failed",
       "http_status": 403,
       "note": "HTTP Error 403: Forbidden",
-      "checked_at": "2026-12-01T02:36:05.459770+00:00"
+      "checked_at": "2026-12-01T12:32:28.131229+00:00"
     },
     {
       "label": "SC state surplus real estate",
       "url": "https://admin.sc.gov/services/real-estate",
       "status": "reachable",
       "http_status": 200,
-      "checked_at": "2026-12-01T02:36:05.636614+00:00"
+      "checked_at": "2026-12-01T12:32:28.177714+00:00"
     },
     {
       "label": "SC procurement opportunities",
       "url": "https://procurement.sc.gov/doing-biz",
       "status": "reachable",
       "http_status": 200,
-      "checked_at": "2026-12-01T02:36:05.884599+00:00"
+      "checked_at": "2026-12-01T12:32:28.339209+00:00"
     },
     {
       "label": "USA.gov unclaimed money guide",
       "url": "https://www.usa.gov/unclaimed-money",
       "status": "reachable",
       "http_status": 200,
-      "checked_at": "2026-12-01T02:36:06.123278+00:00"
+      "checked_at": "2026-12-01T12:32:28.590137+00:00"
     }
   ]
 }
