@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 REPORT = ROOT / "money-hunter" / "reports" / "operations.json"
 APP_URL = os.getenv("MONEY_HUNTER_APP_URL", "https://headless-vxadtpakbxn-kinghiott0615-140d.wix-site-host.com/")
+RESEARCH_URL = os.getenv("MONEY_HUNTER_RESEARCH_URL", "https://justinhiott2.github.io/alwayson-ai/")
 HEALTH_URL = os.getenv("MONEY_HUNTER_BILLING_HEALTH_URL", "https://unjulxbkxnscwkxlmtbd.supabase.co/functions/v1/billing-health")
 UA = "MoneyHunterOperationsBot/2.1 (read-only health checks)"
 
@@ -31,9 +32,17 @@ def main():
         ("Member account page", APP_URL + "account.html"),
         ("Account payment script", APP_URL + "account.js"),
         ("Cloud membership and workspace script", APP_URL + "cloud.js"),
-        ("Research reports page", APP_URL + "agents/index.html"),
-        ("Latest published opportunity report", APP_URL + "reports/latest.json"),
-        ("Source scan status file", APP_URL + "scan-status.json"),
+    ]:
+        try:
+            code, body, content_type = get(url)
+            checks.append(check(name, 200 <= code < 400, "HTTP " + str(code) + "; " + str(len(body)) + " bytes; " + content_type))
+        except Exception as exc:
+            checks.append(check(name, False, type(exc).__name__ + ": " + str(exc)[:220]))
+
+    for name, url in [
+        ("Research reports page", RESEARCH_URL + "agents/index.html"),
+        ("Latest published opportunity report", RESEARCH_URL + "reports/latest.json"),
+        ("Source scan status file", RESEARCH_URL + "scan-status.json"),
     ]:
         try:
             code, body, content_type = get(url)
@@ -42,7 +51,7 @@ def main():
             checks.append(check(name, False, type(exc).__name__ + ": " + str(exc)[:220]))
 
     try:
-        _, body, _ = get(APP_URL + "scan-status.json")
+        _, body, _ = get(RESEARCH_URL + "scan-status.json")
         scan = json.loads(body)
         scan_status = str(scan.get("status", "unknown"))
         scan_ready = scan_status not in {"not_run", "failed", "blocked", "error"}
@@ -102,12 +111,12 @@ def main():
             "Approve a receipt only when its exact Money Hunter reference, $19.99 amount, recipient and pending payment intent all match.",
             "The customer must sign in before creating a payment intent; Premium remains locked until the owner approves the verified receipt.",
             "Gmail-to-admin-board automatic receipt ingestion is not connected; the owner must enter the message ID and transaction details.",
-            "The live scan-status file currently says no automated source check has run; the published research report is a static watchlist, not proof of a live autonomous search."
+            "The source monitor reports HTTP reachability only; it does not search claimant databases or prove entitlement."
         ],
         "safety": "Read-only production checks and synthetic browser tests only. No live payment, membership, claim, bid, contract, or customer-data action is performed."
     }
     try:
-        report_data = json.loads(get(APP_URL + "reports/latest.json")[1])
+        report_data = json.loads(get(RESEARCH_URL + "reports/latest.json")[1])
         report["research"]["published_report_date"] = report_data.get("report_date")
     except Exception:
         pass
