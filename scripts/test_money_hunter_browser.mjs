@@ -10,6 +10,21 @@ const page = await browser.newPage({ viewport: { width: 390, height: 844 }, devi
 page.on("pageerror", error => errors.push(error.message));
 page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
 
+// Keep this isolated browser test deterministic: never send synthetic test traffic to the live analytics service.
+await page.route("https://unjulxbkxnscwkxlmtbd.supabase.co/functions/v1/money-hunter-analytics", async route => {
+  const request = route.request();
+  if (request.method() === "OPTIONS") {
+    await route.fulfill({ status: 204, headers: {
+      "access-control-allow-origin": "http://127.0.0.1:4173",
+      "access-control-allow-headers": "authorization, apikey, content-type, x-client-info",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-max-age": "86400"
+    }});
+    return;
+  }
+  await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ accepted: true, test_only: true }) });
+});
+
 try {
   const response = await page.goto(baseURL, { waitUntil: "domcontentloaded", timeout: 45000 });
   check("App homepage loads", Boolean(response && response.ok()), response ? "HTTP " + response.status() : "No response");
