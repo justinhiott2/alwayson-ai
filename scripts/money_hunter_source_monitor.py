@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 REPORT = Path("money-hunter/reports/latest.json")
+STATUS = Path("money-hunter/scan-status.json")
 SOURCES = [
     ("South Carolina Unclaimed Property", "https://southcarolina.findyourunclaimedproperty.com/"),
     ("MissingMoney nationwide search", "https://www.missingmoney.com/"),
@@ -68,7 +69,17 @@ def main():
           "to an HTTP check. This does not mean records were searched or claims/deals were verified."
     )
     REPORT.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Updated {REPORT}: {reachable}/{len(checks)} official pages reachable.")
+    status_data = {
+        "status": "completed",
+        "checked_at": now.isoformat(),
+        "check_type": "official_source_availability_only",
+        "message": f"Completed HTTP reachability checks for {len(checks)} official public sources; {reachable} responded. This does not search claimant records or verify entitlement.",
+        "reachable": reachable,
+        "total": len(checks),
+        "sources": checks,
+    }
+    STATUS.write_text(json.dumps(status_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Updated {REPORT} and {STATUS}: {reachable}/{len(checks)} official pages reachable.")
 
 if __name__ == "__main__":
     main()
