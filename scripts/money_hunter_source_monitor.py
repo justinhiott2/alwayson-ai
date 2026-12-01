@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Money Hunter official-source monitor.
+"""Money Hunter official-source monitor. Publishes both the research summary and a machine-readable scan status.
 
 This bot checks whether selected official public pages respond. It does NOT
 search claimant databases, establish ownership, identify money owed, or qualify
