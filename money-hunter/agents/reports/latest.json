@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T14:23:44.505286+00:00",
+  "generated_at": "2026-12-02T14:31:18.363774+00:00",
   "mode": "free_public_source_autonomous_scan",
   "important": "This run searches public APIs where available and refreshes official source links. It does not perform personal claimant searches, prove ownership, submit claims, bid, sign contracts, or confirm income.",
   "agents": [
@@ -2024,7 +2024,7 @@
       "status": "award_record",
       "evidence": {
         "award_id": "DEAC0500OR22725",
-        "amount": 42970738616.89,
+        "amount": 43173025736.57,
         "start": "1999-10-15",
         "end": "2030-03-31",
         "agency": "Department of Energy",
@@ -2058,7 +2058,7 @@
       "status": "award_record",
       "evidence": {
         "award_id": "89233218CNA000001",
-        "amount": 36289094015.26,
+        "amount": 36344197729.47,
         "start": "2018-06-08",
         "end": "2028-10-31",
         "agency": "Department of Energy",
@@ -2075,7 +2075,7 @@
       "status": "award_record",
       "evidence": {
         "award_id": "N0002417C2100",
-        "amount": 35737749929.0,
+        "amount": 35752904286.0,
         "start": "2017-02-14",
         "end": "2036-06-02",
         "agency": "Department of Defense",
