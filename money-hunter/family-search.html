@@ -49,33 +49,106 @@ button,.btn{border:0;border-radius:8px;padding:10px 13px;background:var(--gold);
 <footer class="tiny muted">Money Hunter is an organizer and official-source directory, not a government agency, law firm, or claims administrator. It does not verify private claimant records or guarantee recovery.</footer>
 </main>
 <script>
-(()=>{'use strict';
-const KEY='moneyHunterFamilyProfilesV1';
-const $=id=>document.getElementById(id);
-let people=[];
-const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function load(){try{const saved=JSON.parse(localStorage.getItem(KEY)||'[]');people=Array.isArray(saved)?saved.filter(p=>p&&typeof p.name==='string'):[]}catch{people=[]}render()}
-function persist(){localStorage.setItem(KEY,JSON.stringify(people));render()}
-function clear(){['personName','aliases','states','notes'].forEach(id=>$(id).value='')}
-function render(){
-$('count').textContent=people.length+' saved';
-$('people').innerHTML=people.length?people.map((p,i)=>'<article class="person"><div class="row"><div style="flex:1"><h3>'+esc(p.name)+'</h3><p class="tiny muted">Added '+esc(new Date(p.createdAt).toLocaleDateString())+'</p></div><button class="danger" data-delete="'+i+'" aria-label="Delete '+esc(p.name)+'">Delete</button></div><p><b>Former names:</b> '+esc((p.aliases||[]).join(', ')||'None listed')+'</p><p><b>States / locations:</b> '+esc((p.states||[]).join(', ')||'Add locations when known')+'</p><p class="tiny muted">'+esc(p.notes||'')+'</p><div class="row"><button data-plan="'+i+'">Build search checklist</button><button class="secondary" data-copy="'+i+'">Copy name checklist</button></div><div id="plan-'+i+'"></div></article>').join(''):'<div class="empty">No family profiles yet. Add the first person above.</div>';
-}
-function parseLines(v){return v.split(/\n|,/).map(x=>x.trim()).filter(Boolean).slice(0,30)}
-$('savePerson').addEventListener('click',()=>{
-const name=$('personName').value.trim();if(!name){$('formStatus').textContent='Enter a name first.';return}
-people.push({name,aliases:parseLines($('aliases').value),states:parseLines($('states').value),notes:$('notes').value.trim(),createdAt:new Date().toISOString()});persist();clear();$('formStatus').textContent='Saved on this device.';
-});
-$('clearForm').addEventListener('click',()=>{clear();$('formStatus').textContent='Form cleared.'});
-$('people').addEventListener('click',async e=>{
-const del=e.target.closest('[data-delete]');if(del){const i=Number(del.dataset.delete);if(confirm('Delete this family search profile from this device?')){people.splice(i,1);persist()}return}
-const plan=e.target.closest('[data-plan]');if(plan){const i=Number(plan.dataset.plan),p=people[i];const box=$('plan-'+i);const terms=[p.name,...(p.aliases||[])];box.innerHTML='<div class="notice"><b>Search checklist for '+esc(p.name)+'</b><ol>'+((p.states||[]).length?p.states:['Add a state or location when known']).map(s=>'<li>Search '+esc(s)+' official unclaimed-property portal for: '+terms.map(esc).join(' / ')+'</li>').join('')+'</ol><p class="tiny">Also review federal categories that fit this person's history. A possible result must be verified by the official agency.</p></div>';return}
-const copy=e.target.closest('[data-copy]');if(copy){const p=people[Number(copy.dataset.copy)];const txt=['Money Hunter family search checklist', 'Name: '+p.name,'Former names: '+(p.aliases||[]).join(', '),'States / locations: '+(p.states||[]).join(', '),'','Open official state portal: https://unclaimed.org/search/','Open MissingMoney: https://www.missingmoney.com/','Open federal guide: https://www.usa.gov/unclaimed-money','Verify every possible match with the official agency.'].join('\n');try{await navigator.clipboard.writeText(txt);copy.textContent='Copied'}catch{alert(txt)}}
-});
-$('exportBackup').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({version:1,profiles:people},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='money-hunter-family-backup.json';a.click();URL.revokeObjectURL(a.href)});
-$('importBackup').addEventListener('click',()=>$('backupFile').click());
-$('backupFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());const rows=Array.isArray(data)?data:data.profiles;if(!Array.isArray(rows))throw Error('Invalid backup');if(confirm('Replace the family profiles saved on this device with '+rows.length+' imported profile(s)?')){people=rows.filter(p=>p&&typeof p.name==='string').slice(0,100);persist()}}catch(err){alert('Could not import this backup file.')}e.target.value=''});
-load();
+(()=> {
+  "use strict";
+  const KEY = "moneyHunterFamilyProfilesV1";
+  const $ = id => document.getElementById(id);
+  let people = [];
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => {
+    const entities = {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"};
+    return entities[ch];
+  });
+  const parseLines = value => value.split(/[\\n,]/).map(x => x.trim()).filter(Boolean).slice(0,30);
+  function render() {
+    $("count").textContent = people.length + " saved";
+    $("people").innerHTML = people.length ? people.map((p,i) => {
+      const states = Array.isArray(p.states) ? p.states : [];
+      const aliases = Array.isArray(p.aliases) ? p.aliases : [];
+      return '<article class="person"><div class="row"><div style="flex:1"><h3>' + esc(p.name) +
+        '</h3><p class="tiny muted">Added ' + esc(p.createdAt ? new Date(p.createdAt).toLocaleDateString() : "date unavailable") +
+        '</p></div><button class="danger" data-delete="' + i + '" aria-label="Delete ' + esc(p.name) +
+        '">Delete</button></div><p><b>Former names:</b> ' + esc(aliases.join(", ") || "None listed") +
+        '</p><p><b>States / locations:</b> ' + esc(states.join(", ") || "Add locations when known") +
+        '</p><p class="tiny muted">' + esc(p.notes || "") +
+        '</p><div class="row"><button data-plan="' + i + '">Build search checklist</button>' +
+        '<button class="secondary" data-copy="' + i + '">Copy name checklist</button></div><div id="plan-' + i + '"></div></article>';
+    }).join("") : '<div class="empty">No family profiles yet. Add the first person above.</div>';
+  }
+  function persist() {
+    try { localStorage.setItem(KEY, JSON.stringify(people)); $("formStatus").textContent = "Saved on this device."; }
+    catch { $("formStatus").textContent = "Browser storage is unavailable. Export a backup or enable local storage."; }
+    render();
+  }
+  function load() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || "[]");
+      people = Array.isArray(saved) ? saved.filter(p => p && typeof p.name === "string") : [];
+    } catch { people = []; }
+    render();
+  }
+  function clearForm() { ["personName","aliases","states","notes"].forEach(id => { $(id).value = ""; }); }
+  $("savePerson").addEventListener("click", () => {
+    const name = $("personName").value.trim();
+    if (!name) { $("formStatus").textContent = "Enter a name first."; return; }
+    people.push({name, aliases:parseLines($("aliases").value), states:parseLines($("states").value),
+      notes:$("notes").value.trim(), createdAt:new Date().toISOString()});
+    persist(); clearForm();
+  });
+  $("clearForm").addEventListener("click", () => { clearForm(); $("formStatus").textContent = "Form cleared."; });
+  $("people").addEventListener("click", async event => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    if (button.hasAttribute("data-delete")) {
+      const index = Number(button.dataset.delete);
+      if (Number.isInteger(index) && index >= 0 && index < people.length &&
+          window.confirm("Delete this family search profile from this device?")) {
+        people.splice(index,1); persist();
+      }
+      return;
+    }
+    if (button.hasAttribute("data-plan")) {
+      const index = Number(button.dataset.plan), p = people[index];
+      if (!p) return;
+      const terms = [p.name, ...(Array.isArray(p.aliases) ? p.aliases : [])].map(esc).join(" / ");
+      const states = Array.isArray(p.states) && p.states.length ? p.states : ["Add a state or location when known"];
+      $("plan-" + index).innerHTML = '<div class="notice"><b>Search checklist for ' + esc(p.name) +
+        '</b><ol>' + states.map(state => '<li>Search ' + esc(state) +
+        ' official unclaimed-property portal for: ' + terms + '</li>').join("") +
+        '</ol><p class="tiny">Review relevant federal categories too. Verify every possible result with the official agency.</p></div>';
+      return;
+    }
+    if (button.hasAttribute("data-copy")) {
+      const p = people[Number(button.dataset.copy)];
+      if (!p) return;
+      const text = ["Money Hunter family search checklist","Name: " + p.name,
+        "Former names: " + (p.aliases || []).join(", "),"States / locations: " + (p.states || []).join(", "),
+        "","Official state directory: https://unclaimed.org/search/",
+        "MissingMoney: https://www.missingmoney.com/","Federal guide: https://www.usa.gov/unclaimed-money",
+        "Verify every possible match with the official agency."].join("\\n");
+      try { await navigator.clipboard.writeText(text); button.textContent = "Copied"; }
+      catch { window.prompt("Copy this checklist:", text); }
+    }
+  });
+  $("exportBackup").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify({version:1,profiles:people},null,2)], {type:"application/json"});
+    const url = URL.createObjectURL(blob), anchor = document.createElement("a");
+    anchor.href = url; anchor.download = "money-hunter-family-backup.json"; anchor.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  $("importBackup").addEventListener("click", () => $("backupFile").click());
+  $("backupFile").addEventListener("change", async event => {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text()), rows = Array.isArray(data) ? data : data.profiles;
+      if (!Array.isArray(rows)) throw new Error("Invalid backup");
+      if (window.confirm("Replace the family profiles saved on this device with " + rows.length + " imported profile(s)?")) {
+        people = rows.filter(p => p && typeof p.name === "string").slice(0,100); persist();
+      }
+    } catch { window.alert("Could not import this backup file."); }
+    event.target.value = "";
+  });
+  load();
 })();
 </script>
 </body></html>
