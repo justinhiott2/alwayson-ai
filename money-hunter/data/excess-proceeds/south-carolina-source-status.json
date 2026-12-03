@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-02T15:11:50.894838+00:00",
+  "checked_at": "2026-12-03T15:18:05.781327+00:00",
   "check_type": "official_source_link_health_only_not_docket_search",
   "county_count": 46,
   "county_coverage": {
@@ -645,7 +645,7 @@
       "kind": "tax_office_url",
       "url": "https://lex-co.sc.gov/treasurer/delinquent-taxes",
       "status": "reachable",
-      "http_status": 200,
+      "http_status": 206,
       "detail": ""
     },
     {
