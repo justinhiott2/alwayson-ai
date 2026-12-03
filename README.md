@@ -8,6 +8,7 @@ A free-first, mobile-friendly personal recovery research workspace hosted as a s
 - Official-source launchpad for nationwide state unclaimed-property searches and separate federal recovery databases.
 - State-by-state research checklist.
 - Local-only matching profile for current/former names and prior locations (no SSN, DOB, bank credentials, or identity-document numbers).
+- Family Search workspace for separate relative profiles, state-by-state checklists, official-source links, and private local backup/restore; family profiles remain on the device and are not synced.
 - CSV import for records downloaded from supported official portals; matching runs in the browser.
 - Manual record entry, local opportunity scoring, evidence/source links, claim-preparation summaries, print-to-PDF, status tracking, CSV export, and full JSON backup/restore.
 - Local storage only; records and profile are not uploaded to a server by this static app.
