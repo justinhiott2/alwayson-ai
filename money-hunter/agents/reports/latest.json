@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T14:31:18.363774+00:00",
+  "generated_at": "2026-12-03T14:35:49.667225+00:00",
   "mode": "free_public_source_autonomous_scan",
   "important": "This run searches public APIs where available and refreshes official source links. It does not perform personal claimant searches, prove ownership, submit claims, bid, sign contracts, or confirm income.",
   "agents": [
@@ -903,6 +903,39 @@
     {
       "agent": "Land & Public Notice",
       "type": "federal_notice",
+      "title": "Direct Sale of Public Land for Affordable Housing Purposes in the City of Las Vegas, Nevada",
+      "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24524/direct-sale-of-public-land-for-affordable-housing-purposes-in-the-city-of-las-vegas-nevada",
+      "summary": "Federal Register result for: public land sale",
+      "status": "unverified_notice",
+      "evidence": {
+        "publication_date": "2026-12-03",
+        "document_type": "Notice",
+        "agencies": [
+          {
+            "raw_name": "DEPARTMENT OF THE INTERIOR",
+            "name": "Interior Department",
+            "id": 253,
+            "url": "https://www.federalregister.gov/agencies/interior-department",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/253",
+            "parent_id": null,
+            "slug": "interior-department"
+          },
+          {
+            "raw_name": "Bureau of Land Management",
+            "name": "Land Management Bureau",
+            "id": 275,
+            "url": "https://www.federalregister.gov/agencies/land-management-bureau",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/275",
+            "parent_id": 253,
+            "slug": "land-management-bureau"
+          }
+        ]
+      },
+      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
+    },
+    {
+      "agent": "Land & Public Notice",
+      "type": "federal_notice",
       "title": "Endangered and Threatened Wildlife and Plants; Threatened Species Status for Streaked Horned Lark With a Section 4(d) Rule",
       "url": "https://www.federalregister.gov/documents/2026/11/30/2026-24304/endangered-and-threatened-wildlife-and-plants-threatened-species-status-for-streaked-horned-lark",
       "summary": "Federal Register result for: public land sale",
@@ -1183,39 +1216,6 @@
             "json_url": "https://www.federalregister.gov/api/v1/agencies/481",
             "parent_id": null,
             "slug": "surface-transportation-board"
-          }
-        ]
-      },
-      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
-    },
-    {
-      "agent": "Land & Public Notice",
-      "type": "federal_notice",
-      "title": "Endangered and Threatened Wildlife and Plants; Endangered Species Status for the Rio Grande Shiner",
-      "url": "https://www.federalregister.gov/documents/2026/11/25/2026-23969/endangered-and-threatened-wildlife-and-plants-endangered-species-status-for-the-rio-grande-shiner",
-      "summary": "Federal Register result for: public land sale",
-      "status": "unverified_notice",
-      "evidence": {
-        "publication_date": "2026-11-25",
-        "document_type": "Proposed Rule",
-        "agencies": [
-          {
-            "raw_name": "DEPARTMENT OF THE INTERIOR",
-            "name": "Interior Department",
-            "id": 253,
-            "url": "https://www.federalregister.gov/agencies/interior-department",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/253",
-            "parent_id": null,
-            "slug": "interior-department"
-          },
-          {
-            "raw_name": "Fish and Wildlife Service",
-            "name": "Fish and Wildlife Service",
-            "id": 197,
-            "url": "https://www.federalregister.gov/agencies/fish-and-wildlife-service",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/197",
-            "parent_id": 253,
-            "slug": "fish-and-wildlife-service"
           }
         ]
       },
@@ -1512,6 +1512,63 @@
     {
       "agent": "Land & Public Notice",
       "type": "federal_notice",
+      "title": "Direct Sale of Public Land for Affordable Housing Purposes in the City of Las Vegas, Nevada",
+      "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24524/direct-sale-of-public-land-for-affordable-housing-purposes-in-the-city-of-las-vegas-nevada",
+      "summary": "Federal Register result for: government property disposal",
+      "status": "unverified_notice",
+      "evidence": {
+        "publication_date": "2026-12-03",
+        "document_type": "Notice",
+        "agencies": [
+          {
+            "raw_name": "DEPARTMENT OF THE INTERIOR",
+            "name": "Interior Department",
+            "id": 253,
+            "url": "https://www.federalregister.gov/agencies/interior-department",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/253",
+            "parent_id": null,
+            "slug": "interior-department"
+          },
+          {
+            "raw_name": "Bureau of Land Management",
+            "name": "Land Management Bureau",
+            "id": 275,
+            "url": "https://www.federalregister.gov/agencies/land-management-bureau",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/275",
+            "parent_id": 253,
+            "slug": "land-management-bureau"
+          }
+        ]
+      },
+      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
+    },
+    {
+      "agent": "Land & Public Notice",
+      "type": "federal_notice",
+      "title": "Privacy Act of 1974; System of Records",
+      "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24522/privacy-act-of-1974-system-of-records",
+      "summary": "Federal Register result for: government property disposal",
+      "status": "unverified_notice",
+      "evidence": {
+        "publication_date": "2026-12-03",
+        "document_type": "Notice",
+        "agencies": [
+          {
+            "raw_name": "DEPARTMENT OF STATE",
+            "name": "State Department",
+            "id": 476,
+            "url": "https://www.federalregister.gov/agencies/state-department",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/476",
+            "parent_id": null,
+            "slug": "state-department"
+          }
+        ]
+      },
+      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
+    },
+    {
+      "agent": "Land & Public Notice",
+      "type": "federal_notice",
       "title": "Endangered and Threatened Wildlife and Plants; Threatened Species Status for Streaked Horned Lark With a Section 4(d) Rule",
       "url": "https://www.federalregister.gov/documents/2026/11/30/2026-24304/endangered-and-threatened-wildlife-and-plants-threatened-species-status-for-streaked-horned-lark",
       "summary": "Federal Register result for: government property disposal",
@@ -1741,54 +1798,6 @@
             "json_url": "https://www.federalregister.gov/api/v1/agencies/466",
             "parent_id": null,
             "slug": "securities-and-exchange-commission"
-          }
-        ]
-      },
-      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
-    },
-    {
-      "agent": "Land & Public Notice",
-      "type": "federal_notice",
-      "title": "Modernizing the Commission's National Environmental Policy Act Rules",
-      "url": "https://www.federalregister.gov/documents/2026/11/17/2026-23385/modernizing-the-commissions-national-environmental-policy-act-rules",
-      "summary": "Federal Register result for: government property disposal",
-      "status": "unverified_notice",
-      "evidence": {
-        "publication_date": "2026-11-17",
-        "document_type": "Rule",
-        "agencies": [
-          {
-            "raw_name": "FEDERAL COMMUNICATIONS COMMISSION",
-            "name": "Federal Communications Commission",
-            "id": 161,
-            "url": "https://www.federalregister.gov/agencies/federal-communications-commission",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/161",
-            "parent_id": null,
-            "slug": "federal-communications-commission"
-          }
-        ]
-      },
-      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
-    },
-    {
-      "agent": "Land & Public Notice",
-      "type": "federal_notice",
-      "title": "1,3,4,6,7,8-Hexahydro-4,6,6,7,8,8-hexamethylcyclopenta[\u03b3]-2-benzopyran (HHCB); Risk Evaluation Under the Toxic Substances Control Act (TSCA); Notice of Data Availability and Request for Comment",
-      "url": "https://www.federalregister.gov/documents/2026/11/16/2026-23263/134678-hexahydro-466788-hexamethylcyclopenta-2-benzopyran-hhcb-risk-evaluation-under-the-toxic",
-      "summary": "Federal Register result for: government property disposal",
-      "status": "unverified_notice",
-      "evidence": {
-        "publication_date": "2026-11-16",
-        "document_type": "Notice",
-        "agencies": [
-          {
-            "raw_name": "ENVIRONMENTAL PROTECTION AGENCY",
-            "name": "Environmental Protection Agency",
-            "id": 145,
-            "url": "https://www.federalregister.gov/agencies/environmental-protection-agency",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/145",
-            "parent_id": null,
-            "slug": "environmental-protection-agency"
           }
         ]
       },
