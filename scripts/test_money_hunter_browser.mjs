@@ -78,6 +78,21 @@ try {
     const report = await reportResponse.json().catch(() => null);
     check("Latest research report is valid JSON", Boolean(report && typeof report === "object"));
   }
+  const familyPage = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+  familyPage.on("pageerror", error => errors.push(error.message));
+  const familyResponse = await familyPage.goto(new URL("family-search.html", baseURL).toString(), { waitUntil: "domcontentloaded" });
+  check("Family search workspace loads", Boolean(familyResponse && familyResponse.ok()), familyResponse ? "HTTP " + familyResponse.status() : "No response");
+  check("Family workspace has privacy warning", await familyPage.getByText(/Do not enter Social Security numbers/i).count() > 0);
+  await familyPage.locator("#personName").fill("Family Browser Test");
+  await familyPage.locator("#aliases").fill("Former Test Name");
+  await familyPage.locator("#states").fill("South Carolina");
+  await familyPage.locator("#savePerson").click();
+  check("Family profile saves locally", await familyPage.locator("#people").getByText("Family Browser Test").count() > 0);
+  await familyPage.reload({ waitUntil: "domcontentloaded" });
+  check("Family profile persists after reload", await familyPage.locator("#people").getByText("Family Browser Test").count() > 0);
+  await familyPage.locator("[data-plan='0']").click();
+  check("Family checklist is generated", await familyPage.locator("#plan-0").getByText(/South Carolina/).count() > 0);
+  await familyPage.close();
   check("No uncaught browser JavaScript errors", errors.length === 0, errors.slice(0, 5).join(" | "));
 } catch (error) {
   check("Browser test run completed without a fatal exception", false, error.stack || error.message);
