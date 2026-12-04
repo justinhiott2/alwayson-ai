@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T14:35:49.667225+00:00",
+  "generated_at": "2026-12-04T13:37:34.234950+00:00",
   "mode": "free_public_source_autonomous_scan",
   "important": "This run searches public APIs where available and refreshes official source links. It does not perform personal claimant searches, prove ownership, submit claims, bid, sign contracts, or confirm income.",
   "agents": [
@@ -903,6 +903,33 @@
     {
       "agent": "Land & Public Notice",
       "type": "federal_notice",
+      "title": "Interior Priorities and Allocation System",
+      "url": "https://www.federalregister.gov/documents/2026/12/04/2026-24642/interior-priorities-and-allocation-system",
+      "summary": "Federal Register result for: public land sale",
+      "status": "unverified_notice",
+      "evidence": {
+        "publication_date": "2026-12-04",
+        "document_type": "Rule",
+        "agencies": [
+          {
+            "raw_name": "DEPARTMENT OF THE INTERIOR",
+            "name": "Interior Department",
+            "id": 253,
+            "url": "https://www.federalregister.gov/agencies/interior-department",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/253",
+            "parent_id": null,
+            "slug": "interior-department"
+          },
+          {
+            "raw_name": "Office of the Secretary"
+          }
+        ]
+      },
+      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
+    },
+    {
+      "agent": "Land & Public Notice",
+      "type": "federal_notice",
       "title": "Direct Sale of Public Land for Affordable Housing Purposes in the City of Las Vegas, Nevada",
       "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24524/direct-sale-of-public-land-for-affordable-housing-purposes-in-the-city-of-las-vegas-nevada",
       "summary": "Federal Register result for: public land sale",
@@ -1192,30 +1219,6 @@
             "json_url": "https://www.federalregister.gov/api/v1/agencies/197",
             "parent_id": 253,
             "slug": "fish-and-wildlife-service"
-          }
-        ]
-      },
-      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
-    },
-    {
-      "agent": "Land & Public Notice",
-      "type": "federal_notice",
-      "title": "Petition for Rulemaking To Consider Amendments to Regulations Governing Interim Use of Rights-of-Way as Trails",
-      "url": "https://www.federalregister.gov/documents/2026/11/25/2026-24003/petition-for-rulemaking-to-consider-amendments-to-regulations-governing-interim-use-of-rights-of-way",
-      "summary": "Federal Register result for: public land sale",
-      "status": "unverified_notice",
-      "evidence": {
-        "publication_date": "2026-11-25",
-        "document_type": "Proposed Rule",
-        "agencies": [
-          {
-            "raw_name": "SURFACE TRANSPORTATION BOARD",
-            "name": "Surface Transportation Board",
-            "id": 481,
-            "url": "https://www.federalregister.gov/agencies/surface-transportation-board",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/481",
-            "parent_id": null,
-            "slug": "surface-transportation-board"
           }
         ]
       },
