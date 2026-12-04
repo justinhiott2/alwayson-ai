@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-03T15:18:05.781327+00:00",
+  "checked_at": "2026-12-04T14:09:20.339752+00:00",
   "check_type": "official_source_link_health_only_not_docket_search",
   "county_count": 46,
   "county_coverage": {
@@ -11,8 +11,8 @@
   },
   "source_count": 117,
   "reachable": 90,
-  "restricted": 26,
-  "unreachable": 1,
+  "restricted": 24,
+  "unreachable": 3,
   "docket_checking": "manual_case_lookup_required_no_supported_public_api",
   "important": "This registry is a verified-source directory and monitoring checklist, not a statewide list of money owed. The bot cannot automatically determine entitlement or confirm current balances from these pages.",
   "sources": [
@@ -756,17 +756,17 @@
       "county": "Orangeburg",
       "kind": "county_website_url",
       "url": "https://www.orangeburgcounty.org/",
-      "status": "restricted",
-      "http_status": 403,
-      "detail": "Host refused or rate-limited automated link check; open manually."
+      "status": "unreachable",
+      "http_status": null,
+      "detail": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
     },
     {
       "county": "Orangeburg",
       "kind": "tax_office_url",
       "url": "https://www.orangeburgcounty.org/m/directory/department?did=83",
-      "status": "restricted",
-      "http_status": 403,
-      "detail": "Host refused or rate-limited automated link check; open manually."
+      "status": "unreachable",
+      "http_status": null,
+      "detail": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
     },
     {
       "county": "Pickens",
