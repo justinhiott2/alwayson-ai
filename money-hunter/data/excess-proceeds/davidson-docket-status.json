@@ -1,9 +1,15 @@
 {
-  "checked_at": "2026-12-04T14:09:20.478375+00:00",
+  "checked_at": "2026-12-05T14:00:20.667332+00:00",
   "source_index_url": "https://chanceryclerkandmaster.nashville.gov/cases/motion-dockets/",
   "check_type": "official_published_motion_docket_pdf_scan_case_level_only",
-  "pdfs_checked": 2,
+  "pdfs_checked": 3,
   "pdfs": [
+    {
+      "url": "https://chanceryclerkandmaster.nashville.gov/wp-content/uploads/12.4.26-Part-II-Response-Docket.pdf",
+      "docket_date": "2026-12-04",
+      "pages": 7,
+      "matched_case_events": 0
+    },
     {
       "url": "https://chanceryclerkandmaster.nashville.gov/wp-content/uploads/12.4.26-Part-III-Response-Docket.pdf",
       "docket_date": "2026-12-04",
