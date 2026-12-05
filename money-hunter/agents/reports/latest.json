@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T13:37:34.234950+00:00",
+  "generated_at": "2026-12-05T13:23:36.175940+00:00",
   "mode": "free_public_source_autonomous_scan",
   "important": "This run searches public APIs where available and refreshes official source links. It does not perform personal claimant searches, prove ownership, submit claims, bid, sign contracts, or confirm income.",
   "agents": [
@@ -1515,6 +1515,30 @@
     {
       "agent": "Land & Public Notice",
       "type": "federal_notice",
+      "title": "Certain Existing Chemicals; Request To Submit Unpublished Health and Safety Data Under the Toxic Substances Control ACT (TSCA); Revision to Regulation",
+      "url": "https://www.federalregister.gov/documents/2026/12/07/2026-24726/certain-existing-chemicals-request-to-submit-unpublished-health-and-safety-data-under-the-toxic",
+      "summary": "Federal Register result for: government property disposal",
+      "status": "unverified_notice",
+      "evidence": {
+        "publication_date": "2026-12-07",
+        "document_type": "Proposed Rule",
+        "agencies": [
+          {
+            "raw_name": "ENVIRONMENTAL PROTECTION AGENCY",
+            "name": "Environmental Protection Agency",
+            "id": 145,
+            "url": "https://www.federalregister.gov/agencies/environmental-protection-agency",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/145",
+            "parent_id": null,
+            "slug": "environmental-protection-agency"
+          }
+        ]
+      },
+      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
+    },
+    {
+      "agent": "Land & Public Notice",
+      "type": "federal_notice",
       "title": "Direct Sale of Public Land for Affordable Housing Purposes in the City of Las Vegas, Nevada",
       "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24524/direct-sale-of-public-land-for-affordable-housing-purposes-in-the-city-of-las-vegas-nevada",
       "summary": "Federal Register result for: government property disposal",
@@ -1777,30 +1801,6 @@
             "json_url": "https://www.federalregister.gov/api/v1/agencies/53",
             "parent_id": 227,
             "slug": "coast-guard"
-          }
-        ]
-      },
-      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
-    },
-    {
-      "agent": "Land & Public Notice",
-      "type": "federal_notice",
-      "title": "Executive Compensation Disclosure Reform",
-      "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23555/executive-compensation-disclosure-reform",
-      "summary": "Federal Register result for: government property disposal",
-      "status": "unverified_notice",
-      "evidence": {
-        "publication_date": "2026-11-19",
-        "document_type": "Proposed Rule",
-        "agencies": [
-          {
-            "raw_name": "SECURITIES AND EXCHANGE COMMISSION",
-            "name": "Securities and Exchange Commission",
-            "id": 466,
-            "url": "https://www.federalregister.gov/agencies/securities-and-exchange-commission",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/466",
-            "parent_id": null,
-            "slug": "securities-and-exchange-commission"
           }
         ]
       },
