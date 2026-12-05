@@ -85,13 +85,19 @@ try {
   check("Family workspace has privacy warning", await familyPage.getByText(/Do not enter Social Security numbers/i).count() > 0);
   await familyPage.locator("#personName").fill("Family Browser Test");
   await familyPage.locator("#aliases").fill("Former Test Name");
-  await familyPage.locator("#states").fill("South Carolina");
+  await familyPage.locator("#states").fill("South Carolina\nNorth Carolina");
   await familyPage.locator("#savePerson").click();
   check("Family profile saves locally", await familyPage.locator("#people").getByText("Family Browser Test").count() > 0);
   await familyPage.reload({ waitUntil: "domcontentloaded" });
   check("Family profile persists after reload", await familyPage.locator("#people").getByText("Family Browser Test").count() > 0);
+  const familyData = await familyPage.evaluate(() => JSON.parse(localStorage.getItem("moneyHunterFamilyProfilesV1") || "[]"));
+  check("Family names and multi-line states remain intact",
+    familyData[0]?.aliases?.[0] === "Former Test Name" &&
+    JSON.stringify(familyData[0]?.states) === JSON.stringify(["South Carolina", "North Carolina"]));
   await familyPage.locator("[data-plan='0']").click();
-  check("Family checklist is generated", await familyPage.locator("#plan-0").getByText(/South Carolina/).count() > 0);
+  check("Family checklist includes every complete state name",
+    await familyPage.locator("#plan-0").getByText("South Carolina", { exact: false }).count() > 0 &&
+    await familyPage.locator("#plan-0").getByText("North Carolina", { exact: false }).count() > 0);
   await familyPage.close();
   const directoryPage = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
   directoryPage.on("pageerror", error => errors.push(error.message));
