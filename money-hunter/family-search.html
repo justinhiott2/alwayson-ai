@@ -58,7 +58,7 @@ button,.btn{border:0;border-radius:8px;padding:10px 13px;background:var(--gold);
     const entities = {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"};
     return entities[ch];
   });
-  const parseLines = value => value.split(/[\\n,]/).map(x => x.trim()).filter(Boolean).slice(0,30);
+  const parseLines = value => value.split(/[\n,]/).map(x => x.trim()).filter(Boolean).slice(0,30);
   function render() {
     $("count").textContent = people.length + " saved";
     $("people").innerHTML = people.length ? people.map((p,i) => {
@@ -124,7 +124,7 @@ button,.btn{border:0;border-radius:8px;padding:10px 13px;background:var(--gold);
         "Former names: " + (p.aliases || []).join(", "),"States / locations: " + (p.states || []).join(", "),
         "","Official state directory: https://unclaimed.org/search/",
         "MissingMoney: https://www.missingmoney.com/","Federal guide: https://www.usa.gov/unclaimed-money",
-        "Verify every possible match with the official agency."].join("\\n");
+        "Verify every possible match with the official agency."].join("\n");
       try { await navigator.clipboard.writeText(text); button.textContent = "Copied"; }
       catch { window.prompt("Copy this checklist:", text); }
     }
