@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220"><title>Money Hunter — Family Search Workspace</title>
+<style>
+:root{color-scheme:dark;--bg:#090d16;--panel:#121a29;--line:#293951;--gold:#e8bd58;--muted:#a9b5c8;--green:#63d6a2;--blue:#8fc7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#18253a 0,transparent 40%),var(--bg);color:#eef3fa;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:20px max(16px,calc((100% - 1050px)/2));background:#0b1220;border-bottom:1px solid var(--line)}h1{margin:0;color:var(--gold);font-size:1.35rem}.muted,small{color:var(--muted)}a{color:#f0ca70}.wrap{max-width:1050px;margin:auto;padding:18px 14px 40px}.panel,.person{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:13px}
+.notice{border-left:3px solid var(--gold);background:#211d13;color:#f4dfaa;padding:12px;border-radius:8px;margin:12px 0}.notice.safe{border-color:var(--green);background:#10251f;color:#b9f3d9}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.field{margin:9px 0}label{display:block;color:#c5d0df;font-size:.85rem;margin-bottom:4px}input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:#0b1220;color:white;font:inherit}textarea{min-height:75px}
+button,.btn{border:0;border-radius:8px;padding:10px 13px;background:var(--gold);color:#17130a;font-weight:750;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}button.secondary,.btn.secondary{background:#26354b;color:#eef3fa;border:1px solid #3b4d68}button.danger{background:#482c32;color:#ffd9d4;border:1px solid #75454b}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row>*{flex:0 0 auto}.tag{font-size:.75rem;border:1px solid var(--line);border-radius:20px;padding:2px 8px;color:var(--muted)}.person h3{margin:0;color:var(--gold)}.person p{margin:6px 0}.resource{padding:12px 0;border-bottom:1px solid var(--line)}.resource:last-child{border:0}.resource p{margin:4px 0}.tiny{font-size:.78rem}.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}
+@media(max-width:600px){.wrap{padding:12px}.panel,.person{padding:13px}.row button,.row .btn{flex:1}}
+</style></head>
+<body>
+<header><h1>✦ MONEY HUNTER — FAMILY SEARCH</h1><p class="muted">Organize legitimate money searches for yourself and family members</p><a href="./index.html">← Back to Money Hunter dashboard</a></header>
+<main class="wrap">
+<section class="panel">
+<h2>One place to organize family searches</h2>
+<p class="muted">Create a separate search checklist for each relative. The app keeps these profiles on this device only and helps you open official search resources.</p>
+<div class="notice"><b>Privacy first:</b> Do not enter Social Security numbers, dates of birth, bank details, passwords, identity-document numbers, or upload IDs. Use this workspace only with a relative's permission. Profiles are saved in this browser's local storage and are not synced to an account.</div>
+<div class="notice safe"><b>Who can claim?</b> A possible match is not proof of ownership. The person legally entitled to the funds must complete the agency's verification. For a deceased relative, only an authorized heir, beneficiary, executor, or legal representative should follow the agency's estate process.</div>
+</section>
+<section class="panel">
+<h2>Add a family member</h2>
+<div class="grid">
+<div class="field"><label for="personName">Name to search</label><input id="personName" maxlength="100" autocomplete="off" placeholder="Full name"></div>
+<div class="field"><label for="aliases">Former names or spelling variations (one per line)</label><textarea id="aliases" maxlength="600" placeholder="Former last name&#10;Alternate spelling"></textarea></div>
+<div class="field"><label for="states">States where they lived, worked, owned property, or did business</label><textarea id="states" maxlength="600" placeholder="South Carolina&#10;North Carolina&#10;Georgia"></textarea></div>
+<div class="field"><label for="notes">Private reminder (optional; do not enter sensitive information)</label><input id="notes" maxlength="160" placeholder="Example: check former employer"></div>
+</div>
+<div class="row"><button id="savePerson">Save family search</button><button class="secondary" id="clearForm">Clear</button><span class="tiny muted" id="formStatus" aria-live="polite"></span></div>
+</section>
+<section class="panel">
+<div class="row"><div><h2>Family search list</h2><p class="tiny muted">Each profile gets its own checklist. Delete profiles when no longer needed.</p></div><span class="tag" id="count">0 saved</span></div>
+<div id="people"><div class="empty">No family profiles yet. Add the first person above.</div></div>
+<div class="row"><button class="secondary" id="exportBackup">Export local backup</button><button class="secondary" id="importBackup">Import backup</button><input id="backupFile" type="file" accept="application/json" hidden></div>
+<p class="tiny muted">Exported backups contain the names and locations you entered. Keep the file private and delete it when no longer needed.</p>
+</section>
+<section class="panel">
+<h2>Official search resources</h2>
+<div class="resource"><b>South Carolina Unclaimed Property</b><p class="tiny muted">Start here for South Carolina residents, former residents, workers, businesses, and eligible family representatives.</p><a class="btn" href="https://southcarolina.findyourunclaimedproperty.com/" target="_blank" rel="noopener noreferrer">Open South Carolina official search ↗</a></div>
+<div class="resource"><b>NAUPA official state directory</b><p class="tiny muted">Choose the official unclaimed-property program for every state on a person's history list.</p><a class="btn secondary" href="https://unclaimed.org/search/" target="_blank" rel="noopener noreferrer">Find official state programs ↗</a></div>
+<div class="resource"><b>MissingMoney national search</b><p class="tiny muted">Search participating state databases. Not every state or property type is included.</p><a class="btn secondary" href="https://www.missingmoney.com/" target="_blank" rel="noopener noreferrer">Open MissingMoney ↗</a></div>
+<div class="resource"><b>USA.gov federal unclaimed money guide</b><p class="tiny muted">Find separate federal resources for wages, pensions, tax refunds, savings bonds, bank failures, and more.</p><a class="btn secondary" href="https://www.usa.gov/unclaimed-money" target="_blank" rel="noopener noreferrer">Open federal guide ↗</a></div>
+</section>
+<section class="panel"><h2>How to use a family checklist</h2><ol class="muted"><li>Ask the family member's permission and confirm the names and states they want searched.</li><li>Open each relevant state's official portal and search current and former names.</li><li>Check federal categories only when they fit the person's history, such as a former employer pension or unpaid wages.</li><li>Open possible records on the agency's own website and verify the details privately.</li><li>Let the rightful owner or authorized representative submit the claim directly. Never pay a third party just to search an official database.</li></ol></section>
+<footer class="tiny muted">Money Hunter is an organizer and official-source directory, not a government agency, law firm, or claims administrator. It does not verify private claimant records or guarantee recovery.</footer>
+</main>
+<script>
+(()=> {
+  "use strict";
+  const KEY = "moneyHunterFamilyProfilesV1";
+  const $ = id => document.getElementById(id);
+  let people = [];
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => {
+    const entities = {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"};
+    return entities[ch];
+  });
+  const parseLines = value => value.split(/[\\n,]/).map(x => x.trim()).filter(Boolean).slice(0,30);
+  function render() {
+    $("count").textContent = people.length + " saved";
+    $("people").innerHTML = people.length ? people.map((p,i) => {
+      const states = Array.isArray(p.states) ? p.states : [];
+      const aliases = Array.isArray(p.aliases) ? p.aliases : [];
+      return '<article class="person"><div class="row"><div style="flex:1"><h3>' + esc(p.name) +
+        '</h3><p class="tiny muted">Added ' + esc(p.createdAt ? new Date(p.createdAt).toLocaleDateString() : "date unavailable") +
+        '</p></div><button class="danger" data-delete="' + i + '" aria-label="Delete ' + esc(p.name) +
+        '">Delete</button></div><p><b>Former names:</b> ' + esc(aliases.join(", ") || "None listed") +
+        '</p><p><b>States / locations:</b> ' + esc(states.join(", ") || "Add locations when known") +
+        '</p><p class="tiny muted">' + esc(p.notes || "") +
+        '</p><div class="row"><button data-plan="' + i + '">Build search checklist</button>' +
+        '<button class="secondary" data-copy="' + i + '">Copy name checklist</button></div><div id="plan-' + i + '"></div></article>';
+    }).join("") : '<div class="empty">No family profiles yet. Add the first person above.</div>';
+  }
+  function persist() {
+    try { localStorage.setItem(KEY, JSON.stringify(people)); $("formStatus").textContent = "Saved on this device."; }
+    catch { $("formStatus").textContent = "Browser storage is unavailable. Export a backup or enable local storage."; }
+    render();
+  }
+  function load() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || "[]");
+      people = Array.isArray(saved) ? saved.filter(p => p && typeof p.name === "string") : [];
+    } catch { people = []; }
+    render();
+  }
+  function clearForm() { ["personName","aliases","states","notes"].forEach(id => { $(id).value = ""; }); }
+  $("savePerson").addEventListener("click", () => {
+    const name = $("personName").value.trim();
+    if (!name) { $("formStatus").textContent = "Enter a name first."; return; }
+    people.push({name, aliases:parseLines($("aliases").value), states:parseLines($("states").value),
+      notes:$("notes").value.trim(), createdAt:new Date().toISOString()});
+    persist(); clearForm();
+  });
+  $("clearForm").addEventListener("click", () => { clearForm(); $("formStatus").textContent = "Form cleared."; });
+  $("people").addEventListener("click", async event => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    if (button.hasAttribute("data-delete")) {
+      const index = Number(button.dataset.delete);
+      if (Number.isInteger(index) && index >= 0 && index < people.length &&
+          window.confirm("Delete this family search profile from this device?")) {
+        people.splice(index,1); persist();
+      }
+      return;
+    }
+    if (button.hasAttribute("data-plan")) {
+      const index = Number(button.dataset.plan), p = people[index];
+      if (!p) return;
+      const terms = [p.name, ...(Array.isArray(p.aliases) ? p.aliases : [])].map(esc).join(" / ");
+      const states = Array.isArray(p.states) && p.states.length ? p.states : ["Add a state or location when known"];
+      $("plan-" + index).innerHTML = '<div class="notice"><b>Search checklist for ' + esc(p.name) +
+        '</b><ol>' + states.map(state => '<li>Search ' + esc(state) +
+        ' official unclaimed-property portal for: ' + terms + '</li>').join("") +
+        '</ol><p class="tiny">Review relevant federal categories too. Verify every possible result with the official agency.</p></div>';
+      return;
+    }
+    if (button.hasAttribute("data-copy")) {
+      const p = people[Number(button.dataset.copy)];
+      if (!p) return;
+      const text = ["Money Hunter family search checklist","Name: " + p.name,
+        "Former names: " + (p.aliases || []).join(", "),"States / locations: " + (p.states || []).join(", "),
+        "","Official state directory: https://unclaimed.org/search/",
+        "MissingMoney: https://www.missingmoney.com/","Federal guide: https://www.usa.gov/unclaimed-money",
+        "Verify every possible match with the official agency."].join("\\n");
+      try { await navigator.clipboard.writeText(text); button.textContent = "Copied"; }
+      catch { window.prompt("Copy this checklist:", text); }
+    }
+  });
+  $("exportBackup").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify({version:1,profiles:people},null,2)], {type:"application/json"});
+    const url = URL.createObjectURL(blob), anchor = document.createElement("a");
+    anchor.href = url; anchor.download = "money-hunter-family-backup.json"; anchor.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  $("importBackup").addEventListener("click", () => $("backupFile").click());
+  $("backupFile").addEventListener("change", async event => {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text()), rows = Array.isArray(data) ? data : data.profiles;
+      if (!Array.isArray(rows)) throw new Error("Invalid backup");
+      if (window.confirm("Replace the family profiles saved on this device with " + rows.length + " imported profile(s)?")) {
+        people = rows.filter(p => p && typeof p.name === "string").slice(0,100); persist();
+      }
+    } catch { window.alert("Could not import this backup file."); }
+    event.target.value = "";
+  });
+  load();
+})();
+</script>
+</body></html>

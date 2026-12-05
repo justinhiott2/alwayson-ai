@@ -78,6 +78,32 @@ try {
     const report = await reportResponse.json().catch(() => null);
     check("Latest research report is valid JSON", Boolean(report && typeof report === "object"));
   }
+  const familyPage = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+  familyPage.on("pageerror", error => errors.push(error.message));
+  const familyResponse = await familyPage.goto(new URL("family-search.html", baseURL).toString(), { waitUntil: "domcontentloaded" });
+  check("Family search workspace loads", Boolean(familyResponse && familyResponse.ok()), familyResponse ? "HTTP " + familyResponse.status() : "No response");
+  check("Family workspace has privacy warning", await familyPage.getByText(/Do not enter Social Security numbers/i).count() > 0);
+  await familyPage.locator("#personName").fill("Family Browser Test");
+  await familyPage.locator("#aliases").fill("Former Test Name");
+  await familyPage.locator("#states").fill("South Carolina");
+  await familyPage.locator("#savePerson").click();
+  check("Family profile saves locally", await familyPage.locator("#people").getByText("Family Browser Test").count() > 0);
+  await familyPage.reload({ waitUntil: "domcontentloaded" });
+  check("Family profile persists after reload", await familyPage.locator("#people").getByText("Family Browser Test").count() > 0);
+  await familyPage.locator("[data-plan='0']").click();
+  check("Family checklist is generated", await familyPage.locator("#plan-0").getByText(/South Carolina/).count() > 0);
+  await familyPage.close();
+  const directoryPage = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+  directoryPage.on("pageerror", error => errors.push(error.message));
+  const directoryResponse = await directoryPage.goto(new URL("nationwide-directory.html", baseURL).toString(), { waitUntil: "domcontentloaded" });
+  check("Nationwide directory loads", Boolean(directoryResponse && directoryResponse.ok()), directoryResponse ? "HTTP " + directoryResponse.status() : "No response");
+  check("Nationwide directory lists 50 states plus DC and territories", await directoryPage.locator("#stateCards .card").count() === 54);
+  check("South Carolina is the first state listing", (await directoryPage.locator("#stateCards .card h3").first().innerText()) === "South Carolina");
+  await directoryPage.locator("#stateSearch").fill("Texas");
+  check("State directory search filters correctly", await directoryPage.locator("#stateCards .card h3").allInnerTexts().then(names => names.length === 1 && names[0] === "Texas"));
+  await directoryPage.locator("#stateSearch").fill("");
+  check("Federal money-search categories render", await directoryPage.locator("#federalCards .card").count() >= 10);
+  await directoryPage.close();
   check("No uncaught browser JavaScript errors", errors.length === 0, errors.slice(0, 5).join(" | "));
 } catch (error) {
   check("Browser test run completed without a fatal exception", false, error.stack || error.message);
