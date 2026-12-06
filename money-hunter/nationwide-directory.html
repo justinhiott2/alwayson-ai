@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1220"><title>Money Hunter — Nationwide Official Money Search</title>
+<style>
+:root{color-scheme:dark;--bg:#090d16;--panel:#121a29;--line:#293951;--gold:#e8bd58;--muted:#a9b5c8;--green:#63d6a2;--blue:#8fc7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#18253a 0,transparent 40%),var(--bg);color:#eef3fa;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px max(16px,calc((100% - 1100px)/2));background:#0b1220;border-bottom:1px solid var(--line)}h1{margin:0;color:var(--gold);font-size:1.3rem}h2{margin:0 0 8px}.muted,small{color:var(--muted)}a{color:#f0ca70}.wrap{max-width:1100px;margin:auto;padding:16px 14px 40px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:13px}.hero{background:linear-gradient(120deg,#172337,#111a2a);border-color:#3c4a60}.hero h2{font-size:1.55rem;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.field{margin:9px 0}label{display:block;color:#c5d0df;font-size:.85rem;margin-bottom:4px}input,select{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:#0b1220;color:#fff;font:inherit}
+button,.btn{border:0;border-radius:9px;padding:10px 13px;background:var(--gold);color:#17130a;font-weight:750;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}button.secondary,.btn.secondary{background:#26354b;color:#eef3fa;border:1px solid #3b4d68}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row>*{flex:0 0 auto}.notice{border-left:3px solid var(--gold);padding:11px 13px;background:#211d13;color:#f4dfaa;border-radius:7px;margin:12px 0}.notice.safe{border-color:var(--green);background:#10251f;color:#b9f3d9}
+.card{padding:13px;border:1px solid var(--line);border-radius:11px;background:#0d1522;display:flex;flex-direction:column;gap:7px}.card h3{margin:0;color:var(--gold);font-size:1rem}.card p{margin:0;font-size:.82rem;color:var(--muted)}.card .row{margin-top:auto;padding-top:5px}.pill{font-size:.72rem;border:1px solid #3b4d68;border-radius:30px;padding:2px 8px;color:#bcd0e8;display:inline-block}.pill.sc{border-color:#80652b;color:var(--gold)}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:10px}.empty{padding:22px;text-align:center;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}.tiny{font-size:.78rem}.source{padding:12px 0;border-bottom:1px solid var(--line)}.source:last-child{border:0}
+@media(max-width:600px){.wrap{padding:12px}.panel{padding:13px}.row button,.row .btn{flex:1}.card{min-width:0}}
+</style></head><body>
+<header><h1>✦ MONEY HUNTER — NATIONWIDE OFFICIAL SEARCH</h1><p class="muted">Find the right public agency for every state and major federal money category</p><a href="./index.html">← Back to Money Hunter dashboard</a></header>
+<main class="wrap">
+<section class="panel hero"><span class="pill">Free-first public directory</span><h2>Search all 50 states, D.C. and federal programs</h2><p class="muted">Start with every state where the person lived, worked, owned property, or did business. Then check federal programs that fit their history.</p><div class="row"><a class="btn" href="https://www.missingmoney.com/" target="_blank" rel="noopener noreferrer">Search participating states on MissingMoney ↗</a><a class="btn secondary" href="https://unclaimed.org/search/" target="_blank" rel="noopener noreferrer">NAUPA state directory ↗</a></div></section>
+<section class="panel"><div class="notice safe"><b>Free official searches.</b> State unclaimed-property programs generally let the public search without paying. Money Hunter never asks for a Social Security number, date of birth, bank login, card number, or identity documents just to search.</div><div class="notice"><b>Important:</b> There is no single database for all missing money. A directory link is not a personal search result. Open the agency website, search there, and verify any possible match. Only the rightful owner or authorized legal representative should file a claim.</div><p class="tiny muted" id="reviewed">Catalog source review: December 3, 2026. Individual website uptime is not guaranteed; report broken or redirected links.</p></section>
+<section class="panel"><h2>Find a state or territory</h2><div class="grid"><div class="field"><label for="stateSearch">Search by state name or abbreviation</label><input id="stateSearch" type="search" placeholder="Try South Carolina, SC, Texas…"></div><div class="field"><label for="stateRegion">Filter by region</label><select id="stateRegion"><option value="all">All states and territories</option><option value="South">South</option><option value="Northeast">Northeast</option><option value="Midwest">Midwest</option><option value="West">West</option><option value="Territory">U.S. territories</option></select></div></div><div class="row"><span class="pill" id="stateCount">54 official program links</span><span class="tiny muted">South Carolina is shown first</span></div><div class="list" id="stateCards" style="margin-top:12px"></div></section>
+<section class="panel"><h2>Federal and national money searches</h2><p class="muted tiny">These are separate programs. Choose categories that fit the person's work, benefits, banking, mortgage, investment, or court history.</p><div class="grid" id="federalCards"></div></section>
+<section class="panel"><h2>Family search checklist</h2><p class="muted">Use this sequence for each family member. Get permission before searching another living person's name. For a deceased relative, follow the agency's heir, beneficiary, executor, or personal-representative process.</p><ol class="muted"><li>Write down the person's current and former names, spelling variations, and states they lived or worked in.</li><li>Search every relevant state above, including states where an employer, bank, insurer, or business may have been located.</li><li>Search the federal categories above that match their history: wages, pensions, VA or FHA insurance, tax refunds, savings bonds, bank failures, securities enforcement, or bankruptcy funds.</li><li>Record the agency name and official property/reference details only. Keep identity documents and sensitive numbers out of Money Hunter.</li><li>Confirm the record and claim requirements on the official agency website. Submit only through the official agency process.</li></ol><div class="row"><a class="btn secondary" href="./family-search.html">Open Family Search Workspace ↗</a><a class="btn secondary" href="https://www.usa.gov/unclaimed-money" target="_blank" rel="noopener noreferrer">USA.gov guide ↗</a></div></section>
+<section class="panel"><h2>Report a broken link or suggest a source</h2><p class="muted tiny">If an agency moved its website, use the official state or federal department homepage to confirm the new destination. Do not send personal identity information in a link report.</p><div class="field"><label for="linkIssue">State / category and what happened</label><input id="linkIssue" maxlength="250" placeholder="Example: Maine unclaimed property link redirects"></div><button id="copyIssue">Copy link report</button><span id="issueStatus" class="tiny muted" aria-live="polite"></span></section>
+<footer class="tiny muted">Money Hunter is an independent public-information organizer, not a government agency, claims administrator, law firm, or financial institution. This directory does not access private claimant records, confirm ownership, or guarantee recovery. Government agencies control eligibility, evidence requirements, deadlines, and payment.</footer>
+</main>
+<script>
+(()=>{'use strict';
+const states=[
+{name:'South Carolina',code:'SC',region:'South',url:'https://www.treasurer.sc.gov/what-we-do/for-citizens/unclaimed-property-program/',authority:'South Carolina Treasurer'},
+{name:'Alabama',code:'AL',region:'South',url:'https://alabama.findyourunclaimedproperty.com/',authority:'Alabama State Treasury'},
+{name:'Arkansas',code:'AR',region:'South',url:'https://auditor.ar.gov/unclaimed-property/',authority:'Arkansas Auditor of State'},
+{name:'Delaware',code:'DE',region:'South',url:'https://unclaimedproperty.delaware.gov/',authority:'Delaware Department of Finance'},
+{name:'Florida',code:'FL',region:'South',url:'https://fltreasurehunt.gov/',authority:'Florida Department of Financial Services'},
+{name:'Georgia',code:'GA',region:'South',url:'https://dor.georgia.gov/unclaimed-property-program',authority:'Georgia Department of Revenue'},
+{name:'Kentucky',code:'KY',region:'South',url:'https://treasury.ky.gov/unclaimedproperty',authority:'Kentucky State Treasurer'},
+{name:'Louisiana',code:'LA',region:'South',url:'https://www.lacashclaim.org/',authority:'Louisiana State Treasury'},
+{name:'Maryland',code:'MD',region:'South',url:'https://www.marylandtaxes.gov/unclaimed-property/index.php',authority:'Comptroller of Maryland'},
+{name:'Mississippi',code:'MS',region:'South',url:'https://treasury.ms.gov/for-citizens/unclaimed-property/',authority:'Mississippi State Treasury'},
+{name:'North Carolina',code:'NC',region:'South',url:'https://www.nccash.com/',authority:'North Carolina Department of State Treasurer'},
+{name:'Oklahoma',code:'OK',region:'South',url:'https://www.oktreasure.com/',authority:'Oklahoma State Treasurer'},
+{name:'Tennessee',code:'TN',region:'South',url:'https://claimittn.gov/',authority:'Tennessee Department of Treasury'},
+{name:'Texas',code:'TX',region:'South',url:'https://claimittexas.org/',authority:'Texas Comptroller'},
+{name:'Virginia',code:'VA',region:'South',url:'https://vamoneysearch.org/',authority:'Virginia Department of Treasury'},
+{name:'West Virginia',code:'WV',region:'South',url:'https://www.wvtreasury.com/Unclaimed-Property/Search-Claim',authority:'West Virginia State Treasurer'},
+{name:'District of Columbia',code:'DC',region:'South',url:'https://dc.findyourunclaimedproperty.com/',authority:'D.C. Office of Finance and Treasury'},
+{name:'Connecticut',code:'CT',region:'Northeast',url:'https://ctbiglist.gov/',authority:'Connecticut State Treasurer'},
+{name:'Maine',code:'ME',region:'Northeast',url:'https://maineunclaimedproperty.gov/',authority:'Maine State Treasurer'},
+{name:'Massachusetts',code:'MA',region:'Northeast',url:'https://www.findmassmoney.com/',authority:'Massachusetts State Treasurer'},
+{name:'New Hampshire',code:'NH',region:'Northeast',url:'https://newhampshire.findyourunclaimedproperty.com/',authority:'New Hampshire State Treasury'},
+{name:'New Jersey',code:'NJ',region:'Northeast',url:'https://www.unclaimedproperty.nj.gov/',authority:'New Jersey Department of the Treasury'},
+{name:'New York',code:'NY',region:'Northeast',url:'https://www.osc.state.ny.us/unclaimed-funds',authority:'New York State Comptroller'},
+{name:'Pennsylvania',code:'PA',region:'Northeast',url:'https://www.patreasury.gov/unclaimed-property/',authority:'Pennsylvania Treasury'},
+{name:'Rhode Island',code:'RI',region:'Northeast',url:'https://findrimoney.com/',authority:'Rhode Island General Treasurer'},
+{name:'Vermont',code:'VT',region:'Northeast',url:'https://www.vermonttreasurer.gov/content/unclaimed-property',authority:'Vermont State Treasurer'},
+{name:'Illinois',code:'IL',region:'Midwest',url:'https://icash.illinoistreasurer.gov/',authority:'Illinois State Treasurer'},
+{name:'Indiana',code:'IN',region:'Midwest',url:'https://indianaunclaimed.gov/',authority:'Indiana Attorney General'},
+{name:'Iowa',code:'IA',region:'Midwest',url:'https://www.iowatreasurer.gov/For-Citizens/Unclaimed-Property',authority:'Iowa State Treasurer'},
+{name:'Kansas',code:'KS',region:'Midwest',url:'https://kansascash.ks.gov/',authority:'Kansas State Treasurer'},
+{name:'Michigan',code:'MI',region:'Midwest',url:'https://unclaimedproperty.michigan.gov/',authority:'Michigan Department of Treasury'},
+{name:'Minnesota',code:'MN',region:'Midwest',url:'https://mn.gov/commerce/money/unclaimed-property/',authority:'Minnesota Department of Commerce'},
+{name:'Missouri',code:'MO',region:'Midwest',url:'https://treasurer.mo.gov/UnclaimedProperty/',authority:'Missouri State Treasurer'},
+{name:'Nebraska',code:'NE',region:'Midwest',url:'https://nebraskalostcash.nebraska.gov/',authority:'Nebraska State Treasurer'},
+{name:'North Dakota',code:'ND',region:'Midwest',url:'https://unclaimedproperty.nd.gov/',authority:'North Dakota Department of Trust Lands'},
+{name:'Ohio',code:'OH',region:'Midwest',url:'https://www.com.ohio.gov/unfd/',authority:'Ohio Department of Commerce'},
+{name:'South Dakota',code:'SD',region:'Midwest',url:'https://southdakota.findyourunclaimedproperty.com/',authority:'South Dakota State Treasurer'},
+{name:'Wisconsin',code:'WI',region:'Midwest',url:'https://www.revenue.wi.gov/Pages/UnclaimedProperty/Home.aspx',authority:'Wisconsin Department of Revenue'},
+{name:'Alaska',code:'AK',region:'West',url:'https://treasury.dor.alaska.gov/Unclaimed-Property.aspx',authority:'Alaska Department of Revenue'},
+{name:'Arizona',code:'AZ',region:'West',url:'https://azdor.gov/unclaimed-property',authority:'Arizona Department of Revenue'},
+{name:'California',code:'CA',region:'West',url:'https://www.sco.ca.gov/upd_msg.html',authority:'California State Controller'},
+{name:'Colorado',code:'CO',region:'West',url:'https://colorado.findyourunclaimedproperty.com/',authority:'Colorado State Treasurer'},
+{name:'Hawaii',code:'HI',region:'West',url:'https://budget.hawaii.gov/finance/unclaimedproperty/',authority:'Hawaii Department of Budget and Finance'},
+{name:'Idaho',code:'ID',region:'West',url:'https://yourmoney.idaho.gov/',authority:'Idaho State Treasurer'},
+{name:'Montana',code:'MT',region:'West',url:'https://mtrevenue.gov/unclaimed-property/',authority:'Montana Department of Revenue'},
+{name:'Nevada',code:'NV',region:'West',url:'https://www.nevadatreasurer.gov/Unclaimed_Property/UP_Home/',authority:'Nevada State Treasurer'},
+{name:'New Mexico',code:'NM',region:'West',url:'https://www.tax.newmexico.gov/individuals/what-is-unclaimed-property/search-unclaimed-property/',authority:'New Mexico Taxation and Revenue'},
+{name:'Oregon',code:'OR',region:'West',url:'https://oregon.findyourunclaimedproperty.com/',authority:'Oregon State Treasury'},
+{name:'Utah',code:'UT',region:'West',url:'https://mycash.utah.gov/',authority:'Utah State Treasurer'},
+{name:'Washington',code:'WA',region:'West',url:'https://ucp.dor.wa.gov/',authority:'Washington Department of Revenue'},
+{name:'Wyoming',code:'WY',region:'West',url:'https://statetreasurer.wyo.gov/unclaimed-property/',authority:'Wyoming State Treasurer'},
+{name:'Guam',code:'GU',region:'Territory',url:'https://doa.guam.gov/',authority:'Guam Department of Administration'},
+{name:'Puerto Rico',code:'PR',region:'Territory',url:'https://www.ocif.pr.gov/consumidores',authority:'Puerto Rico Office of the Commissioner of Financial Institutions — verify the current public search or claim route'},
+{name:'U.S. Virgin Islands',code:'VI',region:'Territory',url:'https://ltg.gov.vi/departments/banking-insurance-and-financial-regulation/',authority:'U.S. Virgin Islands Office of the Lieutenant Governor'}
+];
+const federal=[
+{name:'Unpaid wages / back pay',authority:'U.S. Department of Labor',detail:'Search wage and hour back-wage cases for unpaid wages identified by the Department of Labor.',url:'https://webapps.dol.gov/wow/',category:'Employment'},
+{name:'Former-employer pensions',authority:'Pension Benefit Guaranty Corporation',detail:'Find certain unclaimed pension benefits from terminated defined-benefit pension plans.',url:'https://www.pbgc.gov/workers-retirees/find-unclaimed-retirement-benefits/search-unclaimed',category:'Retirement'},
+{name:'VA life insurance',authority:'U.S. Department of Veterans Affairs',detail:'Search VA life-insurance funds for eligible veterans and beneficiaries.',url:'https://insurance.va.gov/UnclaimedFunds/Search',category:'Insurance'},
+{name:'FHA mortgage insurance refunds',authority:'U.S. Department of Housing and Urban Development',detail:'Check whether a former FHA-insured mortgage may have an insurance premium refund.',url:'https://entp.hud.gov/dsrs/refunds/',category:'Insurance / Housing'},
+{name:'IRS tax refund status',authority:'Internal Revenue Service',detail:'Check a filed federal income-tax refund. This is not a general unclaimed-property database.',url:'https://www.irs.gov/refunds',category:'Taxes'},
+{name:'SEC enforcement distributions',authority:'U.S. Securities and Exchange Commission',detail:'Search for distributions from securities enforcement cases.',url:'https://www.sec.gov/enforcement-litigation/distributions-harmed-investors',category:'Investments'},
+{name:'Failed-bank unclaimed funds',authority:'Federal Deposit Insurance Corporation',detail:'Search for unclaimed funds connected with failed financial institutions.',url:'https://closedbanks.fdic.gov/funds/',category:'Banking'},
+{name:'Failed credit-union deposits',authority:'National Credit Union Administration',detail:'Find unclaimed deposits from liquidated credit unions.',url:'https://ncua.gov/support-services/conservatorships-liquidations/unclaimed-deposits',category:'Banking'},
+{name:'Matured savings bonds',authority:'U.S. Treasury / TreasuryDirect',detail:'Search Treasury securities and matured savings bonds. Treasury Hunt is the official TreasuryDirect search tool.',url:'https://www.treasurydirect.gov/savings-bonds/treasury-hunt/',category:'Savings bonds'},
+{name:'Bankruptcy court unclaimed funds',authority:'U.S. Courts',detail:'Search unclaimed funds held by bankruptcy courts for eligible creditors or owners.',url:'https://ucf.uscourts.gov/',category:'Bankruptcy'},
+{name:'Individual Indian Money (IIM) whereabouts',authority:'Bureau of Trust Funds Administration',detail:'For eligible Individual Indian Money account beneficiaries. Contact the Bureau of Trust Funds Administration for its current whereabouts search and claim instructions.',url:'https://www.doi.gov/ost/iim-accounts',category:'Trust accounts'},
+{name:'National unclaimed-property search',authority:'MissingMoney / NAUPA',detail:'Search participating state databases in one place, then follow links to the state agency to claim.',url:'https://www.missingmoney.com/',category:'Multi-state'},
+{name:'Official state program directory',authority:'NAUPA',detail:'Directory of state government unclaimed-property programs. State searches are free.',url:'https://unclaimed.org/search/',category:'Multi-state'}
+];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stateCards=document.getElementById('stateCards');
+function renderStates(){const q=document.getElementById('stateSearch').value.trim().toLowerCase(),r=document.getElementById('stateRegion').value;const rows=states.filter(s=>(r==='all'||s.region===r)&&(!q||(s.name+' '+s.code+' '+s.authority).toLowerCase().includes(q))).sort((a,b)=>a.code==='SC'?-1:b.code==='SC'?1:a.name.localeCompare(b.name));document.getElementById('stateCount').textContent=rows.length+' matching official program links';stateCards.innerHTML=rows.length?rows.map(s=>'<article class="card"><div class="row"><span class="pill '+(s.code==='SC'?'sc':'')+'">'+esc(s.code)+'</span><span class="pill">'+esc(s.region)+'</span></div><h3>'+esc(s.name)+'</h3><p>'+esc(s.authority)+'</p><div class="row"><a class="btn '+(s.code==='SC'?'':'secondary')+'" href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">Open official site ↗</a></div></article>').join(''):'<div class="empty">No matching state or territory. Try its full name or two-letter abbreviation.</div>'}
+function renderFederal(){document.getElementById('federalCards').innerHTML=federal.map(f=>'<article class="card"><div class="row"><span class="pill">'+esc(f.category)+'</span></div><h3>'+esc(f.name)+'</h3><p><b>'+esc(f.authority)+'</b></p><p>'+esc(f.detail)+'</p><div class="row"><a class="btn secondary" href="'+esc(f.url)+'" target="_blank" rel="noopener noreferrer">Open official resource ↗</a></div></article>').join('')}
+document.getElementById('stateSearch').addEventListener('input',renderStates);document.getElementById('stateRegion').addEventListener('change',renderStates);renderStates();renderFederal();
+document.getElementById('copyIssue').addEventListener('click',async()=>{const v=document.getElementById('linkIssue').value.trim();if(!v){document.getElementById('issueStatus').textContent='Describe the link issue first.';return}const txt='Money Hunter source directory link report: '+v;try{await navigator.clipboard.writeText(txt);document.getElementById('issueStatus').textContent='Copied. Send this report without personal information.'}catch{document.getElementById('issueStatus').textContent=txt}});
+})();
+</script></body></html>
