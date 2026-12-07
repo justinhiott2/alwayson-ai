@@ -1,112 +1,46 @@
 {
-  "checked_at": "2026-12-06T13:57:45.429956+00:00",
+  "status": "completed",
+  "checked_at": "2026-12-07T11:25:09.915336+00:00",
   "check_type": "official_source_availability_only",
-  "important": "This checks whether official websites respond. It does not search personal names, verify ownership, or establish that money is owed.",
+  "message": "Completed HTTP reachability checks for 5 official public sources; 4 responded. This does not search claimant records or verify entitlement.",
+  "reachable": 4,
+  "total": 5,
   "sources": [
     {
-      "name": "NAUPA state directory",
-      "url": "https://unclaimed.org/search/",
+      "label": "South Carolina Unclaimed Property",
+      "url": "https://southcarolina.findyourunclaimedproperty.com/",
       "status": "reachable",
       "http_status": 200,
-      "detail": ""
+      "checked_at": "2026-12-07T11:25:09.493855+00:00"
     },
     {
-      "name": "MissingMoney national search",
+      "label": "MissingMoney nationwide search",
       "url": "https://www.missingmoney.com/",
-      "status": "restricted",
+      "status": "check_failed",
       "http_status": 403,
-      "detail": "The host refused or limited automated checks; open the official site manually."
+      "note": "HTTP Error 403: Forbidden",
+      "checked_at": "2026-12-07T11:25:09.731429+00:00"
     },
     {
-      "name": "USA.gov unclaimed money guide",
+      "label": "SC state surplus real estate",
+      "url": "https://admin.sc.gov/services/real-estate",
+      "status": "reachable",
+      "http_status": 200,
+      "checked_at": "2026-12-07T11:25:09.749729+00:00"
+    },
+    {
+      "label": "SC procurement opportunities",
+      "url": "https://procurement.sc.gov/doing-biz",
+      "status": "reachable",
+      "http_status": 200,
+      "checked_at": "2026-12-07T11:25:09.885799+00:00"
+    },
+    {
+      "label": "USA.gov unclaimed money guide",
       "url": "https://www.usa.gov/unclaimed-money",
       "status": "reachable",
-      "http_status": 206,
-      "detail": ""
-    },
-    {
-      "name": "VA unclaimed life insurance",
-      "url": "https://insurance.va.gov/",
-      "status": "reachable",
       "http_status": 200,
-      "detail": ""
-    },
-    {
-      "name": "HUD FHA mortgage refunds",
-      "url": "https://entp.hud.gov/dsrs/refunds/",
-      "status": "reachable",
-      "http_status": 200,
-      "detail": ""
-    },
-    {
-      "name": "IRS tax refund status",
-      "url": "https://www.irs.gov/wheres-my-refund",
-      "status": "reachable",
-      "http_status": 200,
-      "detail": ""
-    },
-    {
-      "name": "DOI BTFA IIM whereabouts",
-      "url": "https://www.doi.gov/ost/financial-management/individual-indian-money-iim",
-      "status": "reachable",
-      "http_status": 206,
-      "detail": ""
-    },
-    {
-      "name": "Railroad Retirement Board service and claim guidance",
-      "url": "https://www.rrb.gov/Benefits/RB-40",
-      "status": "reachable",
-      "http_status": 200,
-      "detail": ""
-    },
-    {
-      "name": "US Department of Labor wage search",
-      "url": "https://webapps.dol.gov/WOW/",
-      "status": "reachable",
-      "http_status": 200,
-      "detail": ""
-    },
-    {
-      "name": "PBGC missing pensions",
-      "url": "https://www.pbgc.gov/workers-retirees/find-unclaimed-retirement-benefits",
-      "status": "reachable",
-      "http_status": 200,
-      "detail": ""
-    },
-    {
-      "name": "FDIC unclaimed funds",
-      "url": "https://closedbanks.fdic.gov/funds/",
-      "status": "reachable",
-      "http_status": 200,
-      "detail": ""
-    },
-    {
-      "name": "NCUA credit union liquidations",
-      "url": "https://ncua.gov/support-services/conservatorships-liquidations",
-      "status": "reachable",
-      "http_status": 200,
-      "detail": ""
-    },
-    {
-      "name": "US Courts bankruptcy unclaimed funds",
-      "url": "https://ucf.uscourts.gov/",
-      "status": "reachable",
-      "http_status": 200,
-      "detail": ""
-    },
-    {
-      "name": "TreasuryDirect savings bonds",
-      "url": "https://www.treasurydirect.gov/savings-bonds/",
-      "status": "reachable",
-      "http_status": 206,
-      "detail": ""
-    },
-    {
-      "name": "SEC investor distributions",
-      "url": "https://www.sec.gov/enforce/investor-alerts-and-bulletins/investor-alert-unclaimed-funds",
-      "status": "restricted",
-      "http_status": 403,
-      "detail": "The host refused or limited automated checks; open the official site manually."
+      "checked_at": "2026-12-07T11:25:09.915249+00:00"
     }
   ]
 }
