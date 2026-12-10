@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-09T14:48:12.921833+00:00",
+  "checked_at": "2026-12-10T14:51:24.935933+00:00",
   "check_type": "official_source_link_health_only_not_docket_search",
   "county_count": 46,
   "county_coverage": {
@@ -397,7 +397,7 @@
       "kind": "county_website_url",
       "url": "https://www.fairfieldsc.com/",
       "status": "reachable",
-      "http_status": 206,
+      "http_status": 200,
       "detail": ""
     },
     {

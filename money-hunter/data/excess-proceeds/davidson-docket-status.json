@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-09T14:48:13.052000+00:00",
+  "checked_at": "2026-12-10T14:51:25.071159+00:00",
   "source_index_url": "https://chanceryclerkandmaster.nashville.gov/cases/motion-dockets/",
   "check_type": "official_published_motion_docket_pdf_scan_case_level_only",
   "pdfs_checked": 3,
@@ -25,6 +25,8 @@
   ],
   "event_count": 0,
   "events": [],
-  "errors": [],
+  "errors": [
+    "https://chanceryclerkandmaster.nashville.gov//chanceryclerkandmaster.nashville.gov/wp-content/uploads/12.11.26-Part-IV-Response-Docket.pdf\" \u2014 HTTPError: HTTP Error 400: Bad Request"
+  ],
   "important": "A motion appearing on a published response docket only establishes that a motion was listed for a case. It does not establish the motion was heard, granted, denied, withdrawn, parcel-specific, or paid. The tax-sale case may cover many parcels. Verify the signed order and custodian balance directly."
 }
