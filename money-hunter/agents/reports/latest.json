@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T14:07:00.349114+00:00",
+  "generated_at": "2026-12-11T13:57:21.990034+00:00",
   "mode": "free_public_source_autonomous_scan",
   "important": "This run searches public APIs where available and refreshes official source links. It does not perform personal claimant searches, prove ownership, submit claims, bid, sign contracts, or confirm income.",
   "agents": [
@@ -903,6 +903,39 @@
     {
       "agent": "Land & Public Notice",
       "type": "federal_notice",
+      "title": "Atlantic Highly Migratory Species; Atlantic Bluefin Tuna Fisheries; General Category January Through March Quota Transfer",
+      "url": "https://www.federalregister.gov/documents/2026/12/11/2026-25218/atlantic-highly-migratory-species-atlantic-bluefin-tuna-fisheries-general-category-january-through",
+      "summary": "Federal Register result for: public land sale",
+      "status": "unverified_notice",
+      "evidence": {
+        "publication_date": "2026-12-11",
+        "document_type": "Rule",
+        "agencies": [
+          {
+            "raw_name": "DEPARTMENT OF COMMERCE",
+            "name": "Commerce Department",
+            "id": 54,
+            "url": "https://www.federalregister.gov/agencies/commerce-department",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/54",
+            "parent_id": null,
+            "slug": "commerce-department"
+          },
+          {
+            "raw_name": "National Oceanic and Atmospheric Administration",
+            "name": "National Oceanic and Atmospheric Administration",
+            "id": 361,
+            "url": "https://www.federalregister.gov/agencies/national-oceanic-and-atmospheric-administration",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/361",
+            "parent_id": 54,
+            "slug": "national-oceanic-and-atmospheric-administration"
+          }
+        ]
+      },
+      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
+    },
+    {
+      "agent": "Land & Public Notice",
+      "type": "federal_notice",
       "title": "Fiduciary Duties in Selecting Designated Investment Alternatives",
       "url": "https://www.federalregister.gov/documents/2026/12/10/2026-25049/fiduciary-duties-in-selecting-designated-investment-alternatives",
       "summary": "Federal Register result for: public land sale",
@@ -1154,39 +1187,6 @@
       "type": "federal_notice",
       "title": "Endangered and Threatened Wildlife and Plants; Threatened Species Status for Streaked Horned Lark With a Section 4(d) Rule",
       "url": "https://www.federalregister.gov/documents/2026/11/30/2026-24304/endangered-and-threatened-wildlife-and-plants-threatened-species-status-for-streaked-horned-lark",
-      "summary": "Federal Register result for: public land sale",
-      "status": "unverified_notice",
-      "evidence": {
-        "publication_date": "2026-11-30",
-        "document_type": "Proposed Rule",
-        "agencies": [
-          {
-            "raw_name": "DEPARTMENT OF THE INTERIOR",
-            "name": "Interior Department",
-            "id": 253,
-            "url": "https://www.federalregister.gov/agencies/interior-department",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/253",
-            "parent_id": null,
-            "slug": "interior-department"
-          },
-          {
-            "raw_name": "Fish and Wildlife Service",
-            "name": "Fish and Wildlife Service",
-            "id": 197,
-            "url": "https://www.federalregister.gov/agencies/fish-and-wildlife-service",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/197",
-            "parent_id": 253,
-            "slug": "fish-and-wildlife-service"
-          }
-        ]
-      },
-      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
-    },
-    {
-      "agent": "Land & Public Notice",
-      "type": "federal_notice",
-      "title": "Endangered and Threatened Wildlife and Plants; Threatened Species Status With Section 4(d) Rule for the Piebald Madtom",
-      "url": "https://www.federalregister.gov/documents/2026/11/30/2026-24292/endangered-and-threatened-wildlife-and-plants-threatened-species-status-with-section-4d-rule-for-the",
       "summary": "Federal Register result for: public land sale",
       "status": "unverified_notice",
       "evidence": {
@@ -1512,6 +1512,39 @@
     {
       "agent": "Land & Public Notice",
       "type": "federal_notice",
+      "title": "Reducing Federal Burden for Head Start Programs",
+      "url": "https://www.federalregister.gov/documents/2026/12/11/2026-25172/reducing-federal-burden-for-head-start-programs",
+      "summary": "Federal Register result for: government property disposal",
+      "status": "unverified_notice",
+      "evidence": {
+        "publication_date": "2026-12-11",
+        "document_type": "Rule",
+        "agencies": [
+          {
+            "raw_name": "DEPARTMENT OF HEALTH AND HUMAN SERVICES",
+            "name": "Health and Human Services Department",
+            "id": 221,
+            "url": "https://www.federalregister.gov/agencies/health-and-human-services-department",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/221",
+            "parent_id": null,
+            "slug": "health-and-human-services-department"
+          },
+          {
+            "raw_name": "Administration for Children and Families",
+            "name": "Children and Families Administration",
+            "id": 49,
+            "url": "https://www.federalregister.gov/agencies/children-and-families-administration",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/49",
+            "parent_id": 221,
+            "slug": "children-and-families-administration"
+          }
+        ]
+      },
+      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
+    },
+    {
+      "agent": "Land & Public Notice",
+      "type": "federal_notice",
       "title": "Schedules of Controlled Substances: Temporary Placement of MGM-15 and MGM-16 in Schedule I",
       "url": "https://www.federalregister.gov/documents/2026/12/09/2026-24915/schedules-of-controlled-substances-temporary-placement-of-mgm-15-and-mgm-16-in-schedule-i",
       "summary": "Federal Register result for: government property disposal",
@@ -1765,39 +1798,6 @@
             "json_url": "https://www.federalregister.gov/api/v1/agencies/116",
             "parent_id": 268,
             "slug": "drug-enforcement-administration"
-          }
-        ]
-      },
-      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
-    },
-    {
-      "agent": "Land & Public Notice",
-      "type": "federal_notice",
-      "title": "Miscellaneous Technical Amendments; Technical Amendment",
-      "url": "https://www.federalregister.gov/documents/2026/11/23/2026-23786/miscellaneous-technical-amendments-technical-amendment",
-      "summary": "Federal Register result for: government property disposal",
-      "status": "unverified_notice",
-      "evidence": {
-        "publication_date": "2026-11-23",
-        "document_type": "Rule",
-        "agencies": [
-          {
-            "raw_name": "DEPARTMENT OF TRANSPORTATION",
-            "name": "Transportation Department",
-            "id": 492,
-            "url": "https://www.federalregister.gov/agencies/transportation-department",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
-            "parent_id": null,
-            "slug": "transportation-department"
-          },
-          {
-            "raw_name": "Federal Aviation Administration",
-            "name": "Federal Aviation Administration",
-            "id": 159,
-            "url": "https://www.federalregister.gov/agencies/federal-aviation-administration",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/159",
-            "parent_id": 492,
-            "slug": "federal-aviation-administration"
           }
         ]
       },
