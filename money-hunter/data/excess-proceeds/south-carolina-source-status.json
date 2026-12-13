@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-12T14:21:11.186235+00:00",
+  "checked_at": "2026-12-13T14:23:18.417082+00:00",
   "check_type": "official_source_link_health_only_not_docket_search",
   "county_count": 46,
   "county_coverage": {
@@ -829,7 +829,7 @@
       "kind": "tax_office_url",
       "url": "https://saludacounty.sc.gov/departments/tax-collector",
       "status": "reachable",
-      "http_status": 200,
+      "http_status": 206,
       "detail": ""
     },
     {
