@@ -6,11 +6,14 @@
   "scripts": {
     "android:prepare": "node scripts/prepare-android.mjs",
     "android:add": "npx cap add android",
-    "android:sync": "npx cap sync android"
+    "android:sync": "npx cap sync android",
+    "ios:add": "npx cap add ios",
+    "ios:sync": "npx cap sync ios"
   },
   "dependencies": {
     "@capacitor/android": "8.7.1",
-    "@capacitor/core": "8.7.1"
+    "@capacitor/core": "8.7.1",
+    "@capacitor/ios": "8.7.1"
   },
   "devDependencies": {
     "@capacitor/cli": "8.7.1",
