@@ -1,0 +1,19 @@
+{
+  "name": "money-hunter-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android packaging workspace for Money Hunter AI",
+  "scripts": {
+    "android:prepare": "node scripts/prepare-android.mjs",
+    "android:add": "npx cap add android",
+    "android:sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.7.1",
+    "@capacitor/core": "8.7.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.7.1",
+    "sharp": "^0.34.5"
+  }
+}

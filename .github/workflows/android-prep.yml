@@ -1,0 +1,76 @@
+name: Money Hunter Android Build Prep
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "money-hunter/**"
+      - "privacy.html"
+      - "delete-account.html"
+      - "package.json"
+      - "capacitor.config.json"
+      - "scripts/**"
+      - ".github/workflows/android-prep.yml"
+  push:
+    branches: [main]
+    paths:
+      - "money-hunter/**"
+      - "privacy.html"
+      - "delete-account.html"
+      - "package.json"
+      - "capacitor.config.json"
+      - "scripts/**"
+      - ".github/workflows/android-prep.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    name: Build Android test package and Play bundle
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Prepare web assets and icon sources
+        run: npm run android:prepare
+      - name: Add Capacitor Android platform
+        run: npx cap add android
+      - name: Set and verify Android API level 36
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("android/variables.gradle")
+          s = p.read_text()
+          s, compile_count = re.subn(r'compileSdkVersion\s*=\s*\d+', 'compileSdkVersion = 36', s)
+          s, target_count = re.subn(r'targetSdkVersion\s*=\s*\d+', 'targetSdkVersion = 36', s)
+          if not compile_count or not target_count:
+              raise SystemExit("Could not set compileSdkVersion and targetSdkVersion to 36")
+          p.write_text(s)
+          print(p.read_text())
+          PY
+      - name: Apply Money Hunter launcher icons
+        run: node scripts/apply-android-icons.mjs
+      - name: Sync Capacitor
+        run: npx cap sync android
+      - name: Build debug APK and unsigned release AAB
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug bundleRelease
+      - name: Upload Android build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: money-hunter-android-prep
+          path: |
+            android/app/build/outputs/apk/debug/app-debug.apk
+            android/app/build/outputs/bundle/release/app-release.aab
+            google-play/icon-512.png
+          if-no-files-found: error
+          retention-days: 30
