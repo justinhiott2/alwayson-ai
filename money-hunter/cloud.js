@@ -24,8 +24,16 @@ function track(eventType) {
     headers: { "Content-Type": "application/json", "apikey": SUPABASE_KEY },
     body: JSON.stringify({ visitor_id: visitorId, event_type: eventType, page_path: location.pathname, referrer_host: referrerHost, device_type: deviceType }),
     keepalive: true
-  }).catch(() => {});
+  }).then((response) => {
+    if (!response.ok) throw new Error("Analytics request failed: HTTP " + response.status);
+  }).catch((error) => {
+    console.warn("Money Hunter analytics event was not recorded:", error);
+  });
 }
+
+// Record the page view before authentication/network initialization so a slow or
+// unavailable auth request cannot silently suppress traffic measurement.
+track("page_view");
 
 function setStatus(message, isError = false) {
   const accountStatus = $("accountStatus");
@@ -323,6 +331,5 @@ const sessionResult = await supabase.auth.getSession();
 currentSession = sessionResult.data.session;
 await updateAccount();
 await loadMemberAdmin();
-track("page_view");
 
 window.moneyHunterCloud = { supabase, refreshMembership, track };
