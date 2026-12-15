@@ -1,0 +1,57 @@
+name: Money Hunter iOS Build Prep
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, "prep/**"]
+    paths:
+      - "money-hunter/**"
+      - "privacy.html"
+      - "delete-account.html"
+      - "package.json"
+      - "capacitor.config.json"
+      - "scripts/**"
+      - ".github/workflows/ios-prep.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  ios-simulator:
+    name: Build Money Hunter iOS Simulator App
+    runs-on: macos-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Prepare web assets
+        run: npm run android:prepare
+      - name: Add Capacitor iOS platform
+        run: npx cap add ios
+      - name: Sync Capacitor iOS
+        run: npx cap sync ios
+      - name: Build iOS Simulator app
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj \
+            -scheme App \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/ios-derived \
+            CODE_SIGNING_ALLOWED=NO build
+      - name: Package simulator app
+        run: |
+          cd build/ios-derived/Build/Products/Debug-iphonesimulator
+          /usr/bin/zip -r "$GITHUB_WORKSPACE/Money-Hunter-iOS-Simulator.zip" App.app
+      - name: Upload iOS simulator artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: money-hunter-ios-simulator
+          path: Money-Hunter-iOS-Simulator.zip
+          if-no-files-found: error
+          retention-days: 30
