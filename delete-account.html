@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Delete Money Hunter AI Account</title><style>body{margin:0;background:#090d16;color:#eef3fa;font:16px/1.6 system-ui;padding:24px}main{max-width:760px;margin:auto;background:#121a29;border:1px solid #293951;border-radius:16px;padding:28px}h1{color:#e8bd58}a{color:#f0ca70}label{display:block;margin:12px 0 5px}input{width:100%;padding:12px;border-radius:8px;border:1px solid #394b63;background:#0b1220;color:#fff}button{padding:12px 16px;border:0;border-radius:8px;background:#e8bd58;color:#17130a;font-weight:700;margin-top:14px}#status{margin-top:14px}</style></head>
+<body><main><h1>Delete your Money Hunter AI account</h1>
+<p>Sign in with the account you want to delete. This permanently removes the Supabase account and associated account-linked cloud records, including profile, membership, saved opportunities, workspaces, deal listings, and account-linked payment intents. Local research records on other devices are not remotely erased.</p>
+<p>Deleting your account does not automatically cancel separate services or payments with third-party providers. Any legally required transaction records may be retained only where required by law.</p>
+<form id="deleteForm"><label for="email">Account email</label><input id="email" type="email" autocomplete="username" required><label for="password">Account password</label><input id="password" type="password" autocomplete="current-password" required><label><input id="confirm" type="checkbox" required style="width:auto"> I understand this action is permanent and cannot be undone.</label><button id="submit" type="submit">Sign in and permanently delete account</button></form>
+<p id="status" role="status"></p><p><a href="https://justinhiott2.github.io/alwayson-ai/privacy.html">Read the Money Hunter AI Privacy Policy</a> · <a href="https://justinhiott2.github.io/alwayson-ai/money-hunter/">Return to Money Hunter AI</a></p>
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.80.0";
+const client=createClient("https://unjulxbkxnscwkxlmtbd.supabase.co","sb_publishable_F5Ix3YoQLNA3JPhbfeAoCg_oLMGfrK3",{auth:{persistSession:false,autoRefreshToken:false}});
+const form=document.getElementById("deleteForm"),button=document.getElementById("submit"),status=document.getElementById("status");
+form.addEventListener("submit",async(event)=>{
+ event.preventDefault();
+ if(!document.getElementById("confirm").checked)return;
+ button.disabled=true;status.textContent="Signing in and processing deletion…";
+ try{
+  const auth=await client.auth.signInWithPassword({email:document.getElementById("email").value.trim(),password:document.getElementById("password").value});
+  if(auth.error)throw auth.error;
+  const result=await client.functions.invoke("money-hunter-delete-account",{body:{confirmation:"DELETE_MY_ACCOUNT",visitor_id:localStorage.getItem("mh_analytics_visitor_v1")||""}});
+  if(result.error)throw result.error;
+  if(result.data?.error)throw new Error(result.data.error);
+  form.reset();localStorage.removeItem("mh_ai_v2");localStorage.removeItem("mh_analytics_visitor_v1");status.textContent="Your Money Hunter AI account and associated cloud data have been deleted. Local Money Hunter records on this device were erased.";
+ }catch(error){status.textContent=error.message||"Deletion could not be completed. Please try again or contact support.";button.disabled=false;}
+});
+</script></main></body></html>
