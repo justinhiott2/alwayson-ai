@@ -19,7 +19,7 @@ form.addEventListener("submit",async(event)=>{
   const result=await client.functions.invoke("money-hunter-delete-account",{body:{confirmation:"DELETE_MY_ACCOUNT",visitor_id:localStorage.getItem("mh_analytics_visitor_v1")||""}});
   if(result.error)throw result.error;
   if(result.data?.error)throw new Error(result.data.error);
-  form.reset();status.textContent="Your Money Hunter AI account and associated cloud data have been deleted.";
+  form.reset();localStorage.removeItem("mh_ai_v2");localStorage.removeItem("mh_analytics_visitor_v1");status.textContent="Your Money Hunter AI account and associated cloud data have been deleted. Local Money Hunter records on this device were erased.";
  }catch(error){status.textContent=error.message||"Deletion could not be completed. Please try again or contact support.";button.disabled=false;}
 });
 </script></main></body></html>

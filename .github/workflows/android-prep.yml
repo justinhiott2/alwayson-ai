@@ -12,7 +12,7 @@ on:
       - "scripts/**"
       - ".github/workflows/android-prep.yml"
   push:
-    branches: [main]
+    branches: [main, "prep/**"]
     paths:
       - "money-hunter/**"
       - "privacy.html"
