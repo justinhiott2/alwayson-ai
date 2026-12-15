@@ -26,7 +26,7 @@
 ## Blocking items before Play submission
 
 1. **Billing policy:** The current website membership code displays Cash App manual billing, while the Stripe checkout function in Supabase is explicitly retired. For digital premium functionality distributed through Google Play, implement Google Play Billing or confirm eligibility and enroll in an allowed alternative billing program. The Android build hides purchase UI until then.
-2. **Support contact:** Replace the contact placeholder in the privacy policy with a monitored support email or working contact mechanism.
+2. **Support contact:** `justinhiott2@gmail.com` has been added to the privacy policy and store listing draft. Confirm it is monitored and complete any separate Play Console developer-contact verification.
 3. **Deletion verification:** Test account deletion end-to-end with a disposable test account. Confirm cloud records and local data are removed and the user receives a clear success/failure response.
 4. **Data safety:** Audit all Supabase functions, analytics, local storage, third-party SDKs, and any payment processing. Complete Play Console Data safety answers from actual behavior, not assumptions.
 5. **Native app validation:** Run Android emulator/device tests, including sign-up, login, offline behavior, links, backups, accessibility, and account deletion.

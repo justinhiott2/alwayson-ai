@@ -7,6 +7,7 @@
 **Initial price:** Free download  
 **Target audience:** Adults; not designed for children  
 **Ads:** No ads are intentionally included in the current web app. Reconfirm after auditing every SDK and dependency.  
+**Support email:** justinhiott2@gmail.com  
 **App access:** Account creation is optional for local research features; reviewer credentials will be needed if account-only screens remain enabled.
 
 ## Full description draft
@@ -31,7 +32,7 @@ Never enter your Social Security number, bank password, payment card number, cry
 - 1024 × 500 feature graphic.
 - At least two genuine phone screenshots showing the released Android app.
 - Optional promotional video.
-- Verified support email and developer contact details.
+- Support email: justinhiott2@gmail.com. Confirm the inbox is monitored and complete any separate developer-account contact verification.
 - Public privacy-policy URL and account-deletion URL.
 
 Do not use mock screenshots as if they were actual app screens. Capture screenshots from the tested Android build.
