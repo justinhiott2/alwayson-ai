@@ -19,6 +19,7 @@ await sharp(splash).png().toFile(path.join(assets, "splash.png"));
 
 const indexPath = path.join(output, "index.html");
 let html = fs.readFileSync(indexPath, "utf8");
+html = html.replaceAll('href="../privacy.html"', 'href="./privacy.html"').replaceAll('href="../delete-account.html"', 'href="./delete-account.html"');
 const nativeGuard = `
 <script>
 (function () {

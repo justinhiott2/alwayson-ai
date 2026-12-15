@@ -322,6 +322,37 @@ $("adminAddNotification")?.addEventListener("click", async () => {
 });
 $("adminRefreshBoard")?.addEventListener("click", () => loadMemberAdmin());
 
+
+async function deleteAccount() {
+  const button = $("deleteAccount");
+  if (!currentSession?.user) return setStatus("Sign in before deleting your account.", true);
+  const confirmed = window.confirm("Permanently delete your Money Hunter AI account and associated cloud data? This cannot be undone. Local research records on this device will also be erased.");
+  if (!confirmed) return;
+  if (button) { button.disabled = true; button.textContent = "Deleting account…"; }
+  try {
+    const result = await supabase.functions.invoke("money-hunter-delete-account", {
+      body: {
+        confirmation: "DELETE_MY_ACCOUNT",
+        visitor_id: localStorage.getItem(visitorKey) || ""
+      }
+    });
+    if (result.error) throw new Error(result.error.message || "Account deletion service unavailable.");
+    if (result.data?.error) throw new Error(result.data.error);
+    localStorage.removeItem("mh_ai_v2");
+    localStorage.removeItem(visitorKey);
+    for (const key of Object.keys(localStorage)) {
+      if (key.startsWith("sb-unjulxbkxnscwkxlmtbd-")) localStorage.removeItem(key);
+    }
+    if (button) button.textContent = "Account deleted";
+    window.alert("Your Money Hunter AI account and associated cloud data have been deleted. Local Money Hunter records on this device were erased.");
+    window.location.href = "./";
+  } catch (error) {
+    setStatus(error.message || "Account deletion failed. Your account was not confirmed deleted.", true);
+    if (button) { button.disabled = false; button.textContent = "Delete my account and data"; }
+  }
+}
+$("deleteAccount")?.addEventListener("click", deleteAccount);
+
 supabase.auth.onAuthStateChange((_event, session) => {
   currentSession = session;
   updateAccount().catch((error) => setStatus(error.message || "Account refresh failed.", true));
