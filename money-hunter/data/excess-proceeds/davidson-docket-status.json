@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-15T15:37:10.320801+00:00",
+  "checked_at": "2026-12-16T13:47:40.027381+00:00",
   "source_index_url": "https://chanceryclerkandmaster.nashville.gov/cases/motion-dockets/",
   "check_type": "official_published_motion_docket_pdf_scan_case_level_only",
-  "pdfs_checked": 3,
+  "pdfs_checked": 5,
   "pdfs": [
     {
       "url": "https://chanceryclerkandmaster.nashville.gov/wp-content/uploads/12.4.26-Part-II-Response-Docket.pdf",
@@ -21,10 +21,43 @@
       "docket_date": "2026-12-04",
       "pages": 1,
       "matched_case_events": 0
+    },
+    {
+      "url": "https://chanceryclerkandmaster.nashville.gov/wp-content/uploads/12.18.26-Part-I-Response-Docket.pdf",
+      "docket_date": "2026-12-18",
+      "pages": 4,
+      "matched_case_events": 1
+    },
+    {
+      "url": "https://chanceryclerkandmaster.nashville.gov/wp-content/uploads/December-18-2026-Response-Docket.pdf",
+      "docket_date": null,
+      "pages": 11,
+      "matched_case_events": 1
     }
   ],
-  "event_count": 0,
-  "events": [],
+  "event_count": 2,
+  "events": [
+    {
+      "case_number": "24-0388-I",
+      "docket_date": "2026-12-18",
+      "motion_filed_date": "11/12/2026",
+      "event_type": "excess_proceeds_motion_listed",
+      "event_label": "Motion to Claim Excess Sale Proceeds",
+      "source_pdf_url": "https://chanceryclerkandmaster.nashville.gov/wp-content/uploads/12.18.26-Part-I-Response-Docket.pdf",
+      "parcel_specific": false,
+      "result_status": "motion_listed_outcome_not_verified"
+    },
+    {
+      "case_number": "25-0490-II",
+      "docket_date": null,
+      "motion_filed_date": "12/03/2026",
+      "event_type": "excess_proceeds_motion_listed",
+      "event_label": "Motion to Claim Excess Sale Proceeds",
+      "source_pdf_url": "https://chanceryclerkandmaster.nashville.gov/wp-content/uploads/December-18-2026-Response-Docket.pdf",
+      "parcel_specific": false,
+      "result_status": "motion_listed_outcome_not_verified"
+    }
+  ],
   "errors": [
     "https://chanceryclerkandmaster.nashville.gov//chanceryclerkandmaster.nashville.gov/wp-content/uploads/12.11.26-Part-II-Response-Docket-1.pdf\" \u2014 HTTPError: HTTP Error 400: Bad Request",
     "https://chanceryclerkandmaster.nashville.gov//chanceryclerkandmaster.nashville.gov/wp-content/uploads/12.11.26-Part-IV-Response-Docket.pdf\" \u2014 HTTPError: HTTP Error 400: Bad Request"
