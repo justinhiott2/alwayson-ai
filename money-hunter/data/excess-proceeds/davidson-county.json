@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-17T13:49:25.509032+00:00",
+  "generated_at": "2026-12-18T13:43:37.428958+00:00",
   "source_name": "Davidson County Chancery Clerk & Master \u2014 official excess proceeds register",
   "source_index_url": "https://chanceryclerkandmaster.nashville.gov/fees/property-tax-schedule/",
-  "source_pdf_url": "https://chanceryclerkandmaster.nashville.gov/wp-content/uploads/Excess-Proceeds-11-18-26.pdf",
-  "report_date_from_filename": "2026-11-18",
+  "source_pdf_url": "https://chanceryclerkandmaster.nashville.gov/wp-content/uploads/Excess-Proceeds-12-10-2026.pdf",
+  "report_date_from_filename": "2026-12-10",
   "parser": "pypdf line-table parser v1",
-  "record_count": 39,
+  "record_count": 40,
   "pdf_pages": 1,
   "important": "This is a transcription of a public register, not a docket search or proof funds remain available. An asterisk means a motion to claim or redeem may be pending or resolved and funds may not yet be disbursed. No claimant names or contact information are stored. Verify current docket, custodian balance, legal priority and disbursement directly before any action.",
   "records": [
@@ -161,6 +161,16 @@
     },
     {
       "case_number": "25-0490-II",
+      "parcel_reference": "03700002900",
+      "amount_reported_usd": 22675.77,
+      "funds_held_since": "8/19/2026",
+      "most_recent_financial_activity": "12/10/2026",
+      "confirming_order_date": "12/7/2026",
+      "asterisk_flag": false,
+      "verification_status": "public_register_only_unverified"
+    },
+    {
+      "case_number": "25-0490-II",
       "parcel_reference": "051100E01800CO",
       "amount_reported_usd": 106024.97,
       "funds_held_since": "6/25/2026",
@@ -236,7 +246,7 @@
       "funds_held_since": "6/25/2026",
       "most_recent_financial_activity": "9/2/2026",
       "confirming_order_date": "9/1/2026",
-      "asterisk_flag": false,
+      "asterisk_flag": true,
       "verification_status": "public_register_only_unverified"
     },
     {
