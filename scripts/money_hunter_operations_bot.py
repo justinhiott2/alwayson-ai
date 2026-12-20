@@ -40,7 +40,8 @@ def main():
             checks.append(check(name, False, type(exc).__name__ + ": " + str(exc)[:220]))
 
     for name, url in [
-        ("Research reports page", RESEARCH_URL + "agents/index.html"),
+        ("Research reports dashboard page", RESEARCH_URL + "reports.html"),
+        ("Autonomous agent report page", RESEARCH_URL + "agents/index.html"),
         ("Latest published opportunity report", RESEARCH_URL + "reports/latest.json"),
         ("Source scan status file", RESEARCH_URL + "scan-status.json"),
     ]:
