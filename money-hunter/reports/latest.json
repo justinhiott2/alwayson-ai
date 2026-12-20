@@ -5,7 +5,7 @@
   "source": "Money Hunter AI daily research automation",
   "run_id": "1641534e-a3ac-8327-a523-47c1d71f6130",
   "status": "research_only",
-  "summary": "Updated from the autonomous public-source scan (2026-12-19) and source monitor (2026-12-20T04:05:50.759522+00:00). The agent run produced 87 public-source leads: 13 official-source records, 40 federal notices, 20 award records, 9 land-source links, and 5 process/procurement records. The source monitor reached 13 of 15 official pages; 2 were restricted. No individual claimant searches, verified personal entitlements, assignable contracts, qualified property deals, or confirmed payments were established. The 9 South Carolina surplus-property entries remain a historical watchlist last reviewed 2026-11-22, not a newly verified set of available properties.",
+  "summary": "Updated from the autonomous public-source scan (2026-12-19) and source monitor (2026-12-20T04:05:50.759522+00:00). The agent run produced 87 public-source leads: 13 official-source records, 40 federal notices, 20 award records, 9 land-source links, and 5 process/procurement records. The source monitor reached 13 of 15 official pages; 2 were restricted. No individual claimant searches, verified personal entitlements, assignable contracts, qualified property deals, or confirmed payments were established. The 9 South Carolina surplus-property entries remain a historical watchlist last reviewed 2026-11-22, not a newly verified set of available properties. Automated source monitor: 4/5 official public pages responded to an HTTP check. This does not mean records were searched or claims/deals were verified.",
   "totals": {
     "verified_personal_money": 0,
     "verified_assignable_contracts": 0,
@@ -113,120 +113,50 @@
     "No claims, contacts, offers, contracts, or payments were submitted."
   ],
   "source_monitor": {
-    "checked_at": "2026-12-20T04:05:50.759522+00:00",
-    "scope": "official_source_availability_only",
-    "important": "This checks whether official websites respond. It does not search personal names, verify ownership, or establish that money is owed.",
-    "reachable": 13,
-    "total": 15,
+    "checked_at": "2026-12-20T10:49:18.888885+00:00",
+    "scope": "HTTP reachability only; not a database search or verification of a personal claim/deal",
+    "reachable": 4,
+    "total": 5,
     "checks": [
       {
-        "name": "NAUPA state directory",
-        "url": "https://unclaimed.org/search/",
+        "label": "South Carolina Unclaimed Property",
+        "url": "https://southcarolina.findyourunclaimedproperty.com/",
         "status": "reachable",
         "http_status": 200,
-        "detail": ""
+        "checked_at": "2026-12-20T10:49:17.965732+00:00"
       },
       {
-        "name": "MissingMoney national search",
+        "label": "MissingMoney nationwide search",
         "url": "https://www.missingmoney.com/",
-        "status": "restricted",
+        "status": "check_failed",
         "http_status": 403,
-        "detail": "The host refused or limited automated checks; open the official site manually."
+        "note": "HTTP Error 403: Forbidden",
+        "checked_at": "2026-12-20T10:49:18.338065+00:00"
       },
       {
-        "name": "USA.gov unclaimed money guide",
+        "label": "SC state surplus real estate",
+        "url": "https://admin.sc.gov/services/real-estate",
+        "status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-12-20T10:49:18.403468+00:00"
+      },
+      {
+        "label": "SC procurement opportunities",
+        "url": "https://procurement.sc.gov/doing-biz",
+        "status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-12-20T10:49:18.534397+00:00"
+      },
+      {
+        "label": "USA.gov unclaimed money guide",
         "url": "https://www.usa.gov/unclaimed-money",
         "status": "reachable",
-        "http_status": 206,
-        "detail": ""
-      },
-      {
-        "name": "VA unclaimed life insurance",
-        "url": "https://insurance.va.gov/",
-        "status": "reachable",
         "http_status": 200,
-        "detail": ""
-      },
-      {
-        "name": "HUD FHA mortgage refunds",
-        "url": "https://entp.hud.gov/dsrs/refunds/",
-        "status": "reachable",
-        "http_status": 200,
-        "detail": ""
-      },
-      {
-        "name": "IRS tax refund status",
-        "url": "https://www.irs.gov/wheres-my-refund",
-        "status": "reachable",
-        "http_status": 200,
-        "detail": ""
-      },
-      {
-        "name": "DOI BTFA IIM whereabouts",
-        "url": "https://www.doi.gov/ost/financial-management/individual-indian-money-iim",
-        "status": "reachable",
-        "http_status": 206,
-        "detail": ""
-      },
-      {
-        "name": "Railroad Retirement Board service and claim guidance",
-        "url": "https://www.rrb.gov/Benefits/RB-40",
-        "status": "reachable",
-        "http_status": 200,
-        "detail": ""
-      },
-      {
-        "name": "US Department of Labor wage search",
-        "url": "https://webapps.dol.gov/WOW/",
-        "status": "reachable",
-        "http_status": 200,
-        "detail": ""
-      },
-      {
-        "name": "PBGC missing pensions",
-        "url": "https://www.pbgc.gov/workers-retirees/find-unclaimed-retirement-benefits",
-        "status": "reachable",
-        "http_status": 200,
-        "detail": ""
-      },
-      {
-        "name": "FDIC unclaimed funds",
-        "url": "https://closedbanks.fdic.gov/funds/",
-        "status": "reachable",
-        "http_status": 200,
-        "detail": ""
-      },
-      {
-        "name": "NCUA credit union liquidations",
-        "url": "https://ncua.gov/support-services/conservatorships-liquidations",
-        "status": "reachable",
-        "http_status": 200,
-        "detail": ""
-      },
-      {
-        "name": "US Courts bankruptcy unclaimed funds",
-        "url": "https://ucf.uscourts.gov/",
-        "status": "reachable",
-        "http_status": 200,
-        "detail": ""
-      },
-      {
-        "name": "TreasuryDirect savings bonds",
-        "url": "https://www.treasurydirect.gov/savings-bonds/",
-        "status": "reachable",
-        "http_status": 206,
-        "detail": ""
-      },
-      {
-        "name": "SEC investor distributions",
-        "url": "https://www.sec.gov/enforce/investor-alerts-and-bulletins/investor-alert-unclaimed-funds",
-        "status": "restricted",
-        "http_status": 403,
-        "detail": "The host refused or limited automated checks; open the official site manually."
+        "checked_at": "2026-12-20T10:49:18.888735+00:00"
       }
     ]
   },
-  "monitor_updated_at": "2026-12-20T04:05:50.759522+00:00",
+  "monitor_updated_at": "2026-12-20T10:49:18.888885+00:00",
   "agent_scan": {
     "generated_at": "2026-12-19T12:59:25.280525+00:00",
     "mode": "free_public_source_autonomous_scan",
