@@ -112,4 +112,4 @@
     "The source monitor reports HTTP reachability only; it does not search claimant databases or prove entitlement."
   ],
   "safety": "Read-only production checks and synthetic browser tests only. No live payment, membership, claim, bid, contract, or customer-data action is performed."
-}\n
+}
