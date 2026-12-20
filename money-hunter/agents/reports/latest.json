@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T12:59:25.280525+00:00",
+  "generated_at": "2026-12-20T13:03:09.100756+00:00",
   "mode": "free_public_source_autonomous_scan",
   "important": "This run searches public APIs where available and refreshes official source links. It does not perform personal claimant searches, prove ownership, submit claims, bid, sign contracts, or confirm income.",
   "agents": [
@@ -95,9 +95,9 @@
       "title": "PBGC missing pensions",
       "url": "https://www.pbgc.gov/workers-retirees/find-unclaimed-retirement-benefits",
       "summary": "Pension benefit search.",
-      "status": "check_manually",
+      "status": "reachable",
       "evidence": {
-        "error": "URLError"
+        "http_status": 200
       },
       "next_action": "Search the portal manually using your legal name and prior addresses; do not send sensitive identifiers to this app."
     },
