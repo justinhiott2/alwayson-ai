@@ -1,6 +1,6 @@
 {
   "bot": "Money Hunter Operations Bot",
-  "checked_at": "2026-12-20T04:00:43.351643+00:00",
+  "checked_at": "2026-12-20T04:03:22.567512+00:00",
   "app_url": "https://headless-vxadtpakbxn-kinghiott0615-140d.wix-site-host.com/",
   "status": "attention",
   "summary": {
@@ -48,7 +48,7 @@
     {
       "name": "Automated source scan has completed",
       "status": "passed",
-      "detail": "status=unknown; No detail supplied"
+      "detail": "status=completed; checked_at=2026-12-20T04:01:56.008256+00:00; This checks whether official websites respond. It does not search personal names, verify ownership, or establish that money is owed."
     },
     {
       "name": "Supabase billing health endpoint",
@@ -77,8 +77,8 @@
     }
   ],
   "research": {
-    "scan_status": null,
-    "scan_message": null,
+    "scan_status": "completed",
+    "scan_message": "This checks whether official websites respond. It does not search personal names, verify ownership, or establish that money is owed.",
     "published_report_date": "2026-11-22"
   },
   "billing": {
