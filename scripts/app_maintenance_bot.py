@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 APP=ROOT/"money-hunter"
 REPORT=APP/"reports"/"maintenance.json"
-REQUIRED=["money-hunter/index.html","money-hunter/manifest.webmanifest","money-hunter/sw.js","money-hunter/bot.js","money-hunter/reports/latest.json","money-hunter/reports/claim-finder.json","money-hunter/claim-finder.html"]
+REQUIRED=["money-hunter/index.html","money-hunter/reports.html","money-hunter/agents/index.html","money-hunter/agents/reports/latest.json","money-hunter/reports/operations.json","money-hunter/manifest.webmanifest","money-hunter/sw.js","money-hunter/bot.js","money-hunter/reports/latest.json","money-hunter/reports/claim-finder.json","money-hunter/claim-finder.html"]
 REQUIRED_TABS={"home","search","bot","profile","matches","claims","pricing","revenue","settings"}
 
 class MarkupCheck(HTMLParser):
