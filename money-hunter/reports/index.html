@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>Money Hunter AI | Research Reports</title>
+<style>
+:root{color-scheme:dark;--bg:#090d16;--panel:#121a29;--line:#293951;--gold:#e8bd58;--muted:#a9b5c8;--green:#63d6a2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eef3fa;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:960px;margin:auto;padding:24px 16px 48px}header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px}
+h1{color:var(--gold);margin:0;font-size:1.6rem}h2{font-size:1.05rem;margin:0 0 8px}p{margin:6px 0;color:var(--muted)}
+a{color:var(--gold)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px}
+.status{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 9px;font-size:.75rem;color:var(--green)}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}.links a{font-size:.88rem}
+.small{font-size:.8rem}.warning{border-left:3px solid var(--gold);padding:10px 12px;background:#211d13;border-radius:7px;margin:16px 0}
+#error{color:#ff9a8b}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Money Hunter AI · Research Reports</h1>
+<p>Live published reports from the Money Hunter research workflows.</p>
+<div class="links"><a href="../">← Back to Money Hunter</a><a href="https://github.com/justinhiott2/alwayson-ai/tree/main/money-hunter/reports">Source files on GitHub</a></div>
+</header>
+<div class="warning">Research leads are not confirmed entitlements, title findings, active bids, assignable contracts, or money received. Verify every item with the issuing authority before acting. Money Hunter does not submit claims or payments for you.</div>
+<div class="grid" id="reports">
+<section class="card"><h2>Latest consolidated research</h2><span class="status">Loading…</span><p id="latest">Loading report…</p><a href="./latest.json">Open raw report</a></section>
+<section class="card"><h2>Claim finder</h2><span class="status">Loading…</span><p id="claims">Loading report…</p><a href="./claim-finder.json">Open raw report</a></section>
+<section class="card"><h2>App maintenance</h2><span class="status">Loading…</span><p id="maintenance">Loading report…</p><a href="./maintenance.json">Open raw report</a></section>
+<section class="card"><h2>Operations check</h2><span class="status">Loading…</span><p id="operations">Loading report…</p><a href="./operations.json">Open raw report</a></section>
+<section class="card"><h2>Browser test</h2><span class="status">Historical test</span><p>Last published browser report is a synthetic test only. It does not confirm the current live website.</p><a href="./browser-test.json">Open raw report</a></section>
+</div>
+<p id="error" class="small" role="status"></p>
+</main>
+<script>
+const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value};
+async function load(name,id,summary){
+ try{
+  const response=await fetch("./"+name+".json",{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const data=await response.json();
+  set(id,summary(data));
+  const card=document.getElementById(id).closest(".card");
+  const tag=card.querySelector(".status");
+  if(tag)tag.textContent="Updated "+(data.generated_at||data.checked_at||data.report_date||"date unavailable");
+ }catch(error){set(id,"Report unavailable: "+error.message)}
+}
+load("latest","latest",d=>d.summary||"Report loaded.");
+load("claim-finder","claims",d=>d.totals?d.totals.sources_listed+" sources listed · "+d.totals.pages_reachable+" reachable · "+d.totals.personal_claims_verified+" verified personal claims.":"Report loaded.");
+load("maintenance","maintenance",d=>d.summary?d.summary.checks_run+" checks · "+d.summary.errors+" errors · "+d.summary.warnings+" warnings.":"Report loaded.");
+load("operations","operations",d=>d.summary?d.summary.checks+" checks · "+d.summary.passed+" passed · "+d.summary.blocked+" blocked · "+d.summary.attention+" need attention.":"Report loaded.");
+</script>
+</body>
+</html>
