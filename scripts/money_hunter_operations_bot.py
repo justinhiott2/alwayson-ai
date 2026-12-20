@@ -53,9 +53,10 @@ def main():
     try:
         _, body, _ = get(RESEARCH_URL + "scan-status.json")
         scan = json.loads(body)
-        scan_status = str(scan.get("status", "unknown"))
-        scan_ready = scan_status not in {"not_run", "failed", "blocked", "error"}
-        detail = "status=" + scan_status + "; " + str(scan.get("message", "No detail supplied"))
+        scan_status = str(scan.get("status") or ("completed" if scan.get("checked_at") else "unknown"))
+        scan_ready = bool(scan.get("checked_at")) and scan_status not in {"not_run", "failed", "blocked", "error"}
+        scan_detail = str(scan.get("message") or scan.get("important") or scan.get("check_type") or "No detail supplied")
+        detail = "status=" + scan_status + "; checked_at=" + str(scan.get("checked_at", "not available")) + "; " + scan_detail
         checks.append(check("Automated source scan has completed", scan_ready, detail, critical=False))
     except Exception as exc:
         checks.append(check("Automated source scan has completed", False, type(exc).__name__ + ": " + str(exc)[:220], critical=False))
@@ -94,8 +95,8 @@ def main():
                     "blocked": len(blocked), "attention": len(attention)},
         "checks": checks,
         "research": {
-            "scan_status": scan.get("status"),
-            "scan_message": scan.get("message"),
+            "scan_status": scan_status if scan else "unknown",
+            "scan_message": scan_detail if scan else "No source scan status available",
             "published_report_date": None
         },
         "billing": {
