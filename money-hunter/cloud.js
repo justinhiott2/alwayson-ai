@@ -19,15 +19,17 @@ function track(eventType) {
   const deviceType = /iPad|Tablet/i.test(ua) ? "tablet" : (/Mobi|Android|iPhone/i.test(ua) ? "mobile" : "desktop");
   let referrerHost = "";
   try { referrerHost = document.referrer ? new URL(document.referrer).hostname : ""; } catch (_) {}
-  fetch(analyticsUrl, {
+  return fetch(analyticsUrl, {
     method: "POST",
     headers: { "Content-Type": "application/json", "apikey": SUPABASE_KEY },
     body: JSON.stringify({ visitor_id: visitorId, event_type: eventType, page_path: location.pathname, referrer_host: referrerHost, device_type: deviceType }),
     keepalive: true
   }).then((response) => {
     if (!response.ok) throw new Error("Analytics request failed: HTTP " + response.status);
+    return true;
   }).catch((error) => {
     console.warn("Money Hunter analytics event was not recorded:", error);
+    return false;
   });
 }
 
@@ -77,6 +79,19 @@ async function refreshMembership() {
   const paidThrough = membership && (membership.manual_paid_through || membership.current_period_end);
   const paidActive = Boolean(membership && membership.status === "active" &&
     (!paidThrough || new Date(paidThrough).getTime() > Date.now()));
+  if (paidActive) {
+    try {
+      const activationKey = "mh_membership_activation_v1:" + user.id;
+      const activationValue = paidThrough || "active";
+      if (localStorage.getItem(activationKey) !== activationValue) {
+        track("membership_active").then((recorded) => {
+          if (recorded) localStorage.setItem(activationKey, activationValue);
+        });
+      }
+    } catch (error) {
+      console.warn("Membership activation analytics could not be queued:", error);
+    }
+  }
   if (status) {
     if (paidActive) status.textContent = "Membership active through " + (paidThrough ? new Date(paidThrough).toLocaleDateString() : "the current period") + ".";
     else if (membership?.manual_status === "pending") status.textContent = "Cash App payment pending manual verification. Premium access is still locked.";
