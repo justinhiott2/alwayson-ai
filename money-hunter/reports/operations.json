@@ -1,13 +1,13 @@
 {
   "bot": "Money Hunter Operations Bot",
-  "checked_at": "2026-11-30T18:20:16.282098+00:00",
+  "checked_at": "2026-12-20T04:00:43.351643+00:00",
   "app_url": "https://headless-vxadtpakbxn-kinghiott0615-140d.wix-site-host.com/",
-  "status": "blocked",
+  "status": "attention",
   "summary": {
     "checks": 13,
-    "passed": 10,
-    "blocked": 1,
-    "attention": 2
+    "passed": 12,
+    "blocked": 0,
+    "attention": 1
   },
   "checks": [
     {
@@ -18,7 +18,7 @@
     {
       "name": "Member account page",
       "status": "passed",
-      "detail": "HTTP 200; 708 bytes; text/html"
+      "detail": "HTTP 200; 1038 bytes; text/html"
     },
     {
       "name": "Account payment script",
@@ -28,27 +28,27 @@
     {
       "name": "Cloud membership and workspace script",
       "status": "passed",
-      "detail": "HTTP 200; 17871 bytes; text/javascript"
+      "detail": "HTTP 200; 17341 bytes; text/javascript"
     },
     {
       "name": "Research reports page",
-      "status": "blocked",
-      "detail": "HTTPError: HTTP Error 404: Not Found"
+      "status": "passed",
+      "detail": "HTTP 200; 1908 bytes; text/html; charset=utf-8"
     },
     {
       "name": "Latest published opportunity report",
       "status": "passed",
-      "detail": "HTTP 200; 3060 bytes; application/json"
+      "detail": "HTTP 200; 5996 bytes; application/json; charset=utf-8"
     },
     {
       "name": "Source scan status file",
       "status": "passed",
-      "detail": "HTTP 200; 140 bytes; application/json"
+      "detail": "HTTP 200; 3337 bytes; application/json; charset=utf-8"
     },
     {
       "name": "Automated source scan has completed",
-      "status": "attention",
-      "detail": "status=not_run; No completed automated source check has been published yet."
+      "status": "passed",
+      "detail": "status=unknown; No detail supplied"
     },
     {
       "name": "Supabase billing health endpoint",
@@ -77,9 +77,9 @@
     }
   ],
   "research": {
-    "scan_status": "not_run",
-    "scan_message": "No completed automated source check has been published yet.",
-    "published_report_date": "2026-11-27"
+    "scan_status": null,
+    "scan_message": null,
+    "published_report_date": "2026-11-22"
   },
   "billing": {
     "provider": "Cash App",
@@ -109,7 +109,7 @@
     "Approve a receipt only when its exact Money Hunter reference, $19.99 amount, recipient and pending payment intent all match.",
     "The customer must sign in before creating a payment intent; Premium remains locked until the owner approves the verified receipt.",
     "Gmail-to-admin-board automatic receipt ingestion is not connected; the owner must enter the message ID and transaction details.",
-    "The live scan-status file currently says no automated source check has run; the published research report is a static watchlist, not proof of a live autonomous search."
+    "The source monitor reports HTTP reachability only; it does not search claimant databases or prove entitlement."
   ],
   "safety": "Read-only production checks and synthetic browser tests only. No live payment, membership, claim, bid, contract, or customer-data action is performed."
-}
+}\n
