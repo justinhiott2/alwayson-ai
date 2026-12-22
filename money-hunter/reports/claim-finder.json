@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T19:56:20.684459+00:00",
+  "generated_at": "2026-12-22T17:40:07.138617+00:00",
   "bot": "Money Hunter Claim Finder",
   "scope": "Official-source directory and public-page reachability checks only; no personal claimant database access or entitlement verification.",
   "totals": {
     "sources_listed": 17,
-    "pages_reachable": 11,
-    "pages_check_failed": 6,
+    "pages_reachable": 12,
+    "pages_check_failed": 5,
     "personal_claims_verified": 0,
     "claims_submitted": 0,
     "payments_received": 0
@@ -109,9 +109,8 @@
       "priority": "Nationwide",
       "url": "https://ucf.uscourts.gov/",
       "how": "Search court-held bankruptcy funds; court procedures and proof of entitlement apply.",
-      "page_status": "check_failed",
-      "http_status": 404,
-      "check_note": "HTTP Error 404: Not Found"
+      "page_status": "reachable",
+      "http_status": 200
     },
     {
       "category": "Mortgage and insurance refunds",
