@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T21:06:06.856529+00:00",
+  "generated_at": "2026-12-22T19:23:04.560427+00:00",
   "mode": "free_public_source_autonomous_scan",
   "important": "This run searches public APIs where available and refreshes official source links. It does not perform personal claimant searches, prove ownership, submit claims, bid, sign contracts, or confirm income.",
   "agents": [
@@ -1218,6 +1218,63 @@
     {
       "agent": "Land & Public Notice",
       "type": "federal_notice",
+      "title": "Revised Updated Minimum Performance Standards for Commercialization for Firms That Receive Funding Through the Small Business Innovation Research (SBIR) and Small Business Technology Transfer (STTR) Programs",
+      "url": "https://www.federalregister.gov/documents/2026/12/22/2026-26068/revised-updated-minimum-performance-standards-for-commercialization-for-firms-that-receive-funding",
+      "summary": "Federal Register result for: tax sale property notice",
+      "status": "unverified_notice",
+      "evidence": {
+        "publication_date": "2026-12-22",
+        "document_type": "Notice",
+        "agencies": [
+          {
+            "raw_name": "SMALL BUSINESS ADMINISTRATION",
+            "name": "Small Business Administration",
+            "id": 468,
+            "url": "https://www.federalregister.gov/agencies/small-business-administration",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/468",
+            "parent_id": null,
+            "slug": "small-business-administration"
+          }
+        ]
+      },
+      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
+    },
+    {
+      "agent": "Land & Public Notice",
+      "type": "federal_notice",
+      "title": "Strengthening Integrity and Reducing Retailer Fraud in the Supplemental Nutrition Assistance Program (SNAP)",
+      "url": "https://www.federalregister.gov/documents/2026/12/22/2026-26010/strengthening-integrity-and-reducing-retailer-fraud-in-the-supplemental-nutrition-assistance-program",
+      "summary": "Federal Register result for: tax sale property notice",
+      "status": "unverified_notice",
+      "evidence": {
+        "publication_date": "2026-12-22",
+        "document_type": "Proposed Rule",
+        "agencies": [
+          {
+            "raw_name": "DEPARTMENT OF AGRICULTURE",
+            "name": "Agriculture Department",
+            "id": 12,
+            "url": "https://www.federalregister.gov/agencies/agriculture-department",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/12",
+            "parent_id": null,
+            "slug": "agriculture-department"
+          },
+          {
+            "raw_name": "Food and Nutrition Administration",
+            "name": "Food and Nutrition Administration",
+            "id": 625,
+            "url": "https://www.federalregister.gov/agencies/food-and-nutrition-administration",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/625",
+            "parent_id": 12,
+            "slug": "food-and-nutrition-administration"
+          }
+        ]
+      },
+      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
+    },
+    {
+      "agent": "Land & Public Notice",
+      "type": "federal_notice",
       "title": "Streamlining Mortgage Servicing for Borrowers Experiencing Payment Difficulties; Regulation X",
       "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25387/streamlining-mortgage-servicing-for-borrowers-experiencing-payment-difficulties-regulation-x",
       "summary": "Federal Register result for: tax sale property notice",
@@ -1455,46 +1512,22 @@
     {
       "agent": "Land & Public Notice",
       "type": "federal_notice",
-      "title": "Data Reporting Requirements for Certain Event Contracts",
-      "url": "https://www.federalregister.gov/documents/2026/11/30/2026-24209/data-reporting-requirements-for-certain-event-contracts",
-      "summary": "Federal Register result for: tax sale property notice",
+      "title": "Reducing Bureaucracy and Burden in the Child Care and Development Fund (CCDF)",
+      "url": "https://www.federalregister.gov/documents/2026/12/22/2026-26074/reducing-bureaucracy-and-burden-in-the-child-care-and-development-fund-ccdf",
+      "summary": "Federal Register result for: government property disposal",
       "status": "unverified_notice",
       "evidence": {
-        "publication_date": "2026-11-30",
-        "document_type": "Rule",
-        "agencies": [
-          {
-            "raw_name": "COMMODITY FUTURES TRADING COMMISSION",
-            "name": "Commodity Futures Trading Commission",
-            "id": 77,
-            "url": "https://www.federalregister.gov/agencies/commodity-futures-trading-commission",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/77",
-            "parent_id": null,
-            "slug": "commodity-futures-trading-commission"
-          }
-        ]
-      },
-      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
-    },
-    {
-      "agent": "Land & Public Notice",
-      "type": "federal_notice",
-      "title": "Petition for Rulemaking To Consider Amendments to Regulations Governing Interim Use of Rights-of-Way as Trails",
-      "url": "https://www.federalregister.gov/documents/2026/11/25/2026-24003/petition-for-rulemaking-to-consider-amendments-to-regulations-governing-interim-use-of-rights-of-way",
-      "summary": "Federal Register result for: tax sale property notice",
-      "status": "unverified_notice",
-      "evidence": {
-        "publication_date": "2026-11-25",
+        "publication_date": "2026-12-22",
         "document_type": "Proposed Rule",
         "agencies": [
           {
-            "raw_name": "SURFACE TRANSPORTATION BOARD",
-            "name": "Surface Transportation Board",
-            "id": 481,
-            "url": "https://www.federalregister.gov/agencies/surface-transportation-board",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/481",
+            "raw_name": "DEPARTMENT OF HEALTH AND HUMAN SERVICES",
+            "name": "Health and Human Services Department",
+            "id": 221,
+            "url": "https://www.federalregister.gov/agencies/health-and-human-services-department",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/221",
             "parent_id": null,
-            "slug": "surface-transportation-board"
+            "slug": "health-and-human-services-department"
           }
         ]
       },
@@ -1730,39 +1763,6 @@
       "type": "federal_notice",
       "title": "Schedules of Controlled Substances: Temporary Placement of MGM-15 and MGM-16 in Schedule I",
       "url": "https://www.federalregister.gov/documents/2026/12/09/2026-24915/schedules-of-controlled-substances-temporary-placement-of-mgm-15-and-mgm-16-in-schedule-i",
-      "summary": "Federal Register result for: government property disposal",
-      "status": "unverified_notice",
-      "evidence": {
-        "publication_date": "2026-12-09",
-        "document_type": "Rule",
-        "agencies": [
-          {
-            "raw_name": "DEPARTMENT OF JUSTICE",
-            "name": "Justice Department",
-            "id": 268,
-            "url": "https://www.federalregister.gov/agencies/justice-department",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/268",
-            "parent_id": null,
-            "slug": "justice-department"
-          },
-          {
-            "raw_name": "Drug Enforcement Administration",
-            "name": "Drug Enforcement Administration",
-            "id": 116,
-            "url": "https://www.federalregister.gov/agencies/drug-enforcement-administration",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/116",
-            "parent_id": 268,
-            "slug": "drug-enforcement-administration"
-          }
-        ]
-      },
-      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
-    },
-    {
-      "agent": "Land & Public Notice",
-      "type": "federal_notice",
-      "title": "Schedules of Controlled Substances: Temporary Placement of 7-Hydroxymitragynine and Mitragynine Pseudoindoxyl Above a Specified Threshold in Schedule I",
-      "url": "https://www.federalregister.gov/documents/2026/12/09/2026-24914/schedules-of-controlled-substances-temporary-placement-of-7-hydroxymitragynine-and-mitragynine",
       "summary": "Federal Register result for: government property disposal",
       "status": "unverified_notice",
       "evidence": {
