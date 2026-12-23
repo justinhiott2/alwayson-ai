@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T19:23:04.560427+00:00",
+  "generated_at": "2026-12-23T19:01:51.225361+00:00",
   "mode": "free_public_source_autonomous_scan",
   "important": "This run searches public APIs where available and refreshes official source links. It does not perform personal claimant searches, prove ownership, submit claims, bid, sign contracts, or confirm income.",
   "agents": [
@@ -903,6 +903,105 @@
     {
       "agent": "Land & Public Notice",
       "type": "federal_notice",
+      "title": "Agency Information Collection Activities; Oil and Gas Facility Site Security, Measurement of Oil, and Measurement of Gas",
+      "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26188/agency-information-collection-activities-oil-and-gas-facility-site-security-measurement-of-oil-and",
+      "summary": "Federal Register result for: public land sale",
+      "status": "unverified_notice",
+      "evidence": {
+        "publication_date": "2026-12-23",
+        "document_type": "Notice",
+        "agencies": [
+          {
+            "raw_name": "DEPARTMENT OF THE INTERIOR",
+            "name": "Interior Department",
+            "id": 253,
+            "url": "https://www.federalregister.gov/agencies/interior-department",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/253",
+            "parent_id": null,
+            "slug": "interior-department"
+          },
+          {
+            "raw_name": "Bureau of Land Management",
+            "name": "Land Management Bureau",
+            "id": 275,
+            "url": "https://www.federalregister.gov/agencies/land-management-bureau",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/275",
+            "parent_id": 253,
+            "slug": "land-management-bureau"
+          }
+        ]
+      },
+      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
+    },
+    {
+      "agent": "Land & Public Notice",
+      "type": "federal_notice",
+      "title": "Risk Management and Financial Assurance for OCS Lease and Grant Obligations",
+      "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26136/risk-management-and-financial-assurance-for-ocs-lease-and-grant-obligations",
+      "summary": "Federal Register result for: public land sale",
+      "status": "unverified_notice",
+      "evidence": {
+        "publication_date": "2026-12-23",
+        "document_type": "Rule",
+        "agencies": [
+          {
+            "raw_name": "DEPARTMENT OF THE INTERIOR",
+            "name": "Interior Department",
+            "id": 253,
+            "url": "https://www.federalregister.gov/agencies/interior-department",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/253",
+            "parent_id": null,
+            "slug": "interior-department"
+          },
+          {
+            "raw_name": "Bureau of Ocean Energy Management",
+            "name": "Ocean Energy Management Bureau",
+            "id": 575,
+            "url": "https://www.federalregister.gov/agencies/ocean-energy-management-bureau",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/575",
+            "parent_id": 253,
+            "slug": "ocean-energy-management-bureau"
+          }
+        ]
+      },
+      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
+    },
+    {
+      "agent": "Land & Public Notice",
+      "type": "federal_notice",
+      "title": "Endangered and Threatened Species; Issuance of Enhancement of Survival and Incidental Take Permits for Safe Harbor Agreements, Candidate Conservation Agreements, Conservation Plans, and Recovery Activities; January 1, 2025, Through December 31, 2025",
+      "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26107/endangered-and-threatened-species-issuance-of-enhancement-of-survival-and-incidental-take-permits",
+      "summary": "Federal Register result for: public land sale",
+      "status": "unverified_notice",
+      "evidence": {
+        "publication_date": "2026-12-23",
+        "document_type": "Notice",
+        "agencies": [
+          {
+            "raw_name": "DEPARTMENT OF THE INTERIOR",
+            "name": "Interior Department",
+            "id": 253,
+            "url": "https://www.federalregister.gov/agencies/interior-department",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/253",
+            "parent_id": null,
+            "slug": "interior-department"
+          },
+          {
+            "raw_name": "Fish and Wildlife Service",
+            "name": "Fish and Wildlife Service",
+            "id": 197,
+            "url": "https://www.federalregister.gov/agencies/fish-and-wildlife-service",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/197",
+            "parent_id": 253,
+            "slug": "fish-and-wildlife-service"
+          }
+        ]
+      },
+      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
+    },
+    {
+      "agent": "Land & Public Notice",
+      "type": "federal_notice",
       "title": "Regulations for Grazing Administration, Exclusive of Alaska",
       "url": "https://www.federalregister.gov/documents/2026/12/21/2026-25904/regulations-for-grazing-administration-exclusive-of-alaska",
       "summary": "Federal Register result for: public land sale",
@@ -1128,88 +1227,22 @@
     {
       "agent": "Land & Public Notice",
       "type": "federal_notice",
-      "title": "Transparency in Property Broker Transactions",
-      "url": "https://www.federalregister.gov/documents/2026/12/10/2026-25048/transparency-in-property-broker-transactions",
-      "summary": "Federal Register result for: public land sale",
+      "title": "Self-Regulatory Organizations; The Nasdaq Stock Market LLC; Notice of Filing and Immediate Effectiveness of Proposed Rule Change Related to Outside Activities Requirements",
+      "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26121/self-regulatory-organizations-the-nasdaq-stock-market-llc-notice-of-filing-and-immediate",
+      "summary": "Federal Register result for: tax sale property notice",
       "status": "unverified_notice",
       "evidence": {
-        "publication_date": "2026-12-10",
-        "document_type": "Proposed Rule",
-        "agencies": [
-          {
-            "raw_name": "DEPARTMENT OF TRANSPORTATION",
-            "name": "Transportation Department",
-            "id": 492,
-            "url": "https://www.federalregister.gov/agencies/transportation-department",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
-            "parent_id": null,
-            "slug": "transportation-department"
-          },
-          {
-            "raw_name": "Federal Motor Carrier Safety Administration",
-            "name": "Federal Motor Carrier Safety Administration",
-            "id": 181,
-            "url": "https://www.federalregister.gov/agencies/federal-motor-carrier-safety-administration",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/181",
-            "parent_id": 492,
-            "slug": "federal-motor-carrier-safety-administration"
-          }
-        ]
-      },
-      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
-    },
-    {
-      "agent": "Land & Public Notice",
-      "type": "federal_notice",
-      "title": "Prediction Markets; Public Interest Determinations",
-      "url": "https://www.federalregister.gov/documents/2026/12/09/2026-25000/prediction-markets-public-interest-determinations",
-      "summary": "Federal Register result for: public land sale",
-      "status": "unverified_notice",
-      "evidence": {
-        "publication_date": "2026-12-09",
-        "document_type": "Rule",
-        "agencies": [
-          {
-            "raw_name": "COMMODITY FUTURES TRADING COMMISSION",
-            "name": "Commodity Futures Trading Commission",
-            "id": 77,
-            "url": "https://www.federalregister.gov/agencies/commodity-futures-trading-commission",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/77",
-            "parent_id": null,
-            "slug": "commodity-futures-trading-commission"
-          }
-        ]
-      },
-      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
-    },
-    {
-      "agent": "Land & Public Notice",
-      "type": "federal_notice",
-      "title": "Fresh Mushrooms From Canada: Final Affirmative Countervailing Duty Determination",
-      "url": "https://www.federalregister.gov/documents/2026/12/08/2026-24875/fresh-mushrooms-from-canada-final-affirmative-countervailing-duty-determination",
-      "summary": "Federal Register result for: public land sale",
-      "status": "unverified_notice",
-      "evidence": {
-        "publication_date": "2026-12-08",
+        "publication_date": "2026-12-23",
         "document_type": "Notice",
         "agencies": [
           {
-            "raw_name": "DEPARTMENT OF COMMERCE",
-            "name": "Commerce Department",
-            "id": 54,
-            "url": "https://www.federalregister.gov/agencies/commerce-department",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/54",
+            "raw_name": "SECURITIES AND EXCHANGE COMMISSION",
+            "name": "Securities and Exchange Commission",
+            "id": 466,
+            "url": "https://www.federalregister.gov/agencies/securities-and-exchange-commission",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/466",
             "parent_id": null,
-            "slug": "commerce-department"
-          },
-          {
-            "raw_name": "International Trade Administration",
-            "name": "International Trade Administration",
-            "id": 261,
-            "url": "https://www.federalregister.gov/agencies/international-trade-administration",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/261",
-            "parent_id": 54,
-            "slug": "international-trade-administration"
+            "slug": "securities-and-exchange-commission"
           }
         ]
       },
@@ -1479,31 +1512,79 @@
     {
       "agent": "Land & Public Notice",
       "type": "federal_notice",
-      "title": "Consumer Leasing (Regulation M)",
-      "url": "https://www.federalregister.gov/documents/2026/11/30/2026-24345/consumer-leasing-regulation-m",
-      "summary": "Federal Register result for: tax sale property notice",
+      "title": "The Trade-Through Rule and Locked and Crossed Markets Provisions of Regulation NMS",
+      "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26206/the-trade-through-rule-and-locked-and-crossed-markets-provisions-of-regulation-nms",
+      "summary": "Federal Register result for: government property disposal",
       "status": "unverified_notice",
       "evidence": {
-        "publication_date": "2026-11-30",
+        "publication_date": "2026-12-23",
         "document_type": "Rule",
         "agencies": [
           {
-            "raw_name": "FEDERAL RESERVE SYSTEM",
-            "name": "Federal Reserve System",
-            "id": 188,
-            "url": "https://www.federalregister.gov/agencies/federal-reserve-system",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/188",
+            "raw_name": "SECURITIES AND EXCHANGE COMMISSION",
+            "name": "Securities and Exchange Commission",
+            "id": 466,
+            "url": "https://www.federalregister.gov/agencies/securities-and-exchange-commission",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/466",
             "parent_id": null,
-            "slug": "federal-reserve-system"
+            "slug": "securities-and-exchange-commission"
+          }
+        ]
+      },
+      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
+    },
+    {
+      "agent": "Land & Public Notice",
+      "type": "federal_notice",
+      "title": "Procedures for Chemical Risk Evaluation Under the Toxic Substances Control Act (TSCA)",
+      "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26197/procedures-for-chemical-risk-evaluation-under-the-toxic-substances-control-act-tsca",
+      "summary": "Federal Register result for: government property disposal",
+      "status": "unverified_notice",
+      "evidence": {
+        "publication_date": "2026-12-23",
+        "document_type": "Rule",
+        "agencies": [
+          {
+            "raw_name": "ENVIRONMENTAL PROTECTION AGENCY",
+            "name": "Environmental Protection Agency",
+            "id": 145,
+            "url": "https://www.federalregister.gov/agencies/environmental-protection-agency",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/145",
+            "parent_id": null,
+            "slug": "environmental-protection-agency"
+          }
+        ]
+      },
+      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
+    },
+    {
+      "agent": "Land & Public Notice",
+      "type": "federal_notice",
+      "title": "Information Collection Requirement; Defense Federal Acquisition Regulation Supplement (DFARS) Part 245, Government Property, Related Clauses and Forms",
+      "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26170/information-collection-requirement-defense-federal-acquisition-regulation-supplement-dfars-part-245",
+      "summary": "Federal Register result for: government property disposal",
+      "status": "unverified_notice",
+      "evidence": {
+        "publication_date": "2026-12-23",
+        "document_type": "Notice",
+        "agencies": [
+          {
+            "raw_name": "DEPARTMENT OF DEFENSE",
+            "name": "Defense Department",
+            "id": 103,
+            "url": "https://www.federalregister.gov/agencies/defense-department",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/103",
+            "parent_id": null,
+            "slug": "defense-department"
           },
           {
-            "raw_name": "Consumer Financial Protection Bureau",
-            "name": "Consumer Financial Protection Bureau",
-            "id": 573,
-            "url": "https://www.federalregister.gov/agencies/consumer-financial-protection-bureau",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/573",
-            "parent_id": null,
-            "slug": "consumer-financial-protection-bureau"
+            "raw_name": "Defense Acquisition Regulations System",
+            "name": "Defense Acquisition Regulations System",
+            "id": 97,
+            "url": "https://www.federalregister.gov/agencies/defense-acquisition-regulations-system",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/97",
+            "parent_id": 103,
+            "slug": "defense-acquisition-regulations-system"
           }
         ]
       },
@@ -1687,105 +1768,6 @@
           },
           {
             "raw_name": "Office of the Secretary"
-          }
-        ]
-      },
-      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
-    },
-    {
-      "agent": "Land & Public Notice",
-      "type": "federal_notice",
-      "title": "Agency Information Collection Activities; Submission to the Office of Management and Budget; Federal Fish and Wildlife Permit Applications and Reports-Migratory Birds",
-      "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25363/agency-information-collection-activities-submission-to-the-office-of-management-and-budget-federal",
-      "summary": "Federal Register result for: government property disposal",
-      "status": "unverified_notice",
-      "evidence": {
-        "publication_date": "2026-12-14",
-        "document_type": "Notice",
-        "agencies": [
-          {
-            "raw_name": "DEPARTMENT OF THE INTERIOR",
-            "name": "Interior Department",
-            "id": 253,
-            "url": "https://www.federalregister.gov/agencies/interior-department",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/253",
-            "parent_id": null,
-            "slug": "interior-department"
-          },
-          {
-            "raw_name": "Fish and Wildlife Service",
-            "name": "Fish and Wildlife Service",
-            "id": 197,
-            "url": "https://www.federalregister.gov/agencies/fish-and-wildlife-service",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/197",
-            "parent_id": 253,
-            "slug": "fish-and-wildlife-service"
-          }
-        ]
-      },
-      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
-    },
-    {
-      "agent": "Land & Public Notice",
-      "type": "federal_notice",
-      "title": "Reducing Federal Burden for Head Start Programs",
-      "url": "https://www.federalregister.gov/documents/2026/12/11/2026-25172/reducing-federal-burden-for-head-start-programs",
-      "summary": "Federal Register result for: government property disposal",
-      "status": "unverified_notice",
-      "evidence": {
-        "publication_date": "2026-12-11",
-        "document_type": "Rule",
-        "agencies": [
-          {
-            "raw_name": "DEPARTMENT OF HEALTH AND HUMAN SERVICES",
-            "name": "Health and Human Services Department",
-            "id": 221,
-            "url": "https://www.federalregister.gov/agencies/health-and-human-services-department",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/221",
-            "parent_id": null,
-            "slug": "health-and-human-services-department"
-          },
-          {
-            "raw_name": "Administration for Children and Families",
-            "name": "Children and Families Administration",
-            "id": 49,
-            "url": "https://www.federalregister.gov/agencies/children-and-families-administration",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/49",
-            "parent_id": 221,
-            "slug": "children-and-families-administration"
-          }
-        ]
-      },
-      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
-    },
-    {
-      "agent": "Land & Public Notice",
-      "type": "federal_notice",
-      "title": "Schedules of Controlled Substances: Temporary Placement of MGM-15 and MGM-16 in Schedule I",
-      "url": "https://www.federalregister.gov/documents/2026/12/09/2026-24915/schedules-of-controlled-substances-temporary-placement-of-mgm-15-and-mgm-16-in-schedule-i",
-      "summary": "Federal Register result for: government property disposal",
-      "status": "unverified_notice",
-      "evidence": {
-        "publication_date": "2026-12-09",
-        "document_type": "Rule",
-        "agencies": [
-          {
-            "raw_name": "DEPARTMENT OF JUSTICE",
-            "name": "Justice Department",
-            "id": 268,
-            "url": "https://www.federalregister.gov/agencies/justice-department",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/268",
-            "parent_id": null,
-            "slug": "justice-department"
-          },
-          {
-            "raw_name": "Drug Enforcement Administration",
-            "name": "Drug Enforcement Administration",
-            "id": 116,
-            "url": "https://www.federalregister.gov/agencies/drug-enforcement-administration",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/116",
-            "parent_id": 268,
-            "slug": "drug-enforcement-administration"
           }
         ]
       },
@@ -2021,7 +2003,7 @@
       "status": "award_record",
       "evidence": {
         "award_id": "DEAC0500OR22725",
-        "amount": 43313645445.15,
+        "amount": 43332165442.15,
         "start": "1999-10-15",
         "end": "2030-03-31",
         "agency": "Department of Energy",
