@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-22T19:51:02.051029+00:00",
+  "checked_at": "2026-12-23T19:27:44.638908+00:00",
   "check_type": "official_source_link_health_only_not_docket_search",
   "county_count": 46,
   "county_coverage": {
@@ -10,9 +10,9 @@
     "meaning": "All 46 South Carolina counties now have an individually reviewed official county tax-office, delinquent-tax, Treasurer, or tax-sale source link. This is source-directory coverage, not proof that each county publishes an overage register. Only Fairfield's historical 2021\u20132024 overage list was found in this review; other counties require direct public-record or clerk inquiries."
   },
   "source_count": 117,
-  "reachable": 85,
-  "restricted": 28,
-  "unreachable": 4,
+  "reachable": 90,
+  "restricted": 26,
+  "unreachable": 1,
   "docket_checking": "manual_case_lookup_required_no_supported_public_api",
   "important": "This registry is a verified-source directory and monitoring checklist, not a statewide list of money owed. The bot cannot automatically determine entitlement or confirm current balances from these pages.",
   "sources": [
@@ -252,17 +252,17 @@
       "county": "Chester",
       "kind": "county_website_url",
       "url": "https://www.chestercountysc.gov",
-      "status": "restricted",
-      "http_status": 403,
-      "detail": "Host refused or rate-limited automated link check; open manually."
+      "status": "reachable",
+      "http_status": 200,
+      "detail": ""
     },
     {
       "county": "Chester",
       "kind": "tax_office_url",
       "url": "https://chestercountysc.gov/departments/tax-and-finance-departments/tax-collector/",
-      "status": "restricted",
-      "http_status": 403,
-      "detail": "Host refused or rate-limited automated link check; open manually."
+      "status": "reachable",
+      "http_status": 200,
+      "detail": ""
     },
     {
       "county": "Chesterfield",
@@ -381,7 +381,7 @@
       "kind": "county_website_url",
       "url": "https://edgefieldcounty.sc.gov/",
       "status": "reachable",
-      "http_status": 202,
+      "http_status": 200,
       "detail": ""
     },
     {
@@ -389,7 +389,7 @@
       "kind": "tax_office_url",
       "url": "https://edgefieldcounty.sc.gov/tax-collector/",
       "status": "reachable",
-      "http_status": 202,
+      "http_status": 200,
       "detail": ""
     },
     {
@@ -397,7 +397,7 @@
       "kind": "county_website_url",
       "url": "https://www.fairfieldsc.com/",
       "status": "reachable",
-      "http_status": 200,
+      "http_status": 206,
       "detail": ""
     },
     {
@@ -413,7 +413,7 @@
       "kind": "public_overage_register_url",
       "url": "https://www.fairfieldsc.com/uploads/uploads/Tax_Sale_Overage_List___Public_Records_Notice.pdf",
       "status": "reachable",
-      "http_status": 200,
+      "http_status": 206,
       "detail": ""
     },
     {
@@ -421,32 +421,32 @@
       "kind": "overage_claim_form_url",
       "url": "https://www.fairfieldsc.com/uploads/uploads/2025_Tax_Sale_OVERAGE_CLAIM_FORM.pdf",
       "status": "reachable",
-      "http_status": 200,
+      "http_status": 206,
       "detail": ""
     },
     {
       "county": "Florence",
       "kind": "county_website_url",
       "url": "http://www.florenceco.org",
-      "status": "unreachable",
-      "http_status": null,
-      "detail": "URLError: <urlopen error timed out>"
+      "status": "reachable",
+      "http_status": 200,
+      "detail": ""
     },
     {
       "county": "Florence",
       "kind": "tax_office_url",
       "url": "https://www.florencecountysc.gov/offices/delinquent-tax/",
-      "status": "unreachable",
-      "http_status": null,
-      "detail": "URLError: <urlopen error timed out>"
+      "status": "reachable",
+      "http_status": 200,
+      "detail": ""
     },
     {
       "county": "Florence",
       "kind": "sale_information_url",
       "url": "https://www.florencecountysc.gov/offices/delinquent-tax/index.php",
-      "status": "unreachable",
-      "http_status": null,
-      "detail": "URLError: <urlopen error timed out>"
+      "status": "reachable",
+      "http_status": 200,
+      "detail": ""
     },
     {
       "county": "Georgetown",
