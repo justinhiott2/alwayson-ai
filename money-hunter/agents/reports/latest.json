@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T19:01:51.225361+00:00",
+  "generated_at": "2026-12-24T18:48:14.370287+00:00",
   "mode": "free_public_source_autonomous_scan",
   "important": "This run searches public APIs where available and refreshes official source links. It does not perform personal claimant searches, prove ownership, submit claims, bid, sign contracts, or confirm income.",
   "agents": [
@@ -1512,6 +1512,63 @@
     {
       "agent": "Land & Public Notice",
       "type": "federal_notice",
+      "title": "Hazardous Materials: Harmonization With International Standards",
+      "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26340/hazardous-materials-harmonization-with-international-standards",
+      "summary": "Federal Register result for: government property disposal",
+      "status": "unverified_notice",
+      "evidence": {
+        "publication_date": "2026-12-28",
+        "document_type": "Rule",
+        "agencies": [
+          {
+            "raw_name": "DEPARTMENT OF TRANSPORTATION",
+            "name": "Transportation Department",
+            "id": 492,
+            "url": "https://www.federalregister.gov/agencies/transportation-department",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
+            "parent_id": null,
+            "slug": "transportation-department"
+          },
+          {
+            "raw_name": "Pipeline and Hazardous Materials Safety Administration",
+            "name": "Pipeline and Hazardous Materials Safety Administration",
+            "id": 408,
+            "url": "https://www.federalregister.gov/agencies/pipeline-and-hazardous-materials-safety-administration",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/408",
+            "parent_id": 492,
+            "slug": "pipeline-and-hazardous-materials-safety-administration"
+          }
+        ]
+      },
+      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
+    },
+    {
+      "agent": "Land & Public Notice",
+      "type": "federal_notice",
+      "title": "Alabama: Approval of State Coal Combustion Residuals Permit Program",
+      "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26323/alabama-approval-of-state-coal-combustion-residuals-permit-program",
+      "summary": "Federal Register result for: government property disposal",
+      "status": "unverified_notice",
+      "evidence": {
+        "publication_date": "2026-12-28",
+        "document_type": "Rule",
+        "agencies": [
+          {
+            "raw_name": "ENVIRONMENTAL PROTECTION AGENCY",
+            "name": "Environmental Protection Agency",
+            "id": 145,
+            "url": "https://www.federalregister.gov/agencies/environmental-protection-agency",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/145",
+            "parent_id": null,
+            "slug": "environmental-protection-agency"
+          }
+        ]
+      },
+      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
+    },
+    {
+      "agent": "Land & Public Notice",
+      "type": "federal_notice",
       "title": "The Trade-Through Rule and Locked and Crossed Markets Provisions of Regulation NMS",
       "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26206/the-trade-through-rule-and-locked-and-crossed-markets-provisions-of-regulation-nms",
       "summary": "Federal Register result for: government property disposal",
@@ -1717,57 +1774,6 @@
             "json_url": "https://www.federalregister.gov/api/v1/agencies/145",
             "parent_id": null,
             "slug": "environmental-protection-agency"
-          }
-        ]
-      },
-      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
-    },
-    {
-      "agent": "Land & Public Notice",
-      "type": "federal_notice",
-      "title": "Arizona: Approval of State Coal Combustion Residuals Permit Program",
-      "url": "https://www.federalregister.gov/documents/2026/12/17/2026-25636/arizona-approval-of-state-coal-combustion-residuals-permit-program",
-      "summary": "Federal Register result for: government property disposal",
-      "status": "unverified_notice",
-      "evidence": {
-        "publication_date": "2026-12-17",
-        "document_type": "Proposed Rule",
-        "agencies": [
-          {
-            "raw_name": "ENVIRONMENTAL PROTECTION AGENCY",
-            "name": "Environmental Protection Agency",
-            "id": 145,
-            "url": "https://www.federalregister.gov/agencies/environmental-protection-agency",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/145",
-            "parent_id": null,
-            "slug": "environmental-protection-agency"
-          }
-        ]
-      },
-      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
-    },
-    {
-      "agent": "Land & Public Notice",
-      "type": "federal_notice",
-      "title": "Privacy Act of 1974; System of Records",
-      "url": "https://www.federalregister.gov/documents/2026/12/16/2026-25557/privacy-act-of-1974-system-of-records",
-      "summary": "Federal Register result for: government property disposal",
-      "status": "unverified_notice",
-      "evidence": {
-        "publication_date": "2026-12-16",
-        "document_type": "Notice",
-        "agencies": [
-          {
-            "raw_name": "DEPARTMENT OF DEFENSE",
-            "name": "Defense Department",
-            "id": 103,
-            "url": "https://www.federalregister.gov/agencies/defense-department",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/103",
-            "parent_id": null,
-            "slug": "defense-department"
-          },
-          {
-            "raw_name": "Office of the Secretary"
           }
         ]
       },
