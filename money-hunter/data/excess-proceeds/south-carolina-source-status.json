@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T18:21:38.449125+00:00",
+  "checked_at": "2026-12-28T23:11:58.283889+00:00",
   "check_type": "official_source_link_health_only_not_docket_search",
   "county_count": 46,
   "county_coverage": {
@@ -197,7 +197,7 @@
       "kind": "tax_office_url",
       "url": "https://calhouncounty.sc.gov/departments/tax-collector",
       "status": "reachable",
-      "http_status": 206,
+      "http_status": 200,
       "detail": ""
     },
     {
