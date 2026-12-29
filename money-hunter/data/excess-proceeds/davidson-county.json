@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-28T23:11:05.596705+00:00",
+  "generated_at": "2026-12-29T20:37:20.084976+00:00",
   "source_name": "Davidson County Chancery Clerk & Master \u2014 official excess proceeds register",
   "source_index_url": "https://chanceryclerkandmaster.nashville.gov/fees/property-tax-schedule/",
-  "source_pdf_url": "https://chanceryclerkandmaster.nashville.gov/wp-content/uploads/Excess-Proceeds-12-10-2026.pdf",
-  "report_date_from_filename": "2026-12-10",
+  "source_pdf_url": "https://chanceryclerkandmaster.nashville.gov/wp-content/uploads/Excess-Proceeds-12-28-26.pdf",
+  "report_date_from_filename": "2026-12-28",
   "parser": "pypdf line-table parser v1",
-  "record_count": 40,
+  "record_count": 39,
   "pdf_pages": 1,
   "important": "This is a transcription of a public register, not a docket search or proof funds remain available. An asterisk means a motion to claim or redeem may be pending or resolved and funds may not yet be disbursed. No claimant names or contact information are stored. Verify current docket, custodian balance, legal priority and disbursement directly before any action.",
   "records": [
@@ -140,16 +140,6 @@
       "verification_status": "public_register_only_unverified"
     },
     {
-      "case_number": "25-0490-II",
-      "parcel_reference": "03900007300",
-      "amount_reported_usd": 89765.74,
-      "funds_held_since": "8/19/2026",
-      "most_recent_financial_activity": "11/2/2026",
-      "confirming_order_date": "10/28/2026",
-      "asterisk_flag": false,
-      "verification_status": "public_register_only_unverified"
-    },
-    {
       "case_number": "24-0388-I",
       "parcel_reference": "09402002900",
       "amount_reported_usd": 248942.87,
@@ -166,7 +156,7 @@
       "funds_held_since": "8/19/2026",
       "most_recent_financial_activity": "12/10/2026",
       "confirming_order_date": "12/7/2026",
-      "asterisk_flag": false,
+      "asterisk_flag": true,
       "verification_status": "public_register_only_unverified"
     },
     {
@@ -244,7 +234,7 @@
       "parcel_reference": "107130A04000CO",
       "amount_reported_usd": 78923.68,
       "funds_held_since": "6/25/2026",
-      "most_recent_financial_activity": "9/2/2026",
+      "most_recent_financial_activity": "11/19/2026",
       "confirming_order_date": "9/1/2026",
       "asterisk_flag": true,
       "verification_status": "public_register_only_unverified"
@@ -396,7 +386,7 @@
       "funds_held_since": "6/13/2024",
       "most_recent_financial_activity": "8/12/2024",
       "confirming_order_date": "8/2/2024",
-      "asterisk_flag": false,
+      "asterisk_flag": true,
       "verification_status": "public_register_only_unverified"
     },
     {
