@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T22:32:23.766364+00:00",
+  "generated_at": "2026-12-29T20:00:18.810182+00:00",
   "mode": "free_public_source_autonomous_scan",
   "important": "This run searches public APIs where available and refreshes official source links. It does not perform personal claimant searches, prove ownership, submit claims, bid, sign contracts, or confirm income.",
   "agents": [
@@ -1958,7 +1958,7 @@
       "status": "award_record",
       "evidence": {
         "award_id": "HT940216C0001",
-        "amount": 51274764117.03,
+        "amount": 51274827023.03,
         "start": "2016-08-01",
         "end": "2025-12-31",
         "agency": "Department of Defense",
