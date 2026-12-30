@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T20:00:18.810182+00:00",
+  "generated_at": "2026-12-30T19:36:52.991477+00:00",
   "mode": "free_public_source_autonomous_scan",
   "important": "This run searches public APIs where available and refreshes official source links. It does not perform personal claimant searches, prove ownership, submit claims, bid, sign contracts, or confirm income.",
   "agents": [
@@ -903,6 +903,78 @@
     {
       "agent": "Land & Public Notice",
       "type": "federal_notice",
+      "title": "Joint Employer Status Under the Fair Labor Standards Act, Family and Medical Leave Act, and Migrant and Seasonal Agricultural Worker Protection Act",
+      "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26468/joint-employer-status-under-the-fair-labor-standards-act-family-and-medical-leave-act-and-migrant",
+      "summary": "Federal Register result for: public land sale",
+      "status": "unverified_notice",
+      "evidence": {
+        "publication_date": "2026-12-29",
+        "document_type": "Rule",
+        "agencies": [
+          {
+            "raw_name": "DEPARTMENT OF LABOR",
+            "name": "Labor Department",
+            "id": 271,
+            "url": "https://www.federalregister.gov/agencies/labor-department",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/271",
+            "parent_id": null,
+            "slug": "labor-department"
+          }
+        ]
+      },
+      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
+    },
+    {
+      "agent": "Land & Public Notice",
+      "type": "federal_notice",
+      "title": "Amendments and Nonconformance Penalties for Model Year 2027 and Later Heavy-Duty Highway Engines and Amendments to Inducement Provisions for SCR-Equipped Diesel Engines",
+      "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26458/amendments-and-nonconformance-penalties-for-model-year-2027-and-later-heavy-duty-highway-engines-and",
+      "summary": "Federal Register result for: public land sale",
+      "status": "unverified_notice",
+      "evidence": {
+        "publication_date": "2026-12-29",
+        "document_type": "Rule",
+        "agencies": [
+          {
+            "raw_name": "ENVIRONMENTAL PROTECTION AGENCY",
+            "name": "Environmental Protection Agency",
+            "id": 145,
+            "url": "https://www.federalregister.gov/agencies/environmental-protection-agency",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/145",
+            "parent_id": null,
+            "slug": "environmental-protection-agency"
+          }
+        ]
+      },
+      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
+    },
+    {
+      "agent": "Land & Public Notice",
+      "type": "federal_notice",
+      "title": "Promoting Technological Solutions To Combat Contraband Wireless Device Use in Correctional Facilities",
+      "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26381/promoting-technological-solutions-to-combat-contraband-wireless-device-use-in-correctional",
+      "summary": "Federal Register result for: public land sale",
+      "status": "unverified_notice",
+      "evidence": {
+        "publication_date": "2026-12-29",
+        "document_type": "Rule",
+        "agencies": [
+          {
+            "raw_name": "FEDERAL COMMUNICATIONS COMMISSION",
+            "name": "Federal Communications Commission",
+            "id": 161,
+            "url": "https://www.federalregister.gov/agencies/federal-communications-commission",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/161",
+            "parent_id": null,
+            "slug": "federal-communications-commission"
+          }
+        ]
+      },
+      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
+    },
+    {
+      "agent": "Land & Public Notice",
+      "type": "federal_notice",
       "title": "Agency Information Collection Activities; Oil and Gas Facility Site Security, Measurement of Oil, and Measurement of Gas",
       "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26188/agency-information-collection-activities-oil-and-gas-facility-site-security-measurement-of-oil-and",
       "summary": "Federal Register result for: public land sale",
@@ -1137,13 +1209,118 @@
     {
       "agent": "Land & Public Notice",
       "type": "federal_notice",
-      "title": "Air Plan Approval; Colorado; Carbon Monoxide Maintenance Plan Repeals and Approval of SIP Revisions",
-      "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25327/air-plan-approval-colorado-carbon-monoxide-maintenance-plan-repeals-and-approval-of-sip-revisions",
-      "summary": "Federal Register result for: public land sale",
+      "title": "Source of Gross Income From Sales of Certain Inventory Property for Purposes of the Foreign Tax Credit Limitation",
+      "url": "https://www.federalregister.gov/documents/2026/12/30/2026-26556/source-of-gross-income-from-sales-of-certain-inventory-property-for-purposes-of-the-foreign-tax",
+      "summary": "Federal Register result for: tax sale property notice",
       "status": "unverified_notice",
       "evidence": {
-        "publication_date": "2026-12-14",
+        "publication_date": "2026-12-30",
         "document_type": "Proposed Rule",
+        "agencies": [
+          {
+            "raw_name": "DEPARTMENT OF THE TREASURY",
+            "name": "Treasury Department",
+            "id": 497,
+            "url": "https://www.federalregister.gov/agencies/treasury-department",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/497",
+            "parent_id": null,
+            "slug": "treasury-department"
+          },
+          {
+            "raw_name": "Internal Revenue Service",
+            "name": "Internal Revenue Service",
+            "id": 254,
+            "url": "https://www.federalregister.gov/agencies/internal-revenue-service",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/254",
+            "parent_id": 497,
+            "slug": "internal-revenue-service"
+          }
+        ]
+      },
+      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
+    },
+    {
+      "agent": "Land & Public Notice",
+      "type": "federal_notice",
+      "title": "GENIUS Act Broad-Based Principles for Determining Whether a State-Level Regulatory Regime Is Substantially Similar to the Federal Regulatory Framework; Limited Transitional Safe Harbor for Certain Existing State-Approved Issuers",
+      "url": "https://www.federalregister.gov/documents/2026/12/30/2026-26548/genius-act-broad-based-principles-for-determining-whether-a-state-level-regulatory-regime-is",
+      "summary": "Federal Register result for: tax sale property notice",
+      "status": "unverified_notice",
+      "evidence": {
+        "publication_date": "2026-12-30",
+        "document_type": "Rule",
+        "agencies": [
+          {
+            "raw_name": "DEPARTMENT OF THE TREASURY",
+            "name": "Treasury Department",
+            "id": 497,
+            "url": "https://www.federalregister.gov/agencies/treasury-department",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/497",
+            "parent_id": null,
+            "slug": "treasury-department"
+          }
+        ]
+      },
+      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
+    },
+    {
+      "agent": "Land & Public Notice",
+      "type": "federal_notice",
+      "title": "Revising Central Nonprofit Agencies' Requirements To Charge Fees and Clarifying the Permissibility of Subcontracting Within the AbilityOne Program",
+      "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26472/revising-central-nonprofit-agencies-requirements-to-charge-fees-and-clarifying-the-permissibility-of",
+      "summary": "Federal Register result for: tax sale property notice",
+      "status": "unverified_notice",
+      "evidence": {
+        "publication_date": "2026-12-29",
+        "document_type": "Rule",
+        "agencies": [
+          {
+            "raw_name": "COMMITTEE FOR PURCHASE FROM PEOPLE WHO ARE BLIND OR SEVERELY DISABLED",
+            "name": "Committee for Purchase From People Who Are Blind or Severely Disabled",
+            "id": 74,
+            "url": "https://www.federalregister.gov/agencies/committee-for-purchase-from-people-who-are-blind-or-severely-disabled",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/74",
+            "parent_id": null,
+            "slug": "committee-for-purchase-from-people-who-are-blind-or-severely-disabled"
+          }
+        ]
+      },
+      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
+    },
+    {
+      "agent": "Land & Public Notice",
+      "type": "federal_notice",
+      "title": "Joint Employer Status Under the Fair Labor Standards Act, Family and Medical Leave Act, and Migrant and Seasonal Agricultural Worker Protection Act",
+      "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26468/joint-employer-status-under-the-fair-labor-standards-act-family-and-medical-leave-act-and-migrant",
+      "summary": "Federal Register result for: tax sale property notice",
+      "status": "unverified_notice",
+      "evidence": {
+        "publication_date": "2026-12-29",
+        "document_type": "Rule",
+        "agencies": [
+          {
+            "raw_name": "DEPARTMENT OF LABOR",
+            "name": "Labor Department",
+            "id": 271,
+            "url": "https://www.federalregister.gov/agencies/labor-department",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/271",
+            "parent_id": null,
+            "slug": "labor-department"
+          }
+        ]
+      },
+      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
+    },
+    {
+      "agent": "Land & Public Notice",
+      "type": "federal_notice",
+      "title": "Amendments and Nonconformance Penalties for Model Year 2027 and Later Heavy-Duty Highway Engines and Amendments to Inducement Provisions for SCR-Equipped Diesel Engines",
+      "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26458/amendments-and-nonconformance-penalties-for-model-year-2027-and-later-heavy-duty-highway-engines-and",
+      "summary": "Federal Register result for: tax sale property notice",
+      "status": "unverified_notice",
+      "evidence": {
+        "publication_date": "2026-12-29",
+        "document_type": "Rule",
         "agencies": [
           {
             "raw_name": "ENVIRONMENTAL PROTECTION AGENCY",
@@ -1161,64 +1338,31 @@
     {
       "agent": "Land & Public Notice",
       "type": "federal_notice",
-      "title": "Atlantic Highly Migratory Species; Atlantic Bluefin Tuna Fisheries; General Category January Through March Quota Transfer",
-      "url": "https://www.federalregister.gov/documents/2026/12/11/2026-25218/atlantic-highly-migratory-species-atlantic-bluefin-tuna-fisheries-general-category-january-through",
-      "summary": "Federal Register result for: public land sale",
+      "title": "Application of Section 250(b)(3)(A)(i)(VII) to Sales or Other Dispositions of Property",
+      "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26389/application-of-section-250b3aivii-to-sales-or-other-dispositions-of-property",
+      "summary": "Federal Register result for: tax sale property notice",
       "status": "unverified_notice",
       "evidence": {
-        "publication_date": "2026-12-11",
+        "publication_date": "2026-12-29",
         "document_type": "Rule",
         "agencies": [
           {
-            "raw_name": "DEPARTMENT OF COMMERCE",
-            "name": "Commerce Department",
-            "id": 54,
-            "url": "https://www.federalregister.gov/agencies/commerce-department",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/54",
+            "raw_name": "DEPARTMENT OF THE TREASURY",
+            "name": "Treasury Department",
+            "id": 497,
+            "url": "https://www.federalregister.gov/agencies/treasury-department",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/497",
             "parent_id": null,
-            "slug": "commerce-department"
+            "slug": "treasury-department"
           },
           {
-            "raw_name": "National Oceanic and Atmospheric Administration",
-            "name": "National Oceanic and Atmospheric Administration",
-            "id": 361,
-            "url": "https://www.federalregister.gov/agencies/national-oceanic-and-atmospheric-administration",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/361",
-            "parent_id": 54,
-            "slug": "national-oceanic-and-atmospheric-administration"
-          }
-        ]
-      },
-      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
-    },
-    {
-      "agent": "Land & Public Notice",
-      "type": "federal_notice",
-      "title": "Fiduciary Duties in Selecting Designated Investment Alternatives",
-      "url": "https://www.federalregister.gov/documents/2026/12/10/2026-25049/fiduciary-duties-in-selecting-designated-investment-alternatives",
-      "summary": "Federal Register result for: public land sale",
-      "status": "unverified_notice",
-      "evidence": {
-        "publication_date": "2026-12-10",
-        "document_type": "Rule",
-        "agencies": [
-          {
-            "raw_name": "DEPARTMENT OF LABOR",
-            "name": "Labor Department",
-            "id": 271,
-            "url": "https://www.federalregister.gov/agencies/labor-department",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/271",
-            "parent_id": null,
-            "slug": "labor-department"
-          },
-          {
-            "raw_name": "Employee Benefits Security Administration",
-            "name": "Employee Benefits Security Administration",
-            "id": 131,
-            "url": "https://www.federalregister.gov/agencies/employee-benefits-security-administration",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/131",
-            "parent_id": 271,
-            "slug": "employee-benefits-security-administration"
+            "raw_name": "Internal Revenue Service",
+            "name": "Internal Revenue Service",
+            "id": 254,
+            "url": "https://www.federalregister.gov/agencies/internal-revenue-service",
+            "json_url": "https://www.federalregister.gov/api/v1/agencies/254",
+            "parent_id": 497,
+            "slug": "internal-revenue-service"
           }
         ]
       },
@@ -1332,69 +1476,12 @@
     {
       "agent": "Land & Public Notice",
       "type": "federal_notice",
-      "title": "Agency Information Collection Activities; Submission to the Office of Management and Budget; Federal Fish and Wildlife Permit Applications and Reports-Migratory Birds",
-      "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25363/agency-information-collection-activities-submission-to-the-office-of-management-and-budget-federal",
-      "summary": "Federal Register result for: tax sale property notice",
+      "title": "Joint Employer Status Under the Fair Labor Standards Act, Family and Medical Leave Act, and Migrant and Seasonal Agricultural Worker Protection Act",
+      "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26468/joint-employer-status-under-the-fair-labor-standards-act-family-and-medical-leave-act-and-migrant",
+      "summary": "Federal Register result for: government property disposal",
       "status": "unverified_notice",
       "evidence": {
-        "publication_date": "2026-12-14",
-        "document_type": "Notice",
-        "agencies": [
-          {
-            "raw_name": "DEPARTMENT OF THE INTERIOR",
-            "name": "Interior Department",
-            "id": 253,
-            "url": "https://www.federalregister.gov/agencies/interior-department",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/253",
-            "parent_id": null,
-            "slug": "interior-department"
-          },
-          {
-            "raw_name": "Fish and Wildlife Service",
-            "name": "Fish and Wildlife Service",
-            "id": 197,
-            "url": "https://www.federalregister.gov/agencies/fish-and-wildlife-service",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/197",
-            "parent_id": 253,
-            "slug": "fish-and-wildlife-service"
-          }
-        ]
-      },
-      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
-    },
-    {
-      "agent": "Land & Public Notice",
-      "type": "federal_notice",
-      "title": "Approval Requirements for Issuance of Payment Stablecoins by Subsidiaries of FDIC-Supervised Insured Depository Institutions and GENIUS Act Requirements and Standards for FDIC-Supervised Permitted Payment Stablecoin Issuers and Insured Depository Institutions",
-      "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25361/approval-requirements-for-issuance-of-payment-stablecoins-by-subsidiaries-of-fdic-supervised-insured",
-      "summary": "Federal Register result for: tax sale property notice",
-      "status": "unverified_notice",
-      "evidence": {
-        "publication_date": "2026-12-14",
-        "document_type": "Rule",
-        "agencies": [
-          {
-            "raw_name": "FEDERAL DEPOSIT INSURANCE CORPORATION",
-            "name": "Federal Deposit Insurance Corporation",
-            "id": 164,
-            "url": "https://www.federalregister.gov/agencies/federal-deposit-insurance-corporation",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/164",
-            "parent_id": null,
-            "slug": "federal-deposit-insurance-corporation"
-          }
-        ]
-      },
-      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
-    },
-    {
-      "agent": "Land & Public Notice",
-      "type": "federal_notice",
-      "title": "Fiduciary Duties in Selecting Designated Investment Alternatives",
-      "url": "https://www.federalregister.gov/documents/2026/12/10/2026-25049/fiduciary-duties-in-selecting-designated-investment-alternatives",
-      "summary": "Federal Register result for: tax sale property notice",
-      "status": "unverified_notice",
-      "evidence": {
-        "publication_date": "2026-12-10",
+        "publication_date": "2026-12-29",
         "document_type": "Rule",
         "agencies": [
           {
@@ -1405,105 +1492,6 @@
             "json_url": "https://www.federalregister.gov/api/v1/agencies/271",
             "parent_id": null,
             "slug": "labor-department"
-          },
-          {
-            "raw_name": "Employee Benefits Security Administration",
-            "name": "Employee Benefits Security Administration",
-            "id": 131,
-            "url": "https://www.federalregister.gov/agencies/employee-benefits-security-administration",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/131",
-            "parent_id": 271,
-            "slug": "employee-benefits-security-administration"
-          }
-        ]
-      },
-      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
-    },
-    {
-      "agent": "Land & Public Notice",
-      "type": "federal_notice",
-      "title": "Transparency in Property Broker Transactions",
-      "url": "https://www.federalregister.gov/documents/2026/12/10/2026-25048/transparency-in-property-broker-transactions",
-      "summary": "Federal Register result for: tax sale property notice",
-      "status": "unverified_notice",
-      "evidence": {
-        "publication_date": "2026-12-10",
-        "document_type": "Proposed Rule",
-        "agencies": [
-          {
-            "raw_name": "DEPARTMENT OF TRANSPORTATION",
-            "name": "Transportation Department",
-            "id": 492,
-            "url": "https://www.federalregister.gov/agencies/transportation-department",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
-            "parent_id": null,
-            "slug": "transportation-department"
-          },
-          {
-            "raw_name": "Federal Motor Carrier Safety Administration",
-            "name": "Federal Motor Carrier Safety Administration",
-            "id": 181,
-            "url": "https://www.federalregister.gov/agencies/federal-motor-carrier-safety-administration",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/181",
-            "parent_id": 492,
-            "slug": "federal-motor-carrier-safety-administration"
-          }
-        ]
-      },
-      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
-    },
-    {
-      "agent": "Land & Public Notice",
-      "type": "federal_notice",
-      "title": "Prediction Markets; Public Interest Determinations",
-      "url": "https://www.federalregister.gov/documents/2026/12/09/2026-25000/prediction-markets-public-interest-determinations",
-      "summary": "Federal Register result for: tax sale property notice",
-      "status": "unverified_notice",
-      "evidence": {
-        "publication_date": "2026-12-09",
-        "document_type": "Rule",
-        "agencies": [
-          {
-            "raw_name": "COMMODITY FUTURES TRADING COMMISSION",
-            "name": "Commodity Futures Trading Commission",
-            "id": 77,
-            "url": "https://www.federalregister.gov/agencies/commodity-futures-trading-commission",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/77",
-            "parent_id": null,
-            "slug": "commodity-futures-trading-commission"
-          }
-        ]
-      },
-      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
-    },
-    {
-      "agent": "Land & Public Notice",
-      "type": "federal_notice",
-      "title": "Fresh Mushrooms From Canada: Final Affirmative Countervailing Duty Determination",
-      "url": "https://www.federalregister.gov/documents/2026/12/08/2026-24875/fresh-mushrooms-from-canada-final-affirmative-countervailing-duty-determination",
-      "summary": "Federal Register result for: tax sale property notice",
-      "status": "unverified_notice",
-      "evidence": {
-        "publication_date": "2026-12-08",
-        "document_type": "Notice",
-        "agencies": [
-          {
-            "raw_name": "DEPARTMENT OF COMMERCE",
-            "name": "Commerce Department",
-            "id": 54,
-            "url": "https://www.federalregister.gov/agencies/commerce-department",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/54",
-            "parent_id": null,
-            "slug": "commerce-department"
-          },
-          {
-            "raw_name": "International Trade Administration",
-            "name": "International Trade Administration",
-            "id": 261,
-            "url": "https://www.federalregister.gov/agencies/international-trade-administration",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/261",
-            "parent_id": 54,
-            "slug": "international-trade-administration"
           }
         ]
       },
@@ -1756,30 +1744,6 @@
       "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
     },
     {
-      "agent": "Land & Public Notice",
-      "type": "federal_notice",
-      "title": "Hazardous Waste Management System; Identification and Listing of Hazardous Waste",
-      "url": "https://www.federalregister.gov/documents/2026/12/18/2026-25823/hazardous-waste-management-system-identification-and-listing-of-hazardous-waste",
-      "summary": "Federal Register result for: government property disposal",
-      "status": "unverified_notice",
-      "evidence": {
-        "publication_date": "2026-12-18",
-        "document_type": "Rule",
-        "agencies": [
-          {
-            "raw_name": "ENVIRONMENTAL PROTECTION AGENCY",
-            "name": "Environmental Protection Agency",
-            "id": 145,
-            "url": "https://www.federalregister.gov/agencies/environmental-protection-agency",
-            "json_url": "https://www.federalregister.gov/api/v1/agencies/145",
-            "parent_id": null,
-            "slug": "environmental-protection-agency"
-          }
-        ]
-      },
-      "next_action": "Read the notice. Confirm whether it is an active sale or opportunity and verify deadlines and eligibility with the issuing agency."
-    },
-    {
       "agent": "Contract & Award Research",
       "type": "federal_award",
       "title": "SAVANNAH RIVER NUCLEAR SOLUTIONS LLC \u2014 MANAGEMENT AND OPERATING CONTRACT FOR THE SAVANNAH RIVER SITE.",
@@ -2026,7 +1990,7 @@
       "status": "award_record",
       "evidence": {
         "award_id": "DEAC5207NA27344",
-        "amount": 42293581258.01,
+        "amount": 42302314859.28,
         "start": "2007-05-09",
         "end": "2031-09-30",
         "agency": "Department of Energy",
