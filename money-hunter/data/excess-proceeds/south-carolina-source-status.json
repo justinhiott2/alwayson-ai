@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-31T20:25:12.231594+00:00",
+  "checked_at": "2027-01-01T20:40:36.111909+00:00",
   "check_type": "official_source_link_health_only_not_docket_search",
   "county_count": 46,
   "county_coverage": {
@@ -381,7 +381,7 @@
       "kind": "county_website_url",
       "url": "https://edgefieldcounty.sc.gov/",
       "status": "reachable",
-      "http_status": 202,
+      "http_status": 200,
       "detail": ""
     },
     {
@@ -389,7 +389,7 @@
       "kind": "tax_office_url",
       "url": "https://edgefieldcounty.sc.gov/tax-collector/",
       "status": "reachable",
-      "http_status": 202,
+      "http_status": 200,
       "detail": ""
     },
     {
@@ -397,7 +397,7 @@
       "kind": "county_website_url",
       "url": "https://www.fairfieldsc.com/",
       "status": "reachable",
-      "http_status": 200,
+      "http_status": 206,
       "detail": ""
     },
     {
@@ -413,7 +413,7 @@
       "kind": "public_overage_register_url",
       "url": "https://www.fairfieldsc.com/uploads/uploads/Tax_Sale_Overage_List___Public_Records_Notice.pdf",
       "status": "reachable",
-      "http_status": 200,
+      "http_status": 206,
       "detail": ""
     },
     {
@@ -421,7 +421,7 @@
       "kind": "overage_claim_form_url",
       "url": "https://www.fairfieldsc.com/uploads/uploads/2025_Tax_Sale_OVERAGE_CLAIM_FORM.pdf",
       "status": "reachable",
-      "http_status": 200,
+      "http_status": 206,
       "detail": ""
     },
     {
