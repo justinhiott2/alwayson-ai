@@ -113,7 +113,7 @@
     "No claims, contacts, offers, contracts, or payments were submitted."
   ],
   "source_monitor": {
-    "checked_at": "2026-12-31T17:56:54.077925+00:00",
+    "checked_at": "2027-01-01T18:17:52.033289+00:00",
     "scope": "HTTP reachability only; not a database search or verification of a personal claim/deal",
     "reachable": 4,
     "total": 5,
@@ -123,7 +123,7 @@
         "url": "https://southcarolina.findyourunclaimedproperty.com/",
         "status": "reachable",
         "http_status": 200,
-        "checked_at": "2026-12-31T17:56:53.488529+00:00"
+        "checked_at": "2027-01-01T18:17:51.344249+00:00"
       },
       {
         "label": "MissingMoney nationwide search",
@@ -131,32 +131,32 @@
         "status": "check_failed",
         "http_status": 403,
         "note": "HTTP Error 403: Forbidden",
-        "checked_at": "2026-12-31T17:56:53.606027+00:00"
+        "checked_at": "2027-01-01T18:17:51.725366+00:00"
       },
       {
         "label": "SC state surplus real estate",
         "url": "https://admin.sc.gov/services/real-estate",
         "status": "reachable",
         "http_status": 200,
-        "checked_at": "2026-12-31T17:56:53.649729+00:00"
+        "checked_at": "2027-01-01T18:17:51.772548+00:00"
       },
       {
         "label": "SC procurement opportunities",
         "url": "https://procurement.sc.gov/doing-biz",
         "status": "reachable",
         "http_status": 200,
-        "checked_at": "2026-12-31T17:56:53.923322+00:00"
+        "checked_at": "2027-01-01T18:17:51.895425+00:00"
       },
       {
         "label": "USA.gov unclaimed money guide",
         "url": "https://www.usa.gov/unclaimed-money",
         "status": "reachable",
         "http_status": 200,
-        "checked_at": "2026-12-31T17:56:54.077820+00:00"
+        "checked_at": "2027-01-01T18:17:52.033187+00:00"
       }
     ]
   },
-  "monitor_updated_at": "2026-12-31T17:56:54.077925+00:00",
+  "monitor_updated_at": "2027-01-01T18:17:52.033289+00:00",
   "agent_scan": {
     "generated_at": "2026-12-19T12:59:25.280525+00:00",
     "mode": "free_public_source_autonomous_scan",
